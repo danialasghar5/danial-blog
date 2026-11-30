@@ -22,7 +22,19 @@ export interface ToolGroup {
 }
 
 export const TOOL_GROUPS: ToolGroup[] = [
-	{ id: 'jobs', label: 'Jobs & Queues', tier: 'signature', menuColumn: 'Jobs & Queues', order: 1 },
+	{
+		id: 'jobs',
+		label: 'Jobs & Queues',
+		tier: 'signature',
+		menuColumn: 'Jobs & Queues',
+		order: 1,
+		description:
+			'Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, worked out from your own numbers. Runs in your browser.',
+		intro: [
+			'Background job problems rarely announce themselves. A queue that keeps up at noon falls behind during the nightly import, a short outage turns into a wave of retries that all land in the same second, and a worker that looked healthy is killed for memory at three in the morning.',
+			'These tools start from numbers you already have: your retry settings, arrival rate, job duration and memory per process. They show when each retry fires, how long jobs wait, and how many processes and threads a container can hold, with the Sidekiq or Active Job configuration to match. Everything runs in this tab; nothing you enter is sent anywhere.',
+		],
+	},
 	{
 		id: 'postgres',
 		label: 'Postgres & ActiveRecord',
