@@ -2464,6 +2464,12 @@ starts.**
 | DEC-33 | 2026-11-26 | The `/tools/` hub keeps its title, description and H1 (D7), and uses `aria-label` (no new heading ids) so its SEO snapshot is unchanged. The existing calculator's sitemap entry is left without `lastmod` (protected URL) | Phase 1 |
 | DEC-34 | 2026-11-26 | Tool share cards: no per-tool OG images yet. `ToolLayout` falls back to the branded `og-default.png`. Generating cards in the redesign style needs the Bricolage TTF (download needs owner OK, D14) | Phase 1 |
 | DEC-35 | 2026-11-26 | Header fix for 320–360px phones (`4634f00`): tighter spacing, GitHub icon hidden at ≤360px (it remains in the footer) | Phase 1 |
+| DEC-36 | 2026-11-30 | Favicons rebuilt from `public/favicon.svg` (single source; `npm run icons`): 48/96 PNGs for Google Search, 192/512 for the manifest, white tile behind raster icons for dark backgrounds, `?v=2` cache-busting (`c4aed2c`) | Owner request |
+| DEC-37 | 2026-11-30 | Homepage Ruby/Rails news ticker. First server code on the site: `worker/index.js` runs only for `/api/*` (`assets.run_worker_first`), fixed feed URLs, links limited to rubyonrails.org and www.ruby-lang.org, 6 h edge cache, its own security headers; build-time items + committed fallback for zero CLS (`4c5107c`). Rule 10 ("browser-only") still holds for tools | Owner request |
+| DEC-38 | 2026-11-30 | Share cards: dark per-topic card system (DESIGN.md "Share Cards"), rendered by `scripts/og/` (`npm run og`) with local Chrome and the site's self-hosted fonts, which resolves D14 without a font download. Tool pages get `/og/tools/<slug>.png`. Old per-post generators removed | Owner request |
+| DEC-39 | 2026-11-30 | #10 pool calculator v2: keep `/tools/connection-pool-calculator/` and its primary keywords ("rails connection pool calculator", "puma sidekiq pool size") in title and description; copy may be refined for v2 | Owner |
+| DEC-40 | 2026-11-30 | General utilities (#24, #28, #34, #35 and later utilities) keep only the newsletter box; the consulting/audit CTA is reserved for Rails, Sidekiq, Solid Queue and Postgres tools | Owner |
+| DEC-41 | 2026-11-30 | SEO baseline refreshed to 33 URLs after publishing two Database Reliability posts; the only protected change was that topic hub's ItemList gaining the new posts | Release |
 
 *Add a row for each new decision: analytics method, the ads gate, library choices with their licences.*
 
@@ -2513,7 +2519,7 @@ starts.**
 | D11 | Analytics beacon SRI: (a) versioned URL + SRI, (b) documented exception, or (c) leave analytics off | Only if the beacon is turned on | Owner |
 | D12 | Branch protection vs direct push to `main`: admin bypass with required CI checks (recommended, keeps DEC-16), or PRs required | S0-8 | Owner |
 | D13 | Signed commits: set up an SSH signing key locally so agent commits can be signed, then require them | S0-8 | Owner |
-| D14 | Per-tool share cards: OK to download the Bricolage Grotesque TTF (OFL licence, from google/fonts on GitHub) to the scratchpad to render cards in the redesign style? Until then tools use `og-default.png` (DEC-34) | Tool OG cards | Owner |
+| D14 | ~~Per-tool share cards~~ **Resolved by DEC-38** (cards rendered with the site's own fonts via local Chrome; no download) | — | Done |
 | D15 | Not built yet (waiting on D6): article callouts, topic-hub "Tools for this topic" block, homepage tools strip, services "tools I use" block, privacy "Developer tools" section | Phase 1 cross-promotion | Owner |
 
 **Repository state (do not disturb), updated 2026-11-26 after Phase 1:**

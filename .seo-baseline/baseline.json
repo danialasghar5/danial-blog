@@ -203,6 +203,177 @@
 			"nl-heading"
 		]
 	},
+	"/blog/find-blocking-queries-postgres-pg-locks/": {
+		"loc": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/",
+		"lastmod": "2026-11-30T00:00:00.000Z",
+		"title": "Find Blocking Queries in Postgres with pg_locks",
+		"canonical": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/",
+		"meta": {
+			"description": "The pg_locks + pg_stat_activity query to find what's blocking a Rails query right now, how to read it, and how to cancel the offending backend safely.",
+			"og:description": "The pg_locks + pg_stat_activity query to find what's blocking a Rails query right now, how to read it, and how to cancel the offending backend safely.",
+			"og:image": "https://danialasghar.com/og/find-blocking-queries-postgres-pg-locks.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Find Blocking Queries in Postgres with pg_locks",
+			"og:type": "article",
+			"og:url": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "The pg_locks + pg_stat_activity query to find what's blocking a Rails query right now, how to read it, and how to cancel the offending backend safely.",
+			"twitter:image": "https://danialasghar.com/og/find-blocking-queries-postgres-pg-locks.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Find Blocking Queries in Postgres with pg_locks"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"articleSection": "Database Reliability",
+				"author": {
+					"@type": "Person",
+					"jobTitle": "Senior Backend Engineer",
+					"name": "Danial Asghar",
+					"sameAs": [
+						"https://github.com/danialasghar5",
+						"https://www.linkedin.com/in/danial-asghar5/"
+					],
+					"url": "https://danialasghar.com/about/"
+				},
+				"dateModified": "2026-11-30",
+				"datePublished": "2026-11-30",
+				"description": "The pg_locks + pg_stat_activity query to find what's blocking a Rails query right now, how to read it, and how to cancel the offending backend safely.",
+				"headline": "Find Blocking Queries in Postgres with pg_locks (Rails)",
+				"image": "https://danialasghar.com/og/find-blocking-queries-postgres-pg-locks.png",
+				"inLanguage": "en",
+				"keywords": [
+					"postgres find blocking query",
+					"pg_locks query",
+					"pg_blocking_pids",
+					"postgres lock not granted"
+				],
+				"mainEntityOfPage": {
+					"@id": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/",
+					"@type": "WebPage"
+				},
+				"publisher": {
+					"@type": "Person",
+					"name": "Danial Asghar"
+				}
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Call pg_blocking_pids(pid) for the waiting backend: it returns the process ids blocking it, using Postgres's real lock-conflict rules. Join those pids to pg_stat_activity for the blocker's query text. A self-join of pg_locks filtered on NOT granted is an approximation that can list holders whose lock mode does not conflict."
+						},
+						"name": "How do I find what is blocking a query in Postgres?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "pg_cancel_backend(pid) cancels the running query but leaves the connection open, the safe first choice. pg_terminate_backend(pid) ends the session, rolling back its transaction and releasing its locks. Use terminate only when cancel cannot help, such as an idle in transaction backend. Both require superuser, membership in the target's role, or pg_signal_backend privileges."
+						},
+						"name": "What is the difference between pg_cancel_backend and pg_terminate_backend?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "A row with granted = false is a lock a backend requested but has not yet received, because another process holds or is queued for a conflicting lock on the same object. Filtering on NOT granted shows everything blocked right now."
+						},
+						"name": "What does granted = false mean in pg_locks?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It is usually waiting on a lock held by another transaction, not running slowly. Postgres does not break a simple wait, so the query blocks until the holder commits or rolls back, someone cancels it, or a timeout such as lock_timeout fires. Use pg_blocking_pids to find the holder."
+						},
+						"name": "Why is my Rails query hanging with no error?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/blog/",
+						"name": "Blog",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/",
+						"name": "Find Blocking Queries in Postgres with pg_locks (Rails)",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Find Blocking Queries in Postgres with pg_locks (Rails)"
+		],
+		"headingIds": [
+			"why-a-query-waits-instead-of-failing",
+			"the-shortcut-pg_blocking_pids",
+			"the-full-picture-pg_locks-joined-to-pg_stat_activity",
+			"reading-the-output",
+			"tracing-the-blocker-back-to-rails-code",
+			"breaking-the-standoff-safely",
+			"bounding-lock-waits-with-timeouts",
+			"how-this-connects-to-connection-pool-exhaustion",
+			"common-mistakes",
+			"key-takeaways",
+			"faq",
+			"how-do-i-find-what-is-blocking-a-query-in-postgres",
+			"what-is-the-difference-between-pg_cancel_backend-and-pg_terminate_backend",
+			"what-does-granted--false-mean-in-pg_locks",
+			"why-is-my-rails-query-hanging-with-no-error",
+			"conclusion",
+			"related-head",
+			"toc-rail-head",
+			"nl-heading"
+		]
+	},
 	"/blog/how-solid-queue-works/": {
 		"loc": "https://danialasghar.com/blog/how-solid-queue-works/",
 		"lastmod": "2026-08-04T00:00:00.000Z",
@@ -573,6 +744,187 @@
 			"how-do-you-make-a-sidekiq-worker-idempotent-for-an-llm-call",
 			"does-retrying-a-failed-sidekiq-job-re-bill-the-openai-api",
 			"the-lesson",
+			"related-head",
+			"toc-rail-head",
+			"nl-heading"
+		]
+	},
+	"/blog/postgres-lock-modes-rails/": {
+		"loc": "https://danialasghar.com/blog/postgres-lock-modes-rails/",
+		"lastmod": "2026-11-30T00:00:00.000Z",
+		"title": "Postgres Lock Modes in Rails: FOR UPDATE & More",
+		"canonical": "https://danialasghar.com/blog/postgres-lock-modes-rails/",
+		"meta": {
+			"description": "Every Rails row-lock mode: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED and advisory locks — when to use each and how the wrong one causes deadlocks.",
+			"og:description": "Every Rails row-lock mode: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED and advisory locks — when to use each and how the wrong one causes deadlocks.",
+			"og:image": "https://danialasghar.com/og/postgres-lock-modes-rails.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Postgres Lock Modes in Rails: FOR UPDATE & More",
+			"og:type": "article",
+			"og:url": "https://danialasghar.com/blog/postgres-lock-modes-rails/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Every Rails row-lock mode: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED and advisory locks — when to use each and how the wrong one causes deadlocks.",
+			"twitter:image": "https://danialasghar.com/og/postgres-lock-modes-rails.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Postgres Lock Modes in Rails: FOR UPDATE & More"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"articleSection": "Database Reliability",
+				"author": {
+					"@type": "Person",
+					"jobTitle": "Senior Backend Engineer",
+					"name": "Danial Asghar",
+					"sameAs": [
+						"https://github.com/danialasghar5",
+						"https://www.linkedin.com/in/danial-asghar5/"
+					],
+					"url": "https://danialasghar.com/about/"
+				},
+				"dateModified": "2026-11-30",
+				"datePublished": "2026-11-30",
+				"description": "Every Rails row-lock mode: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED and advisory locks — when to use each and how the wrong one causes deadlocks.",
+				"headline": "Postgres Lock Modes in Rails: FOR UPDATE vs FOR SHARE vs Advisory",
+				"image": "https://danialasghar.com/og/postgres-lock-modes-rails.png",
+				"inLanguage": "en",
+				"keywords": [
+					"postgres for update vs for share",
+					"rails with_lock",
+					"for no key update",
+					"postgres advisory lock rails",
+					"for update skip locked",
+					"postgres row lock modes"
+				],
+				"mainEntityOfPage": {
+					"@id": "https://danialasghar.com/blog/postgres-lock-modes-rails/",
+					"@type": "WebPage"
+				},
+				"publisher": {
+					"@type": "Person",
+					"name": "Danial Asghar"
+				}
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "FOR UPDATE is an exclusive row lock: no other transaction can lock, update, or delete the row until you commit. FOR SHARE is shared: other transactions can also hold FOR SHARE, but none can update or delete the row. Neither blocks a plain SELECT."
+						},
+						"name": "What is the difference between FOR UPDATE and FOR SHARE in Postgres?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Calling .lock on a relation issues SELECT ... FOR UPDATE inside the current transaction. with_lock opens a transaction, reloads the record under FOR UPDATE, and yields. Request a weaker mode with .lock('FOR NO KEY UPDATE') or with_lock('FOR NO KEY UPDATE')."
+						},
+						"name": "What does .lock do in Rails?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "When you update only non-key columns. It does not conflict with the FOR KEY SHARE lock that foreign-key checks take on the parent row, so child inserts can proceed. It is also the lock Postgres takes for an UPDATE that leaves key columns unchanged."
+						},
+						"name": "When should I use FOR NO KEY UPDATE instead of FOR UPDATE?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "An application-defined lock on an integer key, not tied to any row. Use pg_advisory_xact_lock to serialize work with no single row to lock, such as generating a sequential number. It releases automatically on commit or rollback."
+						},
+						"name": "What is a Postgres advisory lock and when should I use it in Rails?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Without a transaction the lock is released as soon as that single statement finishes, so it protects nothing. Use with_lock, or wrap .lock in a transaction do block."
+						},
+						"name": "Does .lock work outside a transaction?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/blog/",
+						"name": "Blog",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/blog/postgres-lock-modes-rails/",
+						"name": "Postgres Lock Modes in Rails: FOR UPDATE vs FOR SHARE vs Advisory",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Postgres Lock Modes in Rails: FOR UPDATE vs FOR SHARE vs Advisory"
+		],
+		"headingIds": [
+			"the-four-row-lock-modes-from-strongest-to-weakest",
+			"your-writes-already-take-these-locks",
+			"how-rails-exposes-each-mode",
+			"nowait-and-skip-locked",
+			"advisory-locks-when-the-thing-to-lock-isnt-a-row",
+			"table-locks-migrations-take-them-too",
+			"how-the-wrong-mode-causes-deadlocks",
+			"common-mistakes",
+			"key-takeaways",
+			"faq",
+			"what-is-the-difference-between-for-update-and-for-share-in-postgres",
+			"what-does-lock-do-in-rails",
+			"when-should-i-use-for-no-key-update-instead-of-for-update",
+			"what-is-a-postgres-advisory-lock-and-when-should-i-use-it-in-rails",
+			"does-lock-work-outside-a-transaction",
+			"conclusion",
 			"related-head",
 			"toc-rail-head",
 			"nl-heading"
@@ -2727,6 +3079,920 @@
 		],
 		"headingIds": []
 	},
+	"/tools/cron-expression-explainer/": {
+		"loc": "https://danialasghar.com/tools/cron-expression-explainer/",
+		"lastmod": "2026-11-26T00:00:00.000Z",
+		"title": "Cron Expression Explainer & recurring.yml Generator",
+		"canonical": "https://danialasghar.com/tools/cron-expression-explainer/",
+		"meta": {
+			"description": "Explain cron expressions in plain English, preview the next runs in any time zone, and generate Solid Queue or sidekiq-cron YAML. Runs in your browser.",
+			"og:description": "Explain cron expressions in plain English, preview the next runs in any time zone, and generate Solid Queue or sidekiq-cron YAML. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og/tools/cron-expression-explainer.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Cron Expression Explainer & recurring.yml Generator",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/cron-expression-explainer/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Explain cron expressions in plain English, preview the next runs in any time zone, and generate Solid Queue or sidekiq-cron YAML. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og/tools/cron-expression-explainer.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Cron Expression Explainer & recurring.yml Generator"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-26",
+				"datePublished": "2026-11-26",
+				"description": "Explain cron expressions in plain English, preview the next runs in any time zone, and generate Solid Queue or sidekiq-cron YAML. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "Cron Expression Explainer & recurring.yml Generator",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/cron-expression-explainer/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "When both the day-of-month and day-of-week fields are restricted, cron runs the job on any day that matches either one. Plain cron cannot say \"the 15th, but only if it is a Friday\". Check the weekday inside the job instead."
+						},
+						"name": "Why did my job run on a Friday when I asked for the 15th?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "A time that does not exist, such as 02:30 on the night clocks move forward, is skipped. A time that happens twice, such as 01:30 when clocks move back, runs once, at the first occurrence."
+						},
+						"name": "What happens to a job at a daylight saving change?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Yes. The schedule value is parsed by Fugit, which accepts standard five-field cron, six-field cron with seconds, macros, and a subset of English phrases such as \"every day at 5 pm\". This tool converts those phrases to cron."
+						},
+						"name": "Can Solid Queue read a plain cron string?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. The parser, the next-run calculation and the YAML generator all run in your browser, and the page makes no network requests."
+						},
+						"name": "Is what I type sent anywhere?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/cron-expression-explainer/",
+						"name": "Cron Expression Explainer & recurring.yml Generator",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Cron Expression Explainer & recurring.yml Generator"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"how-the-grammar-works",
+			"the-day-of-month-and-day-of-week-rule",
+			"time-zones-and-daylight-saving",
+			"solid-queue-recurringyml-and-natural-language",
+			"sidekiq-cron",
+			"a-worked-example",
+			"limitations",
+			"faq",
+			"nl-heading"
+		]
+	},
+	"/tools/job-queue-capacity-calculator/": {
+		"loc": "https://danialasghar.com/tools/job-queue-capacity-calculator/",
+		"lastmod": "2026-11-26T00:00:00.000Z",
+		"title": "Job Queue Capacity Calculator: Waits, Concurrency, p95",
+		"canonical": "https://danialasghar.com/tools/job-queue-capacity-calculator/",
+		"meta": {
+			"description": "Estimate queue wait, p95 latency and the Sidekiq or Solid Queue concurrency you need from arrival rate and job duration. Runs in your browser.",
+			"og:description": "Estimate queue wait, p95 latency and the Sidekiq or Solid Queue concurrency you need from arrival rate and job duration. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og/tools/job-queue-capacity-calculator.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Job Queue Capacity Calculator: Waits, Concurrency, p95",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/job-queue-capacity-calculator/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Estimate queue wait, p95 latency and the Sidekiq or Solid Queue concurrency you need from arrival rate and job duration. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og/tools/job-queue-capacity-calculator.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Job Queue Capacity Calculator: Waits, Concurrency, p95"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-26",
+				"datePublished": "2026-11-26",
+				"description": "Estimate queue wait, p95 latency and the Sidekiq or Solid Queue concurrency you need from arrival rate and job duration. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "Job Queue Capacity Calculator",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/job-queue-capacity-calculator/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "In a stable system the average number of jobs in the system equals the arrival rate times the average time each job spends there. It holds whatever the queue order, so it is a reliable check: if you know how many jobs are in flight and how fast they arrive, you know how long each one stays."
+						},
+						"name": "What is Little's law and why does it matter for a job queue?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Waiting depends on the spare capacity, not the average load. For a single worker the average wait is the service time times utilization divided by one minus utilization, so going from 80% to 95% multiplies the wait several times. Bursts make the tail worse than the average shows."
+						},
+						"name": "Why does p95 wait explode near 100% utilization?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Unstable means arrivals exceed the total concurrency: the rate of arrivals is above processes times threads divided by the average duration. The queue then grows without bound. The calculator shows the growth rate in jobs per second instead of a wait, because no finite wait exists."
+						},
+						"name": "What does \"unstable\" mean here, and what number should I trust?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Yes, as the number of workers that run jobs at once. That assumes each thread does real work in parallel. For CPU-bound jobs in Ruby the global interpreter lock limits the gain from threads, so the model overstates capacity there. Measure the real throughput of a single process first."
+						},
+						"name": "Should I use processes times threads as the concurrency?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The p95 is taken from the probability that a job waits at all. When that probability is 5% or less, fewer than one arrival in twenty waits, so the 95th percentile of the wait is zero. The tool shows zero rather than a meaningless negative or missing value."
+						},
+						"name": "Why is the p95 wait zero at low load?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. It assumes Poisson arrivals and exponentially distributed job times. Real traffic arrives in bursts and job durations are heavy-tailed, so real waits are longer than the model predicts at the same average load. Use the tail of your duration distribution and your peak rate, not the mean and the daily average."
+						},
+						"name": "Does the model handle bursts and long-running jobs?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Every thread that runs a job needs a database connection while it works. Sidekiq needs a pool at least as large as its concurrency per process; Solid Queue uses threads plus two per process. Multiply by the number of processes for the total connections your database must allow."
+						},
+						"name": "How does this connect to the database connection pool?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/job-queue-capacity-calculator/",
+						"name": "Job Queue Capacity Calculator",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Job Queue Capacity Calculator"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"queue-latency-and-execution-time-are-different-problems",
+			"littles-law-in-plain-english",
+			"why-utilization-decides-everything",
+			"the-model",
+			"worked-example",
+			"when-the-assumptions-fail",
+			"the-rails-angle",
+			"faq"
+		]
+	},
+	"/tools/postgres-deadlock-analyzer/": {
+		"loc": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
+		"lastmod": "2026-11-26T00:00:00.000Z",
+		"title": "Postgres Deadlock Analyzer: Read 40P01 Reports",
+		"canonical": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
+		"meta": {
+			"description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and Rails fixes. Runs in your browser, nothing uploaded.",
+			"og:description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and Rails fixes. Runs in your browser, nothing uploaded.",
+			"og:image": "https://danialasghar.com/og/tools/postgres-deadlock-analyzer.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Postgres Deadlock Analyzer: Read 40P01 Reports",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and Rails fixes. Runs in your browser, nothing uploaded.",
+			"twitter:image": "https://danialasghar.com/og/tools/postgres-deadlock-analyzer.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Postgres Deadlock Analyzer: Read 40P01 Reports"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-26",
+				"datePublished": "2026-11-26",
+				"description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and Rails fixes. Runs in your browser, nothing uploaded.",
+				"isAccessibleForFree": true,
+				"name": "Postgres Deadlock Analyzer",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/postgres-deadlock-analyzer/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Postgres prints lock targets as object identifiers (OIDs) in the DETAIL lines. Only the CONTEXT line names a table, and it describes the process that gave up. The server log adds each process statement, and the statements name the tables. If you only have the Rails error, use the CONTEXT line and the SQL after the colon at the end."
+						},
+						"name": "Why does the Rails error not name the table?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The process is waiting for another transaction to finish, usually because that transaction holds a row it wants. It is a row-level wait shown through the transaction id. It is not a table-level SHARE lock."
+						},
+						"name": "What does ShareLock on transaction mean in a deadlock report?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The process whose wait reached deadlock_timeout and found the cycle. That process raises the error. The server log names it in the LOG line that says it detected the deadlock, and in the [pid] prefix when log_line_prefix includes the process id."
+						},
+						"name": "Which process does Postgres abort?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It logs only waits longer than deadlock_timeout, so the cost is small on most systems. Keep it on while you chase contention, and turn it off again if the log volume becomes a problem."
+						},
+						"name": "Should I turn on log_lock_waits in production?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Retrying is the right safety net. It does not fix the cause. Retry the whole transaction with a small cap, and fix the lock order so that retries stop being the normal path."
+						},
+						"name": "Does retrying a deadlocked transaction fix it?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. The text is parsed in a Web Worker in your browser tab. The share link holds only a summary: the pattern, the process count, the table names and the confidence. Redact values before you paste anyway, because statements can contain customer data."
+						},
+						"name": "Is my log uploaded when I use the analyzer?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Without a closed cycle the tool cannot be sure which waits belong together. It shows what it found and caps the confidence at low. Paste the full server log entry, including every DETAIL line."
+						},
+						"name": "Why does a truncated report get low confidence?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/postgres/",
+						"name": "Postgres & ActiveRecord",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
+						"name": "Postgres Deadlock Analyzer",
+						"position": 4
+					}
+				]
+			}
+		],
+		"h1": [
+			"Postgres Deadlock Analyzer"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"how-the-analyzer-reads-a-report",
+			"client-error-versus-server-log",
+			"oids-not-names",
+			"sharelock-on-transaction-is-a-row-wait",
+			"the-patterns-it-recognises",
+			"same-table-rows-in-opposite-order",
+			"tables-in-opposite-order",
+			"foreign-keys-and-parent-rows",
+			"table-locks-and-ddl",
+			"advisory-locks",
+			"worked-example",
+			"getting-the-full-report",
+			"limitations-and-assumptions",
+			"rails-angle",
+			"faq"
+		]
+	},
+	"/tools/postgres-lock-modes/": {
+		"loc": "https://danialasghar.com/tools/postgres-lock-modes/",
+		"lastmod": "2026-11-26T00:00:00.000Z",
+		"title": "Postgres Lock Mode Lookup: Which Locks Block Reads",
+		"canonical": "https://danialasghar.com/tools/postgres-lock-modes/",
+		"meta": {
+			"description": "Look up the table lock behind any Postgres statement or Rails migration and check whether it waits for another query. Runs in your browser, nothing sent.",
+			"og:description": "Look up the table lock behind any Postgres statement or Rails migration and check whether it waits for another query. Runs in your browser, nothing sent.",
+			"og:image": "https://danialasghar.com/og/tools/postgres-lock-modes.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Postgres Lock Mode Lookup: Which Locks Block Reads",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/postgres-lock-modes/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Look up the table lock behind any Postgres statement or Rails migration and check whether it waits for another query. Runs in your browser, nothing sent.",
+			"twitter:image": "https://danialasghar.com/og/tools/postgres-lock-modes.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Postgres Lock Mode Lookup: Which Locks Block Reads"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-26",
+				"datePublished": "2026-11-26",
+				"description": "Look up the table lock behind any Postgres statement or Rails migration and check whether it waits for another query. Runs in your browser, nothing sent.",
+				"isAccessibleForFree": true,
+				"name": "Postgres Lock Mode Lookup",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/postgres-lock-modes/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. Plain CREATE INDEX takes SHARE, which allows reads but blocks INSERT, UPDATE and DELETE on the table until the build finishes. CREATE INDEX CONCURRENTLY takes SHARE UPDATE EXCLUSIVE, so writes continue, at the cost of a slower build that cannot run inside a transaction."
+						},
+						"name": "Does CREATE INDEX block reads?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Because the migration is queued for ACCESS EXCLUSIVE behind a long-running query. Postgres grants locks in queue order, so the waiting ACCESS EXCLUSIVE request blocks every later ACCESS SHARE request, including new SELECTs, until the long query finishes."
+						},
+						"name": "Why does a plain SELECT wait during a migration?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It depends on the default. A non-volatile default such as a constant is stored in the catalog and does not rewrite the table. A volatile default, such as one that calls a function per row, rewrites the table and its indexes while ACCESS EXCLUSIVE is held. In both cases the statement itself needs ACCESS EXCLUSIVE, so set a lock_timeout."
+						},
+						"name": "Is ADD COLUMN with a default safe?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It tells Postgres to record a CHECK or FOREIGN KEY constraint without scanning existing rows, so the ALTER TABLE commits quickly. New rows are checked from then on. VALIDATE CONSTRAINT checks the existing rows later, under SHARE UPDATE EXCLUSIVE, which lets reads and writes continue."
+						},
+						"name": "What does NOT VALID change?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The concurrent option emits CREATE INDEX CONCURRENTLY. Postgres refuses that inside a transaction block, so the migration needs disable_ddl_transaction! and must handle a failed build, which leaves an INVALID index behind that has to be dropped before retrying."
+						},
+						"name": "Does this match what Rails runs for add_index algorithm: :concurrently?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The lock modes and the conflict matrix are taken from the PostgreSQL 17 documentation and are the same for Postgres 13 through 17 in those docs. Lock levels for individual ALTER TABLE forms are the part to re-check when you move major versions, against the release notes for your version."
+						},
+						"name": "Which Postgres versions does the table cover?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/postgres/",
+						"name": "Postgres & ActiveRecord",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/postgres-lock-modes/",
+						"name": "Postgres Lock Mode Lookup",
+						"position": 4
+					}
+				]
+			}
+		],
+		"h1": [
+			"Postgres Lock Mode Lookup"
+		],
+		"headingIds": [
+			"lm-detail-heading",
+			"lm-compare-heading",
+			"lm-matrix-heading",
+			"lm-row-heading",
+			"tool-next-heading",
+			"how-it-works",
+			"the-lock-queue",
+			"worked-example-why-your-migration-took-the-site-down",
+			"limitations-and-versions",
+			"the-rails-angle",
+			"faq"
+		]
+	},
+	"/tools/postgres/": {
+		"loc": "https://danialasghar.com/tools/postgres/",
+		"lastmod": null,
+		"title": "Postgres & ActiveRecord Tools | Danial Asghar",
+		"canonical": "https://danialasghar.com/tools/postgres/",
+		"meta": {
+			"description": "Postgres tools for Rails teams: read a deadlock report, look up which lock a statement or migration takes, and size your connection pool. Runs in your browser.",
+			"og:description": "Postgres tools for Rails teams: read a deadlock report, look up which lock a statement or migration takes, and size your connection pool. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Postgres & ActiveRecord Tools | Danial Asghar",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/postgres/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Postgres tools for Rails teams: read a deadlock report, look up which lock a statement or migration takes, and size your connection pool. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Postgres & ActiveRecord Tools | Danial Asghar"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/postgres/",
+						"name": "Postgres & ActiveRecord",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Postgres & ActiveRecord tools"
+		],
+		"headingIds": []
+	},
+	"/tools/sidekiq-retry-calculator/": {
+		"loc": "https://danialasghar.com/tools/sidekiq-retry-calculator/",
+		"lastmod": "2026-11-26T00:00:00.000Z",
+		"title": "Sidekiq Retry Schedule Calculator — Every Retry Time",
+		"canonical": "https://danialasghar.com/tools/sidekiq-retry-calculator/",
+		"meta": {
+			"description": "Calculate every Sidekiq and Active Job retry time, with min, expected and max jitter, and when a failing job reaches the Dead set. Runs in your browser.",
+			"og:description": "Calculate every Sidekiq and Active Job retry time, with min, expected and max jitter, and when a failing job reaches the Dead set. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og/tools/sidekiq-retry-calculator.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Sidekiq Retry Schedule Calculator — Every Retry Time",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/sidekiq-retry-calculator/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Calculate every Sidekiq and Active Job retry time, with min, expected and max jitter, and when a failing job reaches the Dead set. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og/tools/sidekiq-retry-calculator.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Sidekiq Retry Schedule Calculator — Every Retry Time"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-26",
+				"datePublished": "2026-11-26",
+				"description": "Calculate every Sidekiq and Active Job retry time, with min, expected and max jitter, and when a failing job reaches the Dead set. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "Sidekiq Retry Schedule Calculator",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/sidekiq-retry-calculator/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The default is retry: 25, so the job runs 26 times in total: the original attempt plus 25 retries. When the 25th retry fails, Sidekiq moves the job to the Dead set."
+						},
+						"name": "How many times does a Sidekiq job run with the default retry setting?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "With no jitter, the 25 delays add up to 1,763,395 seconds, about 20.4 days. Jitter adds up to about 3,225 seconds more on Sidekiq 8.x and 2,925 seconds on 7.x."
+						},
+						"name": "How long does a failing Sidekiq job take to reach the Dead set by default?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "In 7.x the jitter was rand(10) times (count + 1), so the maximum was 9 × (count + 1). From 8.0 it is rand(10 × (count + 1)), so any whole number from 0 to 10 × (count + 1) − 1 is possible, and the maximum is 10 × (count + 1) − 1. The expected jitter also rises slightly."
+						},
+						"name": "What changed in the Sidekiq 8.0 jitter?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Yes. Sidekiq adds the same version-specific jitter on top of whatever sidekiq_retry_in returns, so a constant 60-second retry on 7.x lands between 60 and 60 + 9 × (count + 1) seconds, and on 8.x between 60 and 60 + 10 × (count + 1) − 1 seconds."
+						},
+						"name": "Does the jitter apply to a custom sidekiq_retry_in delay?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "attempts counts executions, including the first one. The first failure is execution 1, and a retry happens while executions is less than attempts. attempts: 5 therefore allows four retries, and the error is re-raised after the fifth execution fails."
+						},
+						"name": "What does attempts mean in Active Job retry_on?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. The arithmetic runs in your browser. Share links store the settings in the URL fragment, which browsers do not send to the server."
+						},
+						"name": "Does this calculator send my inputs anywhere?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/sidekiq-retry-calculator/",
+						"name": "Sidekiq Retry Schedule Calculator",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Sidekiq Retry Schedule Calculator"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"how-sidekiq-retries-a-failed-job",
+			"the-formula",
+			"transient-and-permanent-errors",
+			"worked-example-25-retries",
+			"active-job-retry_on-versus-native-sidekiq-retries",
+			"limitations",
+			"faq"
+		]
+	},
 	"/topics/": {
 		"loc": "https://danialasghar.com/topics/",
 		"lastmod": null,
@@ -3028,20 +4294,32 @@
 							"itemListElement": [
 								{
 									"@type": "ListItem",
-									"name": "Rails Connection Pool Exhaustion: Fixing ActiveRecord::ConnectionTimeoutError",
+									"name": "Find Blocking Queries in Postgres with pg_locks (Rails)",
 									"position": 1,
+									"url": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/"
+								},
+								{
+									"@type": "ListItem",
+									"name": "Postgres Lock Modes in Rails: FOR UPDATE vs FOR SHARE vs Advisory",
+									"position": 2,
+									"url": "https://danialasghar.com/blog/postgres-lock-modes-rails/"
+								},
+								{
+									"@type": "ListItem",
+									"name": "Rails Connection Pool Exhaustion: Fixing ActiveRecord::ConnectionTimeoutError",
+									"position": 3,
 									"url": "https://danialasghar.com/blog/rails-connection-pool-exhaustion/"
 								},
 								{
 									"@type": "ListItem",
 									"name": "Fixing Rails Deadlocks: ActiveRecord::Deadlocked (40P01) in Production",
-									"position": 2,
+									"position": 4,
 									"url": "https://danialasghar.com/blog/rails-deadlock-activerecord/"
 								},
 								{
 									"@type": "ListItem",
 									"name": "Fixing Postgres Race Conditions & Row-Level Deadlocks in Production Rails",
-									"position": 3,
+									"position": 5,
 									"url": "https://danialasghar.com/blog/postgres-race-conditions-row-locks-rails/"
 								}
 							]
