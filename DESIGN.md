@@ -256,7 +256,24 @@ Header: the lockup (mark at 34px plus "Danial Asghar" in 800 at 1.25rem, -0.03em
 The calculator's result strip: 6px corners, full state-coloured border on a tinted fill, green for OK and clay for risk, each led by a drawn check or cross mask icon.
 
 ### Share Cards
-OG images (`public/og-default.png`, `public/og/*.png`) are white cards: the mark and name lockup top-left, a heavy Bricolage title in ink, a hairline, the topic line in muted grotesk and the URL in ruby at the bottom right.
+OG images (`public/og-default.png`, `public/og/<post>.png`, `public/og/tools/<tool>.png`) are the one surface that is dark by default: a night editorial card per article, 1200×630. Each card shares the frame and gets its own accent, composition and motif, so the feed looks made per article and not stamped from a template. They are rendered from `scripts/og/` with `npm run og` (all cards) or `npm run og -- <slug>` (one card). Each card is one entry in `scripts/og/cards.mjs`.
+
+- **Ground and ink:** night `#0F0F12` ground; title in night-ink `#EDEDF0` (16.4:1); footer topic in night-ink-muted (8.9:1); URL in night-ink. Code and log panels sit on night-panel with a strong night hairline, 6px corners, and may bleed off the right edge.
+- **Brand:** the lockup sits top-left (the mark at 46px with its ruby-night `a`, and "Danial Asghar" at 800/27px). Ruby is the mark's colour only. It never appears in a motif, a title or an accent; the default card shows the mark at display scale as its motif.
+- **Topic accents:** each card has one accent, chosen by topic. Postgres is emerald `#3DDBA4` or cyan `#52D3E8`. Queues (Sidekiq, Solid Queue) are amber `#F4B54E` or coral `#FF8669`. AI workers are violet `#AE98FF`, and time and scheduling is lime `#C3E26A`. Alternate within a family so neighbouring posts differ. A comparison card may pair the two accents of one family. Every accent is at least 8:1 on the ground.
+- **Grid:** the card uses 72px side margins, with the lockup 54px from the top. The footer sits 50px from the bottom on a strong hairline whose first 96px is a 3px accent rule, with the topic line left (grotesk 500/23px) and `danialasghar.com` right (600). The title and motif share the field between them, in one of five layouts:
+  - *split*: title in the left 600px, motif on the right
+  - *mirror*: motif on the left, title on the right
+  - *band*: title on top, motif strip below
+  - *band-top*: motif strip on top, title below
+  - *split-wide*: the default card
+  
+  Vary the layout between neighbouring posts.
+- **Type scale:** titles are Bricolage Grotesque 800 at -0.032em and 1.04 line height, balanced. They auto-fit from 70px (up to 84px for short titles) down to a 40px floor, and hyphenated words never split. Nothing sits above the title: the topic line lives in the footer. Inside motifs, JetBrains Mono (13–22px) is for machine text only: SQL, log lines, Ruby, column names and values. Words such as legends and axis names use the grotesk.
+- **Motif rules:** each card has one focal motif, drawn in HTML/CSS/SVG from the article's own material. Examples are the real lock conflict matrix, the 40P01 log excerpt, a `pg_locks` row, the retry formula's curve, or the gate line of the worker. Illustrative values (pids, jids, job ids) match the numbers the article uses. The motif uses the card's accent and the night neutrals, nothing else. Never use box-and-arrow pipelines, icon clusters, stock or generated imagery, or decoration that carries no fact.
+- **Contrast:** title ≥ 7:1 on the ground; footer and motif labels ≥ 4.5:1. The accent never carries the title or the footer text, only the motif and the footer rule.
+- **Thumbnail rule:** every card must still work at 600×315, with the title readable and the motif's shape recognisable.
+- **Files:** overwrite cards in place and keep their filenames, because post `ogImage` frontmatter and JSON-LD `image` URLs point at them. `ToolLayout.astro` uses `public/og/tools/<slug>.png` whenever that file exists. Cards are under 250 KB.
 
 ## Do's and Don'ts
 

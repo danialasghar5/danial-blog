@@ -6,6 +6,13 @@ import { liveTopics, topicUrl } from '../data/topics';
 import { TOOL_GROUPS, groupById } from '../data/tool-groups';
 import { liveTools, toolHref } from '../utils/tools';
 
+import NewsTicker from './NewsTicker.astro';
+
+interface Props {
+  /** Render the Ruby/Rails news ticker above the header bar (homepage). */
+  ticker?: boolean;
+}
+const { ticker = false } = Astro.props;
 const { pathname } = Astro.url;
 // Topics is folded into the Writing index, so "Writing" also lights up on the
 // /topics/* hub pages. Services is not in this list: it is the header's single
@@ -41,6 +48,7 @@ const topicLinks = [
 ];
 ---
 <a href="#main-content" class="skip-link">Skip to content</a>
+{ticker && <NewsTicker />}
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="brand" aria-label={`${SITE_TITLE}, home`}>

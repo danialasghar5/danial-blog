@@ -10,6 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "icons": "node scripts/generate-icons.mjs",
+    "news:fallback": "node scripts/news-fallback.mjs",
+    "og": "node scripts/og/generate.mjs",
     "seo:baseline": "astro build && node scripts/seo-regression.mjs --baseline",
     "seo:check": "astro build && node scripts/seo-regression.mjs",
     "security:check": "astro build && node scripts/security-check.mjs",
@@ -24,5 +26,8 @@
     "astro": "7.4.13",
     "rehype-autolink-headings": "7.1.0",
     "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "wrangler": "4.166.0"
   }
 }

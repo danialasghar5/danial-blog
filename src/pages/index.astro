@@ -26,7 +26,7 @@ const featuredTopic = getTopic(featured?.data.category);
 const counts = Object.fromEntries(liveTopics().map((t) => [t.slug, posts.filter((p) => p.data.category === t.slug).length]));
 ---
 
-<Page title={`${SITE_TITLE} — Reliability Engineering for Rails & AI Backends`} description={SITE_DESCRIPTION}>
+<Page title={`${SITE_TITLE} — Reliability Engineering for Rails & AI Backends`} description={SITE_DESCRIPTION} ticker>
   <Hero />
 
   <div class="container home-grid">
