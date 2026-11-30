@@ -1,0 +1,271 @@
+---
+// Postgres timeout config builder (TOOLS_ROADMAP.md §7 #12). Markup and one script; the rules,
+// checks and generated config live in logic.ts. DOM is built with createElement, textContent
+// and replaceChildren only. Defaults are an example profile and the values it suggests.
+import { DEFAULTS, KEY_INFO, PG_NAME, ROLE_LABEL, VALUE_KEYS, type Role } from './logic';
+const d = DEFAULTS;
+const roles: Role[] = ['web', 'jobs', 'migrate'];
+const keysFor = (role: Role) => VALUE_KEYS.filter((k) => KEY_INFO[k].role === role);
+---
+
+<div class="pt-build" data-tool-widget>
+	<form id="pt-form" novalidate aria-label="Timeout inputs">
+		<fieldset class="pt-set">
+			<legend>Your workload (example values; use your own)</legend>
+			<div class="tool-fields two-col">
+				<div class="tool-field">
+					<div>
+						<label class="tool-label" for="pt-pg">PostgreSQL version</label>
+						<span class="tool-hint">transaction_timeout needs 17+</span>
+					</div>
+					<select id="pt-pg" class="tool-select" aria-describedby="pt-err-pg">
+						<option value="17" selected={d.pg === '17'}>17 or later</option>
+						<option value="13-16" selected={d.pg === '13-16'}>13 to 16</option>
+					</select>
+					<p class="tool-error" id="pt-err-pg"></p>
+				</div>
+				<div class="tool-field">
+					<div>
+						<label class="tool-label" for="pt-req">Request deadline (s)</label>
+						<span class="tool-hint">When the proxy or Rack timeout gives up</span>
+					</div>
+					<input id="pt-req" class="tool-input" type="text" inputmode="decimal" autocomplete="off" value={d.req} aria-describedby="pt-err-req" />
+					<p class="tool-error" id="pt-err-req"></p>
+				</div>
+				<div class="tool-field">
+					<div>
+						<label class="tool-label" for="pt-webP99">Web query p99 (ms)</label>
+						<span class="tool-hint">Slowest normal query in a request</span>
+					</div>
+					<input id="pt-webP99" class="tool-input" type="text" inputmode="decimal" autocomplete="off" value={d.webP99} aria-describedby="pt-err-webP99" />
+					<p class="tool-error" id="pt-err-webP99"></p>
+				</div>
+				<div class="tool-field">
+					<div>
+						<label class="tool-label" for="pt-jobP99">Job query p99 (ms)</label>
+						<span class="tool-hint">Slowest normal query in a job</span>
+					</div>
+					<input id="pt-jobP99" class="tool-input" type="text" inputmode="decimal" autocomplete="off" value={d.jobP99} aria-describedby="pt-err-jobP99" />
+					<p class="tool-error" id="pt-err-jobP99"></p>
+				</div>
+			</div>
+		</fieldset>
+
+		<div class="tool-actions-row">
+			<button type="button" class="btn btn-primary btn-sm" data-apply>Use suggested values</button>
+			<button type="button" class="btn btn-secondary btn-sm" data-reset>Reset to example</button>
+		</div>
+
+		{roles.map((role) => (
+			<fieldset class="pt-set">
+				<legend>{ROLE_LABEL[role]}</legend>
+				<div class="tool-fields two-col">
+					{keysFor(role).map((k) => (
+						<div class="tool-field" data-field={k}>
+							<div>
+								<label class="tool-label pt-param" for={`pt-${k}`}>{PG_NAME[KEY_INFO[k].param]}</label>
+								<span class="tool-hint" data-suggest={k}></span>
+							</div>
+							<input id={`pt-${k}`} class="tool-input" type="text" autocomplete="off" spellcheck="false" value={d[k]} aria-describedby={`pt-err-${k}`} />
+							<p class="tool-error" id={`pt-err-${k}`}></p>
+						</div>
+					))}
+				</div>
+			</fieldset>
+		))}
+		<p class="tool-hint">Durations as Postgres writes them: 500ms, 5s, 2min, 1h. A plain number is milliseconds; 0 turns the timeout off.</p>
+	</form>
+
+	<section class="tool-result" data-result aria-label="Timeout configuration result" hidden>
+		<p class="tool-verdict" data-verdict><span class="state" data-verdict-word></span> <span data-verdict-text></span></p>
+		<p class="tool-hint" data-notice hidden></p>
+		<ul class="pt-findings" data-findings></ul>
+		<details class="pt-why">
+			<summary>How the suggestions were worked out</summary>
+			<ul data-reasons></ul>
+		</details>
+		<div class="tool-output">
+			<div class="tool-output-head"><span>config/database.yml</span></div>
+			<pre tabindex="0"><code data-yml></code></pre>
+		</div>
+		<div class="tool-output">
+			<div class="tool-output-head"><span>Per-role defaults (SQL)</span></div>
+			<pre tabindex="0"><code data-sql></code></pre>
+		</div>
+		<div class="tool-output">
+			<div class="tool-output-head"><span>Per-migration lock_timeout</span></div>
+			<pre tabindex="0"><code data-migration></code></pre>
+		</div>
+	</section>
+</div>
+
+<style is:global>
+	.pt-build [hidden] { display: none !important; }
+	.pt-build .pt-set { border: 0; margin: 0 0 var(--space-5); padding: 0; min-width: 0; }
+	.pt-build .pt-set legend { font-size: var(--fs-sm); font-weight: 600; padding: 0; margin-bottom: var(--space-1); }
+	.pt-build .tool-actions-row { margin: 0 0 var(--space-6); }
+	.pt-build .tool-fields { grid-template-columns: minmax(0, 1fr); }
+	@media (min-width: 720px) { .pt-build .tool-fields.two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+	.pt-build .tool-field > div { flex: 1 1 9rem; min-width: 0; }
+	.pt-build .pt-param { font-family: var(--font-mono); font-size: var(--fs-xs); overflow-wrap: anywhere; }
+	@media (max-width: 560px) {
+		.pt-build .tool-field > input, .pt-build .tool-field > select { width: 100%; max-width: 100%; }
+		.pt-build .tool-field > div { flex-basis: 100%; }
+	}
+	.pt-build .pt-findings { margin: var(--space-4) 0 0; padding-left: 1.2rem; font-size: var(--fs-sm); }
+	.pt-build .pt-findings li + li { margin-top: .35rem; }
+	.pt-build .pt-findings .lvl { font-weight: 700; }
+	.pt-build .pt-findings .lvl-risk, .pt-build .pt-findings .lvl-warn { color: var(--dg-hazard); }
+	.pt-build .pt-findings .lvl-info { color: var(--text-muted); }
+	.pt-build .pt-why { margin-top: var(--space-4); font-size: var(--fs-sm); }
+	.pt-build .pt-why summary { cursor: pointer; color: var(--text-muted); }
+	.pt-build .pt-why ul { padding-left: 1.2rem; color: var(--text-muted); }
+	.pt-build .pt-why code { font-size: var(--fs-xs); }
+	.pt-build .tool-output pre code { white-space: pre; }
+</style>
+
+<script>
+	import {
+		DEFAULTS,
+		HASH_KEYS,
+		KEY_INFO,
+		PG_NAME,
+		ROLE_LABEL,
+		VALUE_KEYS,
+		buildReport,
+		formatDuration,
+		parseInput,
+		parseProfile,
+		sanitizeShared,
+		suggest,
+		toHashState,
+		type RawInput,
+	} from './logic';
+	import { decodeHashState } from '../_shared/hash-state';
+
+	const root = document.querySelector<HTMLElement>('.pt-build[data-tool-widget]');
+	if (root) setup(root);
+
+	function setup(root: HTMLElement): void {
+		const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+		const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel) as T;
+		const field = (k: string) => byId<HTMLInputElement | HTMLSelectElement>(`pt-${k}`);
+		const resultEl = q('[data-result]');
+		const notice = q('[data-notice]');
+		const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, cls?: string): HTMLElementTagNameMap[K] => {
+			const n = document.createElement(tag);
+			if (text !== undefined) n.textContent = text;
+			if (cls) n.className = cls;
+			return n;
+		};
+
+		const readRaw = (): RawInput => Object.fromEntries(HASH_KEYS.map((k) => [k, field(k).value])) as RawInput;
+		const writeRaw = (raw: RawInput): void => {
+			for (const k of HASH_KEYS) field(k).value = raw[k] ?? DEFAULTS[k];
+		};
+		const showErrors = (errors: { field: string; message: string }[]): void => {
+			for (const k of HASH_KEYS) {
+				const msg = errors.find((e) => e.field === k)?.message ?? '';
+				byId<HTMLElement>(`pt-err-${k}`).textContent = msg;
+				field(k).setAttribute('aria-invalid', msg ? 'true' : 'false');
+			}
+		};
+
+		/** Suggestions follow the profile live; they fill the value fields only on request. */
+		const paintSuggestions = (): ReturnType<typeof suggest> | null => {
+			const pr = parseProfile(readRaw());
+			const s = pr.ok ? suggest(pr.value) : null;
+			const pg17 = field('pg').value === '17';
+			for (const k of VALUE_KEYS) {
+				q(`[data-suggest="${k}"]`).textContent = s ? `Suggested: ${formatDuration(s[k].ms)}` : 'Fix the workload fields for a suggestion';
+				if (KEY_INFO[k].param === 'tx') q(`[data-field="${k}"]`).hidden = !pg17;
+			}
+			q('[data-reasons]').replaceChildren(
+				...(s
+					? VALUE_KEYS.filter((k) => pg17 || KEY_INFO[k].param !== 'tx').map((k) => {
+							const li = el('li');
+							const code = el('code', `${PG_NAME[KEY_INFO[k].param]} = ${formatDuration(s[k].ms)}`);
+							li.append(`${ROLE_LABEL[KEY_INFO[k].role]}: `, code, `. ${s[k].reason}`);
+							return li;
+						})
+					: []),
+			);
+			return s;
+		};
+
+		let linkNotice = '';
+		const run = (): void => {
+			paintSuggestions();
+			const r = parseInput(readRaw());
+			if (!r.ok) {
+				showErrors(r.errors);
+				resultEl.hidden = true;
+				root.dispatchEvent(new CustomEvent('tool:clear', { bubbles: true, detail: {} }));
+				root.dispatchEvent(new CustomEvent('tool:error', { bubbles: true, detail: { message: r.errors[0]?.message ?? 'Check the inputs.' } }));
+				return;
+			}
+			showErrors([]);
+			const report = buildReport(r.value);
+			q('[data-verdict]').className = `tool-verdict ${report.risk ? 'is-risk' : report.verdictWord === 'Review' ? 'is-warn' : 'is-ok'}`;
+			q('[data-verdict-word]').textContent = report.verdictWord;
+			q('[data-verdict-text]').textContent = report.verdict;
+			notice.textContent = linkNotice;
+			notice.hidden = !linkNotice;
+			linkNotice = '';
+			const word = { risk: 'Fix', warn: 'Review', info: 'Note' } as const;
+			q('[data-findings]').replaceChildren(
+				...report.findings.map((f) => {
+					const li = el('li');
+					li.append(el('span', `${word[f.level]}: `, `lvl lvl-${f.level}`), f.text);
+					return li;
+				}),
+			);
+			q('[data-yml]').textContent = report.yml;
+			q('[data-sql]').textContent = report.sql;
+			q('[data-migration]').textContent = report.migration;
+			resultEl.hidden = false;
+			root.dispatchEvent(
+				new CustomEvent('tool:result', {
+					bubbles: true,
+					detail: { text: report.plainText, state: toHashState(r.value), cta: report.cta, tone: report.tone },
+				}),
+			);
+		};
+
+		let timer: number | undefined;
+		const later = (): void => {
+			window.clearTimeout(timer);
+			timer = window.setTimeout(run, 150);
+		};
+		root.querySelector('form')?.addEventListener('submit', (e) => {
+			e.preventDefault();
+			run();
+		});
+		root.addEventListener('input', later);
+		field('pg').addEventListener('change', run);
+		q<HTMLButtonElement>('[data-apply]').addEventListener('click', () => {
+			const s = paintSuggestions();
+			if (!s) return run();
+			for (const k of VALUE_KEYS) field(k).value = formatDuration(s[k].ms);
+			run();
+		});
+		q<HTMLButtonElement>('[data-reset]').addEventListener('click', () => {
+			writeRaw({});
+			try {
+				history.replaceState(null, '', location.pathname + location.search);
+			} catch {
+				/* the hash stays */
+			}
+			run();
+		});
+
+		// Share link: each value re-validated; invalid ones fall back to the example, with a notice.
+		const shared = decodeHashState(location.hash, HASH_KEYS);
+		if (shared) {
+			const { raw, dropped } = sanitizeShared(shared);
+			writeRaw(raw);
+			if (dropped.length) linkNotice = `Ignored invalid values from the link: ${dropped.join(', ')}.`;
+		}
+		run();
+	}
+</script>
