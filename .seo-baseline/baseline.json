@@ -3376,9 +3376,15 @@
 					},
 					{
 						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/jobs/",
+						"name": "Jobs & Queues",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
 						"item": "https://danialasghar.com/tools/job-queue-capacity-calculator/",
 						"name": "Job Queue Capacity Calculator",
-						"position": 3
+						"position": 4
 					}
 				]
 			}
@@ -3397,6 +3403,84 @@
 			"the-rails-angle",
 			"faq"
 		]
+	},
+	"/tools/jobs/": {
+		"loc": "https://danialasghar.com/tools/jobs/",
+		"lastmod": null,
+		"title": "Jobs & Queues Tools | Danial Asghar",
+		"canonical": "https://danialasghar.com/tools/jobs/",
+		"meta": {
+			"description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, worked out from your own numbers. Runs in your browser.",
+			"og:description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, worked out from your own numbers. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Jobs & Queues Tools | Danial Asghar",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/jobs/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, worked out from your own numbers. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Jobs & Queues Tools | Danial Asghar"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/jobs/",
+						"name": "Jobs & Queues",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Jobs & Queues tools"
+		],
+		"headingIds": []
 	},
 	"/tools/postgres-deadlock-analyzer/": {
 		"loc": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
@@ -3753,6 +3837,181 @@
 			"faq"
 		]
 	},
+	"/tools/postgres-timeout-config-builder/": {
+		"loc": "https://danialasghar.com/tools/postgres-timeout-config-builder/",
+		"lastmod": "2026-11-30T00:00:00.000Z",
+		"title": "Postgres Timeout Builder: statement_timeout, lock_timeout",
+		"canonical": "https://danialasghar.com/tools/postgres-timeout-config-builder/",
+		"meta": {
+			"description": "Build statement_timeout, lock_timeout and idle-in-transaction settings for Rails web, jobs and migrations, checked for conflicts. Runs in your browser.",
+			"og:description": "Build statement_timeout, lock_timeout and idle-in-transaction settings for Rails web, jobs and migrations, checked for conflicts. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Postgres Timeout Builder: statement_timeout, lock_timeout",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/postgres-timeout-config-builder/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Build statement_timeout, lock_timeout and idle-in-transaction settings for Rails web, jobs and migrations, checked for conflicts. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Postgres Timeout Builder: statement_timeout, lock_timeout"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-30",
+				"datePublished": "2026-11-30",
+				"description": "Build statement_timeout, lock_timeout and idle-in-transaction settings for Rails web, jobs and migrations, checked for conflicts. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "Postgres Timeout Config Builder",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/postgres-timeout-config-builder/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "statement_timeout limits the whole statement, from the moment it reaches the server until it finishes. lock_timeout limits only the time a statement waits to acquire a lock, and it applies to each lock separately. A query blocked behind a migration hits lock_timeout; a slow query that never waits hits statement_timeout."
+						},
+						"name": "What is the difference between statement_timeout and lock_timeout?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "If it is the same or higher, statement_timeout always fires first, so lock_timeout never does anything. The PostgreSQL documentation calls that setting rather pointless. Keep lock_timeout well below statement_timeout so lock waits fail fast and are reported as lock timeouts."
+						},
+						"name": "Why should lock_timeout be lower than statement_timeout?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The PostgreSQL documentation says no, because it would affect every session, including maintenance, backups and migrations. Set it per role with ALTER ROLE, or per connection from Rails with the variables key in database.yml, so each workload gets its own value."
+						},
+						"name": "Should I set statement_timeout in postgresql.conf?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "A statement cancelled by statement_timeout raises ActiveRecord::QueryCanceled, and a lock wait that hits lock_timeout raises ActiveRecord::LockWaitTimeout. The idle-in-transaction and transaction timeouts end the whole session, so the connection is closed and the next query on it fails with a connection error."
+						},
+						"name": "What does Rails raise when a timeout fires?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Only on PostgreSQL 17 or later; earlier versions do not have it. It ends the session when a transaction, idle or not, runs longer than the limit. If it is not longer than statement_timeout or idle_in_transaction_session_timeout, Postgres ignores the longer of the two."
+						},
+						"name": "Can I use transaction_timeout?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "A migration with disable_ddl_transaction! does not run inside a transaction, and SET LOCAL outside a transaction only produces a warning. Use a plain SET there and restore the previous value afterwards, as the generated migration does."
+						},
+						"name": "Why does SET LOCAL lock_timeout do nothing in my concurrent index migration?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "They are starting points produced by simple rules from the numbers you enter, such as half the request deadline for web queries. They are not measured from your traffic. Check them against your slowest real queries before you ship them, and watch for new timeout errors after the change."
+						},
+						"name": "Are the suggested values recommendations?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/postgres/",
+						"name": "Postgres & ActiveRecord",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/postgres-timeout-config-builder/",
+						"name": "Postgres Timeout Config Builder",
+						"position": 4
+					}
+				]
+			}
+		],
+		"h1": [
+			"Postgres Timeout Config Builder"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"why-every-rails-app-needs-timeouts",
+			"how-it-works",
+			"worked-example",
+			"the-rails-angle",
+			"limitations-and-assumptions",
+			"faq"
+		]
+	},
 	"/tools/postgres/": {
 		"loc": "https://danialasghar.com/tools/postgres/",
 		"lastmod": null,
@@ -3830,6 +4089,689 @@
 			"Postgres & ActiveRecord tools"
 		],
 		"headingIds": []
+	},
+	"/tools/puma-workers-threads-calculator/": {
+		"loc": "https://danialasghar.com/tools/puma-workers-threads-calculator/",
+		"lastmod": "2026-11-30T00:00:00.000Z",
+		"title": "Puma Workers & Threads Calculator — Sizing Guide",
+		"canonical": "https://danialasghar.com/tools/puma-workers-threads-calculator/",
+		"meta": {
+			"description": "Size Puma workers and threads from CPU cores, memory and I/O wait, then copy the puma.rb and database.yml settings. Runs in your browser; nothing is sent.",
+			"og:description": "Size Puma workers and threads from CPU cores, memory and I/O wait, then copy the puma.rb and database.yml settings. Runs in your browser; nothing is sent.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Puma Workers & Threads Calculator — Sizing Guide",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/puma-workers-threads-calculator/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Size Puma workers and threads from CPU cores, memory and I/O wait, then copy the puma.rb and database.yml settings. Runs in your browser; nothing is sent.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Puma Workers & Threads Calculator — Sizing Guide"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-30",
+				"datePublished": "2026-11-30",
+				"description": "Size Puma workers and threads from CPU cores, memory and I/O wait, then copy the puma.rb and database.yml settings. Runs in your browser; nothing is sent.",
+				"isAccessibleForFree": true,
+				"name": "Puma Workers & Threads Calculator",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/puma-workers-threads-calculator/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "That is the usual starting point, and it is the upper limit this calculator uses for cluster mode. Use fewer workers when memory runs out first. Each worker is a separate process with its own copy of the application, so workers multiply memory, not just CPU."
+						},
+						"name": "Should Puma workers equal my CPU core count?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It is a sensible default, not a measured answer. Three threads suit an app where roughly half of each request is waiting on the database or other I/O. Apps with very little I/O wait need fewer threads, and apps that wait on slow external calls can use more, though latency usually starts to suffer from GVL contention well before the 16-thread cap in this calculator."
+						},
+						"name": "Is the Rails default of 3 threads right for my app?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Threads in one process take turns running Ruby under the GVL. Past the point where the process has enough threads to keep one core busy during I/O waits, extra threads mostly queue for the GVL, so each request waits longer while throughput barely moves. Measure p95 latency when you change the thread count, not just throughput."
+						},
+						"name": "Why does adding threads sometimes make latency worse?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It can. Puma loads the application once in the master process before forking workers, so pages that are not written to can be shared with copy-on-write. Puma documents copy-on-write as the reason cluster mode uses less memory per process. The calculator counts each worker at its full RSS, so it overstates memory when sharing is high. Measure real usage before you trust either number."
+						},
+						"name": "Does preload_app! reduce memory?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Under production load, after warm-up, read the resident set size of each worker process (ps -o rss= -p PID, or your APM host metrics) and take the typical value, not the peak of a single boot. Repeat after a few deploys, because gems and caches change the footprint."
+						},
+						"name": "How do I measure memory per worker?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Each Puma process holds its own pool, sized to at least its thread count. The total is processes times pool size. If Solid Queue runs inside Puma, add its worker threads plus two to each process pool. The connection pool calculator checks that total against Postgres max_connections."
+						},
+						"name": "How many database connections does this setup use?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/puma-workers-threads-calculator/",
+						"name": "Puma Workers & Threads Calculator",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Puma Workers & Threads Calculator"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"how-it-works",
+			"sizing-threads-by-io-wait",
+			"sizing-workers-by-cpu-and-memory",
+			"capacity-and-which-limit-binds",
+			"worked-example",
+			"what-it-means-for-the-database-pool",
+			"limitations-and-assumptions",
+			"faq"
+		]
+	},
+	"/tools/rails-safe-migration-checker/": {
+		"loc": "https://danialasghar.com/tools/rails-safe-migration-checker/",
+		"lastmod": "2026-11-30T00:00:00.000Z",
+		"title": "Rails Safe Migration Checker: Locks and Safer Rewrites",
+		"canonical": "https://danialasghar.com/tools/rails-safe-migration-checker/",
+		"meta": {
+			"description": "Paste a Rails migration to see the Postgres lock each line takes, its risk and a safer rewrite. Runs in your browser; nothing is sent to a server.",
+			"og:description": "Paste a Rails migration to see the Postgres lock each line takes, its risk and a safer rewrite. Runs in your browser; nothing is sent to a server.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Rails Safe Migration Checker: Locks and Safer Rewrites",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/rails-safe-migration-checker/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Paste a Rails migration to see the Postgres lock each line takes, its risk and a safer rewrite. Runs in your browser; nothing is sent to a server.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Rails Safe Migration Checker: Locks and Safer Rewrites"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-30",
+				"datePublished": "2026-11-30",
+				"description": "Paste a Rails migration to see the Postgres lock each line takes, its risk and a safer rewrite. Runs in your browser; nothing is sent to a server.",
+				"isAccessibleForFree": true,
+				"name": "Rails Safe Migration Checker",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/rails-safe-migration-checker/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "A DDL statement needs a lock on the table, and it waits if another transaction holds a conflicting one. While it waits, every later request for that table queues behind it in Postgres, so the wait reaches the app within seconds. The migration itself may be fast; the queue is what fails."
+						},
+						"name": "Why does a migration that runs in seconds take the site down?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Yes. CREATE INDEX CONCURRENTLY cannot run inside a transaction block, and Rails wraps each migration in one unless the class calls disable_ddl_transaction!. Keep the concurrent index in a migration of its own, so a failed build does not leave other statements half applied."
+						},
+						"name": "Do I always need disable_ddl_transaction! for a concurrent index?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It depends on the default. A constant default is stored in the catalog, and existing rows are not rewritten. A volatile default such as gen_random_uuid() is computed per row, which rewrites the table while ACCESS EXCLUSIVE is held. A stable expression such as now() does not rewrite, but every existing row receives the same value."
+						},
+						"name": "Is adding a column with a default safe on Postgres 13 to 17?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It adds the constraint without scanning existing rows, so new rows are checked from that point on. The existing rows are checked later by validate_foreign_key or validate_check_constraint, which take a weaker lock that lets reads and writes continue."
+						},
+						"name": "What does validate: false do on a foreign key or check constraint?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The SQL inside execute is an arbitrary string, and the scanner does not parse SQL. The checker shows the statement and points you to the lock mode lookup, where you can look up each operation by name. Raw SQL is where the least obvious locks tend to sit, so read it yourself."
+						},
+						"name": "Why does the checker not analyze execute statements?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Choose a value the migration can wait for before it gives up, often a few seconds. The goal is a migration that fails quickly and can be retried, not one that queues behind traffic. The right number depends on your request load, so test it on a copy with production-sized tables."
+						},
+						"name": "Which lock_timeout should a migration use?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The page reads the text in your browser and does not send it anywhere. The share link stores only the number of findings, so opening a shared link shows the counts and asks you to paste the migration again."
+						},
+						"name": "Does the checker see my migration?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/postgres/",
+						"name": "Postgres & ActiveRecord",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/rails-safe-migration-checker/",
+						"name": "Rails Safe Migration Checker",
+						"position": 4
+					}
+				]
+			}
+		],
+		"h1": [
+			"Rails Safe Migration Checker"
+		],
+		"headingIds": [
+			"rsm-result-heading",
+			"tool-next-heading",
+			"how-it-works",
+			"why-a-brief-statement-still-takes-the-site-down",
+			"the-patterns-and-their-safer-forms",
+			"set-a-lock_timeout",
+			"worked-example",
+			"versions-and-limits",
+			"credit",
+			"faq"
+		]
+	},
+	"/tools/retry-backoff-jitter-visualizer/": {
+		"loc": "https://danialasghar.com/tools/retry-backoff-jitter-visualizer/",
+		"lastmod": "2026-11-30T00:00:00.000Z",
+		"title": "Backoff and Jitter Visualizer: Full, Equal, Decorrelated",
+		"canonical": "https://danialasghar.com/tools/retry-backoff-jitter-visualizer/",
+		"meta": {
+			"description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in your browser.",
+			"og:description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Backoff and Jitter Visualizer: Full, Equal, Decorrelated",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/retry-backoff-jitter-visualizer/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Backoff and Jitter Visualizer: Full, Equal, Decorrelated"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-30",
+				"datePublished": "2026-11-30",
+				"description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "Retry Backoff & Jitter Visualizer",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/retry-backoff-jitter-visualizer/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "All three start from capped exponential backoff, min(cap, base × 2^attempt). Full jitter picks a random delay between zero and that value. Equal jitter keeps half of it and randomizes the other half, so it never retries almost at once. Decorrelated jitter picks a random delay between the base and three times the previous delay, then caps it, so each client wanders on its own path."
+						},
+						"name": "What is the difference between full, equal and decorrelated jitter?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The AWS article that defined these three found that plain exponential backoff did the most work and took the longest, that equal jitter did slightly more work than full jitter and took much longer, and that the choice between full and decorrelated jitter was less clear. Full jitter is the simplest to write as a stateless function, which is what Sidekiq and Active Job give you."
+						},
+						"name": "Which jitter strategy should I use?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Because it can pick a delay close to zero. With a 1 second base, the first and second retries of every client fall somewhere in the first few seconds, so they pile up there. A larger base, or equal jitter, keeps the early retries apart. The tool reports this as Bunched rather than hiding it."
+						},
+						"name": "Why does full jitter sometimes put more retries in the first second than no jitter at all?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Yes. Sidekiq 8.x adds rand(10 × (count + 1)) seconds to every retry delay, including the value your sidekiq_retry_in block returns. Sidekiq 7.x adds rand(10) × (count + 1). Both are small next to the count⁴ + 15 base at later retries, but they do spread the early ones by several seconds."
+						},
+						"name": "Does Sidekiq already add jitter to retries?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Not at the first retries. With wait: :polynomially_longer and the default retry_jitter of 0.15, the first retry waits 3 seconds plus up to 0.15 seconds, so a burst of failures retries within the same fraction of a second. The spread grows with the fourth power of the execution count, so later retries do separate."
+						},
+						"name": "Is Active Job retry_on jitter enough to prevent a retry storm?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The seed makes the simulation repeatable: the same inputs and seed always produce the same picture, so a share link shows exactly what you saw and the tests can check fixed values. Press New seed to draw a different run; the shape should stay the same, only the details move."
+						},
+						"name": "Why is a seed needed? Real retries are random."
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. Every client fails at time zero and every retry fails, so you see the whole schedule. Real retries stop when a call succeeds, which thins out the later waves. The tool answers a narrower question: how tightly do the retries arrive while the dependency is still down?"
+						},
+						"name": "Does the tool model the service recovering or jobs succeeding?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/jobs/",
+						"name": "Jobs & Queues",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/retry-backoff-jitter-visualizer/",
+						"name": "Retry Backoff & Jitter Visualizer",
+						"position": 4
+					}
+				]
+			}
+		],
+		"h1": [
+			"Retry Backoff & Jitter Visualizer"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"why-retries-collide",
+			"how-it-works",
+			"worked-example",
+			"the-rails-angle",
+			"limitations-and-assumptions",
+			"faq"
+		]
+	},
+	"/tools/sidekiq-concurrency-memory-planner/": {
+		"loc": "https://danialasghar.com/tools/sidekiq-concurrency-memory-planner/",
+		"lastmod": "2026-11-30T00:00:00.000Z",
+		"title": "Sidekiq Concurrency and Memory Planner for Containers",
+		"canonical": "https://danialasghar.com/tools/sidekiq-concurrency-memory-planner/",
+		"meta": {
+			"description": "Plan Sidekiq concurrency and processes per container from memory limit, CPUs and per-thread memory, with pool and connection totals. Runs in your browser.",
+			"og:description": "Plan Sidekiq concurrency and processes per container from memory limit, CPUs and per-thread memory, with pool and connection totals. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Sidekiq Concurrency and Memory Planner for Containers",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/sidekiq-concurrency-memory-planner/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Plan Sidekiq concurrency and processes per container from memory limit, CPUs and per-thread memory, with pool and connection totals. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Sidekiq Concurrency and Memory Planner for Containers"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-11-30",
+				"datePublished": "2026-11-30",
+				"description": "Plan Sidekiq concurrency and processes per container from memory limit, CPUs and per-thread memory, with pool and connection totals. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "Sidekiq Concurrency & Memory Planner",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/sidekiq-concurrency-memory-planner/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Start from Sidekiq's default of 5 threads per process and raise it only while jobs spend most of their time waiting on the database, Redis or HTTP. Sidekiq's own documentation recommends staying at or below 50. CPU-bound jobs gain little from extra threads, because one process runs Ruby on one core at a time."
+						},
+						"name": "What concurrency should Sidekiq use?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Read the resident set size of a Sidekiq process right after boot for the baseline. Then read it again after it has run a full mix of production jobs at its normal concurrency, subtract the baseline, and divide by the thread count. Repeat after a deploy, since gems and caches change the numbers."
+						},
+						"name": "How do I measure memory per process and per thread?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Sidekiq's Memory wiki says glibc's allocator clashes badly with Ruby's multithreading and bloats quickly. It recommends setting MALLOC_ARENA_MAX=2, or switching to jemalloc. A single job that loads thousands of records at once is the other common cause; the same page suggests find_in_batches for large result sets."
+						},
+						"name": "Why does Sidekiq memory keep growing on Linux?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "One process uses at most one core for Ruby. Containers with one CPU suit a single process. On larger containers, either run several processes, for example with Sidekiq Enterprise sidekiqswarm, or run more, smaller containers. The planner shows how many processes the memory limit allows before the CPU count becomes the limit."
+						},
+						"name": "Should I run one Sidekiq process per container or several?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Each process needs an Active Record pool at least as large as its concurrency, so the total is containers times processes times concurrency. Check that total, together with your web processes, against Postgres max_connections in the connection pool calculator."
+						},
+						"name": "How many database connections will Sidekiq use?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The container is killed when its memory passes the limit. Headroom keeps part of the limit free for spikes: a large job, a slow garbage collection cycle, or growth between deploys. The verdict is Tight above 85% of the usable memory, and Risk above it."
+						},
+						"name": "What does headroom protect against?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/jobs/",
+						"name": "Jobs & Queues",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/sidekiq-concurrency-memory-planner/",
+						"name": "Sidekiq Concurrency & Memory Planner",
+						"position": 4
+					}
+				]
+			}
+		],
+		"h1": [
+			"Sidekiq Concurrency & Memory Planner"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"how-it-works",
+			"worked-example",
+			"choosing-concurrency",
+			"the-rails-angle",
+			"limitations-and-assumptions",
+			"faq"
+		]
 	},
 	"/tools/sidekiq-retry-calculator/": {
 		"loc": "https://danialasghar.com/tools/sidekiq-retry-calculator/",
@@ -3972,9 +4914,15 @@
 					},
 					{
 						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/jobs/",
+						"name": "Jobs & Queues",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
 						"item": "https://danialasghar.com/tools/sidekiq-retry-calculator/",
 						"name": "Sidekiq Retry Schedule Calculator",
-						"position": 3
+						"position": 4
 					}
 				]
 			}
