@@ -11,6 +11,7 @@ import {
 	parseInput,
 	peakInWindow,
 	rubySnippet,
+	sanitizeShared,
 	simulate,
 	toHashState,
 	type RawInput,
@@ -229,4 +230,12 @@ test('share link round-trips exactly and is re-validated', () => {
 	const evil = decodeHashState('#v=1&strategy=eval&clients=1e9&other=x', HASH_KEYS) as RawInput;
 	assert.equal((evil as Record<string, string>).other, undefined);
 	assert.equal(parseInput(evil).ok, false);
+});
+
+test('share link: invalid values are dropped one by one and reported', () => {
+	const { raw, dropped } = sanitizeShared({ strategy: 'nope', base: '10', cap: '5', clients: '20', seed: '-3', window: '2' });
+	assert.deepEqual(dropped.sort(), ['cap', 'seed', 'strategy']);
+	assert.deepEqual(raw, { base: '10', clients: '20', window: '2' });
+	assert.ok(parseInput(raw).ok);
+	assert.deepEqual(sanitizeShared({ base: '0.5', cap: '2' }), { raw: { base: '0.5', cap: '2' }, dropped: [] });
 });

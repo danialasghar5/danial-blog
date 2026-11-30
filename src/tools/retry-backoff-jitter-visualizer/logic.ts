@@ -116,6 +116,32 @@ export function parseInput(raw: RawInput = {}): Result<Settings> {
 }
 
 /**
+ * Share-link values (§12.6): each one is validated on its own, then together; anything invalid is
+ * dropped (it falls back to the default) and its key is reported so the page can say so.
+ */
+export function sanitizeShared(state: Record<string, string>): { raw: RawInput; dropped: string[] } {
+	const raw: RawInput = {};
+	const dropped: string[] = [];
+	for (const key of HASH_KEYS) {
+		const v = state[key];
+		if (v === undefined) continue;
+		// base and cap are checked against each other afterwards, not against the other's default.
+		const other = key === 'base' ? { cap: String(LIMITS.cap.max) } : key === 'cap' ? { base: String(LIMITS.base.min) } : {};
+		if (parseInput({ [key]: v, ...other }).ok) raw[key] = v;
+		else dropped.push(key);
+	}
+	if (!parseInput(raw).ok) {
+		delete raw.cap;
+		if (!dropped.includes('cap')) dropped.push('cap');
+		if (!parseInput(raw).ok) {
+			delete raw.base;
+			if (!dropped.includes('base')) dropped.push('base');
+		}
+	}
+	return { raw, dropped };
+}
+
+/**
  * mulberry32: a small 32-bit seeded PRNG (public domain, Tommy Ettinger). Returns floats in [0, 1).
  * Not cryptographic; used only so a simulation can be replayed from its seed.
  */
