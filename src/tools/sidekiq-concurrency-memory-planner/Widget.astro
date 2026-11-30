@@ -1,0 +1,204 @@
+---
+// Sidekiq concurrency and memory planner (TOOLS_ROADMAP.md §7 #4). Markup and one script;
+// the arithmetic lives in logic.ts. DOM is built with createElement, textContent and
+// replaceChildren only. Defaults are example values, rendered into value="".
+import { DEFAULTS } from './logic';
+const d = DEFAULTS;
+const fields = [
+	{ key: 'memLimit', label: 'Container memory limit (MB)', hint: 'The hard limit the container is killed at', mode: 'decimal' },
+	{ key: 'cpus', label: 'CPUs per container', hint: 'Fractions allowed, e.g. 0.5', mode: 'decimal' },
+	{ key: 'baseline', label: 'Memory per process at rest (MB)', hint: 'RSS after boot, before jobs run', mode: 'decimal' },
+	{ key: 'perThread', label: 'Extra memory per busy thread (MB)', hint: 'Growth per thread under load', mode: 'decimal' },
+	{ key: 'concurrency', label: 'Concurrency (threads)', hint: 'Per process. Sidekiq default: 5', mode: 'numeric' },
+	{ key: 'headroom', label: 'Headroom (%)', hint: 'Kept free below the limit, 0–50', mode: 'decimal' },
+	{ key: 'containers', label: 'Containers', hint: 'Sidekiq containers or hosts', mode: 'numeric' },
+] as const;
+---
+
+<div class="sk-plan" data-tool-widget>
+	<form id="sk-form" novalidate aria-label="Sidekiq sizing inputs">
+		<div class="tool-fields two-col">
+			{fields.map((f) => (
+				<div class="tool-field">
+					<div>
+						<label class="tool-label" for={`sk-${f.key}`}>{f.label}</label>
+						<span class="tool-hint">{f.hint}</span>
+					</div>
+					<input class="tool-input" id={`sk-${f.key}`} type="text" inputmode={f.mode} autocomplete="off" value={d[f.key]} aria-describedby={`sk-err-${f.key}`} />
+					<p class="tool-error" id={`sk-err-${f.key}`}></p>
+				</div>
+			))}
+			<div class="tool-field">
+				<div>
+					<label class="tool-label" for="sk-multi">Several processes per container</label>
+					<span class="tool-hint">sidekiqswarm or a process manager</span>
+				</div>
+				<input type="checkbox" id="sk-multi" checked={d.multi === 'true'} aria-describedby="sk-err-multi" />
+				<p class="tool-error" id="sk-err-multi"></p>
+			</div>
+		</div>
+		<div class="tool-actions-row">
+			<button type="button" class="btn btn-secondary btn-sm" data-reset>Reset to examples</button>
+		</div>
+	</form>
+
+	<section class="tool-result" data-result aria-label="Sidekiq sizing result" hidden>
+		<p class="tool-verdict" data-verdict><span class="state" data-verdict-word></span> <span data-verdict-text></span></p>
+		<p class="tool-hint" data-notice hidden></p>
+		<dl class="tool-metrics" data-metrics></dl>
+		<ul class="sk-why" data-why></ul>
+		<div class="tool-output">
+			<div class="tool-output-head"><span>Environment, start command and database.yml</span></div>
+			<pre tabindex="0"><code data-config></code></pre>
+		</div>
+		<p class="tool-hint sk-links">
+			Check the connection total against Postgres in the <a href="/tools/connection-pool-calculator/">connection pool calculator</a>, and size the web side with the <a href="/tools/puma-workers-threads-calculator/">Puma workers and threads calculator</a>.
+		</p>
+	</section>
+</div>
+
+<style is:global>
+	.sk-plan [hidden] { display: none !important; }
+	.sk-plan .tool-fields { grid-template-columns: minmax(0, 1fr); }
+	@media (min-width: 720px) { .sk-plan .tool-fields.two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+	.sk-plan .tool-field > div { flex: 1 1 9rem; min-width: 0; }
+	@media (max-width: 560px) {
+		.sk-plan .tool-field > input.tool-input { width: 100%; max-width: 100%; }
+		.sk-plan .tool-field > div { flex-basis: 100%; }
+	}
+	.sk-plan .tool-metrics .tool-metric dd { overflow-wrap: anywhere; }
+	.sk-plan .tool-metric .tool-hint { font-family: var(--font-sans); font-size: var(--fs-xs); }
+	.sk-plan .sk-why { margin: var(--space-4) 0 0; padding-left: 1.2rem; font-size: var(--fs-sm); color: var(--text-muted); }
+	.sk-plan .sk-why li + li { margin-top: .3rem; }
+	.sk-plan .sk-links { margin-top: var(--space-4); }
+	.sk-plan .tool-output pre code { white-space: pre; }
+</style>
+
+<script>
+	import { DEFAULTS, HASH_KEYS, explain, headline, parseInput, plainText, plan, renderConfig, sanitizeShared, toHashState, type RawInput } from './logic';
+	import { decodeHashState } from '../_shared/hash-state';
+	import { formatNumber } from '../_shared/format';
+
+	const root = document.querySelector<HTMLElement>('.sk-plan[data-tool-widget]');
+	if (root) setup(root);
+
+	function setup(root: HTMLElement): void {
+		type Key = (typeof HASH_KEYS)[number];
+		const TEXT_KEYS = HASH_KEYS.filter((k) => k !== 'multi') as Exclude<Key, 'multi'>[];
+		const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+		const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel) as T;
+		const multi = byId<HTMLInputElement>('sk-multi');
+		const resultEl = q('[data-result]');
+		const verdictEl = q('[data-verdict]');
+		const notice = q('[data-notice]');
+
+		const readRaw = (): RawInput => {
+			const raw = { multi: multi.checked ? 'true' : 'false' } as RawInput;
+			for (const k of TEXT_KEYS) raw[k] = byId<HTMLInputElement>(`sk-${k}`).value;
+			return raw;
+		};
+		const writeRaw = (raw: Partial<RawInput>): void => {
+			const full = { ...DEFAULTS, ...raw };
+			for (const k of TEXT_KEYS) byId<HTMLInputElement>(`sk-${k}`).value = full[k];
+			multi.checked = full.multi === 'true';
+		};
+		const showErrors = (errors: { field: string; message: string }[]): void => {
+			for (const k of HASH_KEYS) {
+				const msg = errors.find((e) => e.field === k)?.message ?? '';
+				byId<HTMLElement>(`sk-err-${k}`).textContent = msg;
+				byId<HTMLElement>(`sk-${k}`).setAttribute('aria-invalid', msg ? 'true' : 'false');
+			}
+		};
+		const metric = (label: string, value: string, hint?: string): HTMLElement => {
+			const wrap = document.createElement('div');
+			wrap.className = 'tool-metric';
+			const dt = document.createElement('dt');
+			dt.textContent = label;
+			const dd = document.createElement('dd');
+			dd.textContent = value;
+			if (hint) {
+				const h = document.createElement('span');
+				h.className = 'tool-hint';
+				h.textContent = hint;
+				dd.append(h);
+			}
+			wrap.append(dt, dd);
+			return wrap;
+		};
+
+		let linkNotice = '';
+		const run = (): void => {
+			const r = parseInput(readRaw());
+			if (!r.ok) {
+				showErrors(r.errors);
+				resultEl.hidden = true;
+				root.dispatchEvent(new CustomEvent('tool:clear', { bubbles: true, detail: {} }));
+				root.dispatchEvent(new CustomEvent('tool:error', { bubbles: true, detail: { message: r.errors[0]?.message ?? 'Check the inputs.' } }));
+				return;
+			}
+			showErrors([]);
+			const i = r.value;
+			const p = plan(i);
+			const cls = p.state === 'Risk' ? 'is-risk' : p.state === 'Tight' ? 'is-warn' : 'is-ok';
+			verdictEl.className = `tool-verdict ${cls}`;
+			q('[data-verdict-word]').textContent = p.state === 'Tight' && p.memVerdict === 'OK' ? 'Review' : p.state;
+			q('[data-verdict-text]').textContent = headline(i, p);
+			const notes = [linkNotice, ...r.warnings].filter(Boolean);
+			linkNotice = '';
+			notice.textContent = notes.join(' ');
+			notice.hidden = notes.length === 0;
+			q('[data-metrics]').replaceChildren(
+				metric('Processes per container', formatNumber(p.processes, 0), i.multi ? `CPU allows ${p.byCpu}, memory ${p.byMemory}` : 'One sidekiq command'),
+				metric('Memory used / usable', `${formatNumber(p.memUsedMB, 0)} / ${formatNumber(p.usableMB, 0)} MB`, `${formatNumber(p.memRatio * 100, 0)}% · ${p.memVerdict}`),
+				metric('Threads that fit', p.maxThreads === null ? 'no memory limit' : formatNumber(p.maxThreads, 0), 'Per process, by memory alone'),
+				metric('Threads, all containers', formatNumber(p.totalThreads, 0), `${i.containers} × ${p.processes} × ${i.concurrency}`),
+				metric('DB connections', formatNumber(p.dbConnections, 0), `Pool ${p.poolPerProcess} per process`),
+			);
+			q('[data-why]').replaceChildren(
+				...explain(i, p).map((t) => {
+					const li = document.createElement('li');
+					li.textContent = t;
+					return li;
+				}),
+			);
+			q('[data-config]').textContent = renderConfig(i, p);
+			resultEl.hidden = false;
+			root.dispatchEvent(
+				new CustomEvent('tool:result', {
+					bubbles: true,
+					detail: { text: plainText(i, p, r.warnings), state: toHashState(i), cta: p.cta, tone: p.state === 'OK' ? 'ok' : 'risk' },
+				}),
+			);
+		};
+
+		let timer: number | undefined;
+		const later = (): void => {
+			window.clearTimeout(timer);
+			timer = window.setTimeout(run, 150);
+		};
+		root.querySelector('form')?.addEventListener('submit', (e) => {
+			e.preventDefault();
+			run();
+		});
+		root.addEventListener('input', later);
+		multi.addEventListener('change', run);
+		q<HTMLButtonElement>('[data-reset]').addEventListener('click', () => {
+			writeRaw({});
+			try {
+				history.replaceState(null, '', location.pathname + location.search);
+			} catch {
+				/* the hash stays */
+			}
+			run();
+		});
+
+		// Share link: each value re-validated; invalid ones fall back to the example, with a notice.
+		const shared = decodeHashState(location.hash, HASH_KEYS);
+		if (shared) {
+			const { raw, dropped } = sanitizeShared(shared);
+			writeRaw(raw);
+			if (dropped.length) linkNotice = `Ignored invalid values from the link: ${dropped.join(', ')}.`;
+		}
+		run();
+	}
+</script>
