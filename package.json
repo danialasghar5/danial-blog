@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "icons": "node scripts/generate-icons.mjs",
+    "og": "node scripts/og/generate.mjs",
     "seo:baseline": "astro build && node scripts/seo-regression.mjs --baseline",
     "seo:check": "astro build && node scripts/seo-regression.mjs",
     "security:check": "astro build && node scripts/security-check.mjs",
