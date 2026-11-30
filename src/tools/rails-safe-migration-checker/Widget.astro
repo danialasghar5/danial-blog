@@ -15,6 +15,7 @@
 	<div class="tool-actions-row rsm-actions">
 		<button type="button" class="btn btn-primary btn-sm" id="rsm-check">Check migration</button>
 		<button type="button" class="btn btn-secondary btn-sm" id="rsm-example">Load example</button>
+		<button type="button" class="btn btn-secondary btn-sm" id="rsm-clear">Clear</button>
 	</div>
 	<p class="tool-hint" id="rsm-status" aria-live="polite"></p>
 
@@ -50,6 +51,7 @@
 	import { analyzeMigration, reportToText, type Finding, type MigrationReport } from './analyze.ts';
 	import { EXAMPLE_MIGRATION } from './examples.ts';
 	import { decodeHashState } from '../_shared/hash-state.ts';
+	import { parseNumberField } from '../_shared/validate.ts';
 
 	const root = document.querySelector<HTMLElement>('[data-tool-widget]');
 	const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -190,11 +192,30 @@
 		}
 	});
 
-	// A share link carries counts only. It cannot restore the lines, so say so.
+	$<HTMLButtonElement>('rsm-clear')?.addEventListener('click', () => {
+		if (input) input.value = '';
+		clearError();
+		if (result) result.hidden = true;
+		if (status) status.textContent = '';
+		announce('tool:clear', {});
+		try {
+			history.replaceState(null, '', location.pathname + location.search);
+		} catch {
+			/* the hash stays */
+		}
+		input?.focus();
+	});
+
+	// A share link carries counts only. It cannot restore the lines, so say so. Each count is
+	// re-validated as a whole number; a link with any invalid count is ignored.
 	try {
 		const shared = decodeHashState(location.hash, ['count', 'high', 'medium']);
-		if (shared && status) {
-			status.textContent = `This link summarises an earlier check: ${shared.count ?? '?'} findings, ${shared.high ?? '?'} high, ${shared.medium ?? '?'} medium. Paste the migration again to see the lines.`;
+		const counts = shared
+			? (['count', 'high', 'medium'] as const).map((k) => parseNumberField(shared[k], { field: k, label: k, min: 0, max: 100000, integer: true }))
+			: [];
+		if (counts.length && counts.every((c) => c.ok && c.value !== undefined) && status) {
+			const [count, high, medium] = counts.map((c) => (c.ok ? (c.value as number) : 0));
+			status.textContent = `This link summarises an earlier check: ${count} findings, ${high} high, ${medium} medium. Paste the migration again to see the lines.`;
 		}
 	} catch {
 		// Storage and hash access can fail in some browsers; the widget works without them.
