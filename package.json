@@ -26,5 +26,8 @@
     "astro": "7.4.13",
     "rehype-autolink-headings": "7.1.0",
     "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "wrangler": "4.166.0"
   }
 }
