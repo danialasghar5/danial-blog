@@ -18,9 +18,11 @@ import Footer from '../components/Footer.astro';
 type Props = ComponentProps<typeof BaseHead> & {
 	/** Class(es) for <main>, e.g. "container". */
 	mainClass?: string;
+	/** Show the Ruby/Rails news ticker above the header (homepage only). */
+	ticker?: boolean;
 };
 
-const { mainClass, ...rest } = Astro.props;
+const { mainClass, ticker = false, ...rest } = Astro.props;
 const scope: Record<string, unknown> = {};
 const head: Record<string, unknown> = {};
 for (const [key, value] of Object.entries(rest)) {
@@ -35,7 +37,7 @@ for (const [key, value] of Object.entries(rest)) {
 		<slot name="head" />
 	</head>
 	<body>
-		<Header />
+		<Header ticker={ticker} />
 		<slot name="before-main" />
 		<main id="main-content" class={mainClass} {...scope}>
 			<slot />

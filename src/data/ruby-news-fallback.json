@@ -1,0 +1,41 @@
+{
+	"note": "Build-time fallback for the homepage ticker (src/lib/ruby-news.js). Refresh: npm run news:fallback",
+	"items": [
+		{
+			"source": "Rails",
+			"title": "credentials:keys, bulk Action Text, and more!",
+			"url": "https://rubyonrails.org/2026/11/27/this-week-in-rails",
+			"date": "2026-11-27T00:00:00.000Z"
+		},
+		{
+			"source": "Rails",
+			"title": "Securing Rails",
+			"url": "https://rubyonrails.org/2026/11/20/this-week-in-rails",
+			"date": "2026-11-20T00:00:00.000Z"
+		},
+		{
+			"source": "Ruby",
+			"title": "Ruby 4.0.10 Released",
+			"url": "https://www.ruby-lang.org/en/news/2026/11/18/ruby-4-0-10-released/",
+			"date": "2026-11-18T22:00:00.000Z"
+		},
+		{
+			"source": "Ruby",
+			"title": "Ruby 3.4.13 Released",
+			"url": "https://www.ruby-lang.org/en/news/2026/11/18/ruby-3-4-13-released/",
+			"date": "2026-11-18T22:00:00.000Z"
+		},
+		{
+			"source": "Ruby",
+			"title": "Ruby 3.3.14 Released",
+			"url": "https://www.ruby-lang.org/en/news/2026/11/18/ruby-3-3-14-released/",
+			"date": "2026-11-18T22:00:00.000Z"
+		},
+		{
+			"source": "Ruby",
+			"title": "Security advisories: multiple vulnerabilities in Regexp and String case conversion",
+			"url": "https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string/",
+			"date": "2026-11-18T22:00:00.000Z"
+		}
+	]
+}
