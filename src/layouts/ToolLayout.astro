@@ -72,6 +72,85 @@ const crumbs = [
 		{t.versions.length > 0 && <span class="tool-versions">{t.versions.join(' · ')}</span>}
 	</div>
 
+	{/* The listeners must exist before the widget's first tool:result. Module scripts run in
+	    document order, so this script sits before the widget slot, not at the end of the page. */}
+	<script>
+		import { copyText } from '../tools/_shared/copy';
+		import { encodeHashState } from '../tools/_shared/hash-state';
+		import { pushRecent } from '../tools/_shared/recent';
+
+		type ResultDetail = {
+			text: string;
+			filename?: string;
+			mime?: string;
+			state?: Record<string, string | number | boolean>;
+			cta?: boolean;
+			tone?: 'ok' | 'risk';
+		};
+
+		const surface = document.querySelector<HTMLElement>('[data-tool-surface]');
+		if (surface) {
+			const slug = surface.dataset.slug ?? '';
+			const actions = surface.querySelector<HTMLElement>('[data-result-actions]');
+			const status = surface.querySelector<HTMLElement>('[data-action-status]');
+			const download = surface.querySelector<HTMLButtonElement>('[data-action="download"]');
+			const announcer = document.querySelector<HTMLElement>('[data-tool-announcer]');
+			const cta = document.querySelector<HTMLElement>('[data-tool-cta]');
+			let last: ResultDetail | null = null;
+			let recorded = false;
+
+			const say = (el: HTMLElement | null | undefined, msg: string) => {
+				if (el) el.textContent = msg;
+			};
+
+			surface.addEventListener('tool:result', (e) => {
+				const d = (e as CustomEvent<ResultDetail>).detail;
+				if (!d || typeof d.text !== 'string') return;
+				last = d;
+				surface.dataset.state = d.tone ?? '';
+				if (actions) actions.hidden = false;
+				if (download) download.hidden = !d.filename;
+				if (cta) cta.hidden = !d.cta;
+				say(status, '');
+				if (!recorded) {
+					pushRecent(slug);
+					recorded = true;
+				}
+			});
+			surface.addEventListener('tool:clear', () => {
+				last = null;
+				surface.dataset.state = '';
+				if (actions) actions.hidden = true;
+				if (cta) cta.hidden = true;
+			});
+			surface.addEventListener('tool:error', (e) => {
+				surface.dataset.state = 'error';
+				say(announcer, (e as CustomEvent<{ message: string }>).detail?.message ?? '');
+			});
+
+			actions?.addEventListener('click', async (e) => {
+				const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-action]');
+				if (!button || !last) return;
+				const action = button.dataset.action;
+				if (action === 'copy') {
+					say(status, (await copyText(last.text)) ? 'Copied.' : 'Copy failed — select the text manually.');
+				} else if (action === 'share') {
+					const hash = last.state ? encodeHashState(last.state) : null;
+					if (!hash) return say(status, 'This result is too large to share as a link.');
+					history.replaceState(null, '', hash);
+					say(status, (await copyText(location.href)) ? 'Share link copied.' : 'Copy failed — copy the address bar.');
+				} else if (action === 'download' && last.filename) {
+					const blob = new Blob([last.text], { type: last.mime ?? 'text/plain;charset=utf-8' });
+					const a = document.createElement('a');
+					a.href = URL.createObjectURL(blob);
+					a.download = last.filename;
+					a.click();
+					setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+				}
+			});
+		}
+	</script>
+
 	<section class="tool-surface" data-tool-surface data-slug={slug} data-shareable={String(t.shareable)} aria-label={t.title}>
 		<div class="tool-faceplate" aria-hidden="true">
 			<span><span class="dot"></span>{group.label}</span>
@@ -125,79 +204,3 @@ const crumbs = [
 	<Fragment slot="after-main">{t.tier === 'utility' && <Newsletter />}</Fragment>
 </Page>
 
-<script>
-	import { copyText } from '../tools/_shared/copy';
-	import { encodeHashState } from '../tools/_shared/hash-state';
-	import { pushRecent } from '../tools/_shared/recent';
-
-	type ResultDetail = {
-		text: string;
-		filename?: string;
-		mime?: string;
-		state?: Record<string, string | number | boolean>;
-		cta?: boolean;
-		tone?: 'ok' | 'risk';
-	};
-
-	const surface = document.querySelector<HTMLElement>('[data-tool-surface]');
-	if (surface) {
-		const slug = surface.dataset.slug ?? '';
-		const actions = surface.querySelector<HTMLElement>('[data-result-actions]');
-		const status = surface.querySelector<HTMLElement>('[data-action-status]');
-		const download = surface.querySelector<HTMLButtonElement>('[data-action="download"]');
-		const announcer = document.querySelector<HTMLElement>('[data-tool-announcer]');
-		const cta = document.querySelector<HTMLElement>('[data-tool-cta]');
-		let last: ResultDetail | null = null;
-		let recorded = false;
-
-		const say = (el: HTMLElement | null | undefined, msg: string) => {
-			if (el) el.textContent = msg;
-		};
-
-		surface.addEventListener('tool:result', (e) => {
-			const d = (e as CustomEvent<ResultDetail>).detail;
-			if (!d || typeof d.text !== 'string') return;
-			last = d;
-			surface.dataset.state = d.tone ?? '';
-			if (actions) actions.hidden = false;
-			if (download) download.hidden = !d.filename;
-			if (cta) cta.hidden = !d.cta;
-			say(status, '');
-			if (!recorded) {
-				pushRecent(slug);
-				recorded = true;
-			}
-		});
-		surface.addEventListener('tool:clear', () => {
-			last = null;
-			surface.dataset.state = '';
-			if (actions) actions.hidden = true;
-			if (cta) cta.hidden = true;
-		});
-		surface.addEventListener('tool:error', (e) => {
-			surface.dataset.state = 'error';
-			say(announcer, (e as CustomEvent<{ message: string }>).detail?.message ?? '');
-		});
-
-		actions?.addEventListener('click', async (e) => {
-			const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-action]');
-			if (!button || !last) return;
-			const action = button.dataset.action;
-			if (action === 'copy') {
-				say(status, (await copyText(last.text)) ? 'Copied.' : 'Copy failed — select the text manually.');
-			} else if (action === 'share') {
-				const hash = last.state ? encodeHashState(last.state) : null;
-				if (!hash) return say(status, 'This result is too large to share as a link.');
-				history.replaceState(null, '', hash);
-				say(status, (await copyText(location.href)) ? 'Share link copied.' : 'Copy failed — copy the address bar.');
-			} else if (action === 'download' && last.filename) {
-				const blob = new Blob([last.text], { type: last.mime ?? 'text/plain;charset=utf-8' });
-				const a = document.createElement('a');
-				a.href = URL.createObjectURL(blob);
-				a.download = last.filename;
-				a.click();
-				setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-			}
-		});
-	}
-</script>

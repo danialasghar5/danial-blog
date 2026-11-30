@@ -130,6 +130,7 @@ a.tool-badge:hover { border-color: var(--text-faint); color: var(--text); }
 /* ---- Layout-level result actions / CTA / next steps ------------------------ */
 .tool-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6); border-top: 1px solid var(--border); }
 .tool-result-actions[hidden] { display: none; }
+.tool-result-actions [hidden] { display: none; } /* .btn sets display, which would beat the attribute */
 .tool-result-actions .status { font-size: var(--fs-xs); color: var(--text-faint); }
 .tool-cta {
 	margin-top: var(--space-6); padding: var(--space-4) var(--space-5);
