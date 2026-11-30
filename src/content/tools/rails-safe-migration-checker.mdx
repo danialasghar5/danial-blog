@@ -5,16 +5,16 @@ description: 'Paste a Rails migration and see the Postgres lock each line takes,
 seoDescription: 'Paste a Rails migration to see the Postgres lock each line takes, its risk and a safer rewrite. Runs in your browser; nothing is sent to a server.'
 tier: signature
 group: postgres
-status: draft
+status: live
 order: 25
 featured: false
-pubDate: 2026-11-26
+pubDate: 2026-11-30
 keywords: ['rails safe migration', 'add_index concurrently', 'rails migration lock', 'postgres migration downtime', 'disable_ddl_transaction', 'strong migrations']
 versions: ['Postgres 13–17', 'Rails 7.1–8.1']
 relatedPosts: ['rails-deadlock-activerecord', 'postgres-race-conditions-row-locks-rails']
 relatedTopic: database-reliability
 serviceCta: postgres-review
-nextTools: []
+nextTools: ['postgres-lock-modes', 'postgres-timeout-config-builder']
 shareable: true
 worker: false
 faq:
@@ -75,7 +75,7 @@ So the checker judges the lock, not the amount of work. For the same lock queue 
 
 ## Set a lock_timeout
 
-Every migration on a live table should start with a `lock_timeout`, for example `execute "SET lock_timeout = '3s'"`. Without it, a statement waits for its lock for as long as it takes, and the queue grows behind it. With it, the statement fails with an error instead, and the migration can be retried at a quieter time. 
+Every migration on a live table should start with a `lock_timeout`, for example `execute "SET lock_timeout = '3s'"`. Without it, a statement waits for its lock for as long as it takes, and the queue grows behind it. With it, the statement fails with an error instead, and the migration can be retried at a quieter time. The [Postgres timeout config builder](/tools/postgres-timeout-config-builder/) generates the `SET LOCAL lock_timeout` line, the form that works under `disable_ddl_transaction!`, and matching `database.yml` settings.
 
 ## Worked example
 
