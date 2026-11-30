@@ -3,8 +3,9 @@
 > The master plan for turning `danialasghar.com/tools/` into a developer tools hub. It sits alongside the
 > technical blog and consulting services and does not replace them.
 >
-> **Status:** Phase 1 complete and live (`c936cd0`, 2026-11-26). Phase 0 mostly done; Phase 2 started.
-> **Created:** 2026-11-26 · **Owner:** Danial Asghar · **Last updated:** 2026-11-26
+> **Status:** Phase 1 complete and live (`c936cd0`, 2026-11-26). Phase 0 mostly done; Phase 2 batch A built
+> (2026-11-30, `feat/tools-phase2a`, not yet merged).
+> **Created:** 2026-11-26 · **Owner:** Danial Asghar · **Last updated:** 2026-11-30
 > **Branch of record:** `main`. This file is updated with each phase and pushed with it.
 >
 > Work proceeds one phase at a time. When a phase ends, it is reviewed and approved before the next one
@@ -45,7 +46,7 @@
 | — | Strategy and roadmap (this document) | ✅ Written | `docs/tools-roadmap` | Strategy approved 2026-11-26 |
 | 0 | Prep: merge redesign, baseline data, keyword validation | 🔄 Mostly done: redesign merged (D1, D2), SEO baseline, security:check (S0-2), npm audit clean (S0-3), site-wide headers + enforced CSP live (S0-4), header overflow fix. Open: S0-1 and S0-8 (owner), S0-5 CI, S0-6 Dependabot, S0-7 JSON-LD helper migration, D3, D4 | `chore/seo-baseline` | — |
 | 1 | Foundation and first five tools | ✅ Done: foundation + 5 tools live, discovery hub, Tools dropdown, Postgres group page; all audited against §10.8 | `feat/tools-wave1` → `main` | Owner: "if all fixed and done, push" (2026-11-26) |
-| 2 | Signature depth and first utilities | 🔄 Started early (owner request): #11 and #17 built and audited against §10.8; code merged to `main` in draft (not live). Remaining Wave 2: #3, #4, #10, #12, #24, #28, #34, #35 | `feat/tool-rails-safe-migration-checker`, `feat/tool-puma-workers-threads-calculator` | — |
+| 2 | Signature depth and first utilities | 🔄 **Batch A done** (2026-11-30): #11 and #17 re-audited and set live; #3, #4, #12 built, audited against §10.8 and set live; `/tools/jobs/` group page live; tool chains wired; layout result-listener bug fixed (DEC-37). Awaiting owner review and merge. Remaining Wave 2: #10, #24, #28, #34, #35 | `feat/tools-phase2a` | — |
 | 3 | AI, Rails runtime and the utilities batch | ⏳ Not started | — | — |
 | 4 | Long tail | ⏳ Not started | — | — |
 
@@ -441,21 +442,21 @@ never the core.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Sidekiq retry schedule calculator | `sidekiq-retry-calculator` | signature | jobs | ✅ | M | L | S | H | Leads | **1** | **live** |
 | 2 | Queue capacity calculator (Little's law) | `job-queue-capacity-calculator` | signature | jobs | ✅ | M | L | S | H | Leads | **1** | **live** |
-| 3 | Backoff & jitter visualizer | `retry-backoff-jitter-visualizer` | signature | jobs | ✅ | M | M | S | M | Both | 2 | planned |
-| 4 | Sidekiq memory & concurrency planner | `sidekiq-concurrency-memory-planner` | signature | jobs | ✅ | M | L | S | M | Leads | 2 | planned |
+| 3 | Backoff & jitter visualizer | `retry-backoff-jitter-visualizer` | signature | jobs | ✅ | M | M | S | M | Both | 2 | **live** |
+| 4 | Sidekiq memory & concurrency planner | `sidekiq-concurrency-memory-planner` | signature | jobs | ✅ | M | L | S | M | Leads | 2 | **live** |
 | 5 | Redis queue memory estimator | `redis-queue-memory-estimator` | signature | jobs | ✅ | L | L | S | M | Leads | 3 | planned |
 | 6 | Job payload checker | `sidekiq-job-payload-checker` | signature | jobs | ✅ | L | L | S | M | Leads | 3 | planned |
 | 7 | Unique-job lock TTL calculator | `unique-job-lock-ttl-calculator` | signature | jobs | ✅ | L | L | S | M | Leads | 4 | planned |
 | 8 | Postgres deadlock log analyzer | `postgres-deadlock-analyzer` | signature | postgres | ✅ | M | L | M | H | Leads | **1** | **live** |
 | 9 | Postgres lock mode lookup | `postgres-lock-modes` | signature | postgres | ✅ | M | M | S | H | Leads | **1** | **live** |
 | 10 | Connection pool calculator v2 | `connection-pool-calculator` *(existing)* | signature | postgres | ✅ | M | L | S | H | Leads | 2 | live (v1) |
-| 11 | Safe migration checker | `rails-safe-migration-checker` | signature | postgres | ✅ | M | M | M | H | Leads | 2 | built (draft, Wave 2) |
-| 12 | Postgres timeout builder | `postgres-timeout-config-builder` | signature | postgres | ✅ | M | L | S | M | Leads | 2 | planned |
+| 11 | Safe migration checker | `rails-safe-migration-checker` | signature | postgres | ✅ | M | M | M | H | Leads | 2 | **live** |
+| 12 | Postgres timeout builder | `postgres-timeout-config-builder` | signature | postgres | ✅ | M | L | S | M | Leads | 2 | **live** |
 | 13 | Blocking query finder | `postgres-blocking-query-finder` | signature | postgres | ✅ | M | M | S | M | Leads | 3 | planned |
 | 14 | EXPLAIN ANALYZE viewer | `postgres-explain-analyze-viewer` | signature | postgres | ✅ | M | H | L | M | Both | 3 | planned |
 | 15 | Isolation level explorer | `postgres-isolation-levels` | signature | postgres | ✅ | L | L | M | M | Leads | 4 | planned |
 | 16 | Postgres memory calculator | `postgres-memory-calculator` | signature | postgres | ✅ | M | H | S | L | Ads | 4 | planned |
-| 17 | Puma workers × threads calculator | `puma-workers-threads-calculator` | signature | rails | ✅ | M | L | S | H | Leads | 2 | built (draft, Wave 2) |
+| 17 | Puma workers × threads calculator | `puma-workers-threads-calculator` | signature | rails | ✅ | M | L | S | H | Leads | 2 | **live** |
 | 18 | Rails log analyzer | `rails-log-analyzer` | signature | rails | ✅ | M | L | M | H | Leads | 3 | planned |
 | 19 | `database.yml` validator | `rails-database-yml-validator` | signature | rails | ✅ | L | L | S | M | Leads | 3 | planned |
 | 20 | Rails credentials decryptor | `rails-credentials-decryptor` | signature | rails | ✅ | M | L | M | M | Both | 4 | planned |
@@ -2464,6 +2465,12 @@ starts.**
 | DEC-33 | 2026-11-26 | The `/tools/` hub keeps its title, description and H1 (D7), and uses `aria-label` (no new heading ids) so its SEO snapshot is unchanged. The existing calculator's sitemap entry is left without `lastmod` (protected URL) | Phase 1 |
 | DEC-34 | 2026-11-26 | Tool share cards: no per-tool OG images yet. `ToolLayout` falls back to the branded `og-default.png`. Generating cards in the redesign style needs the Bricolage TTF (download needs owner OK, D14) | Phase 1 |
 | DEC-35 | 2026-11-26 | Header fix for 320–360px phones (`4634f00`): tighter spacing, GitHub icon hidden at ≤360px (it remains in the footer) | Phase 1 |
+| DEC-36 | 2026-11-30 | #3 backoff visualizer conventions: `attempt` = 0 for the first retry (the AWS post leaves indexing open; its simulator starts at 1); decorrelated jitter starts from `sleep = base` (the post is silent; the companion simulator `aws-samples/aws-arch-backoff-simulator` does this); the multiplier is an input, 2 reproduces the post; mulberry32 seeded PRNG; Sidekiq curve uses the 8.x jitter, Active Job uses `retry_jitter` 0.15. CTA when retries are synchronized (no randomness, ≥2 clients) or **bunched** (busiest window ≥ the no-jitter peak, e.g. Active Job's 0.15 s first-retry jitter, or full jitter with a 1 s base). Decorrelated jitter in the Ruby snippet falls back to full jitter (hooks get no previous delay) and says so | Phase 2A |
+| DEC-37 | 2026-11-30 | **Layout bug fix:** `ToolLayout`'s script sat after the widget slot, so each widget's first `tool:result` (on load) fired before the layout listened; Copy/Share and the result-aware CTA stayed hidden until an input changed, on every live tool. The script now renders before the slot (module scripts run in document order; verified in `dist`). `.tool-result-actions [hidden]` now hides Download (`.btn` display beat the attribute). Side effect: tools whose default result meets the CTA condition (e.g. Sidekiq retry, 25 retries) now show the CTA on load, as designed | Phase 2A |
+| DEC-38 | 2026-11-30 | #4 Sidekiq planner model: one process per container unless "several processes" (sidekiqswarm or a process manager) is ticked; then `min(floor(cpus), floor(usable / per-process))`. Per process = baseline + concurrency × per-thread MB. CTA when memory is Tight/Risk, memory leaves cores idle, or concurrency > 50. `MALLOC_ARENA_MAX=2` / jemalloc advice is quoted from the Sidekiq Memory wiki with no savings estimate. Input defaults are labelled examples | Phase 2A |
+| DEC-39 | 2026-11-30 | #12 timeout builder: suggestions come from stated rules (web `statement_timeout` ≈ half the request deadline if ≥ 3 × p99; each `lock_timeout` ≈ ¼ of its `statement_timeout`; web idle-in-transaction = deadline; web `transaction_timeout` = 2 × deadline, PG 17+ only; jobs `statement_timeout` = 3 × job p99; migrations `statement_timeout` 0 and `lock_timeout` ≤ the web one), shown beside each field and applied only on request; checks run on the values shipped. `database.yml` reads `PG_*` env vars per process type. CTA when any check is a "Fix" (risk) | Phase 2A |
+| DEC-40 | 2026-11-30 | Share links on the new tools (and #17) validate each value on its own, drop invalid ones and show "Ignored invalid values from the link: …" (§12.6). #11 now re-validates its shared counts before showing them | Phase 2A |
+| DEC-41 | 2026-11-30 | #11 and #17 `pubDate` set to their go-live date (2026-11-30); they were never public before. Still no per-tool OG cards (DEC-34); `public/og/` untouched | Phase 2A |
 
 *Add a row for each new decision: analytics method, the ads gate, library choices with their licences.*
 
@@ -2493,6 +2500,11 @@ starts.**
 | A18 | The Cloudflare build uses `npm ci` (not `npm install`) | S0-5: check the Workers Builds settings (owner) |
 | A19 | Dependabot supports a `cooldown` setting for npm | S0-6: GitHub docs |
 | A20 | `npm ci --ignore-scripts` followed by an explicit rebuild works for `sharp`/`esbuild` | S0-5: try it in CI |
+| A21 | ~~AWS backoff and jitter formulas~~ **Verified 2026-11-30** against the post (formula images, Marc Brooker, 4 Mar 2015) and `src/backoff_simulator.py` in `aws-samples/aws-arch-backoff-simulator` (decorrelated starts at `base`; expo = `min(cap, 2**n * base)`) | Done |
+| A22 | ~~Sidekiq concurrency and memory guidance~~ **Verified 2026-11-30** (Sidekiq wiki): default concurrency 5; "I don't recommend setting concurrency higher than 50"; pool = threads; `-c` or `RAILS_MAX_THREADS`; `MALLOC_ARENA_MAX=2` or jemalloc (Memory page); sidekiqswarm `SIDEKIQ_COUNT` (defaults to cores) and `SIDEKIQ_MAXMEM_MB` (Ent-Multi-Process, Enterprise) | Done |
+| A23 | ~~Postgres timeout semantics~~ **Verified 2026-11-30** (docs 17, runtime-config-client): ms when unitless, 0 = off; lock_timeout ≥ statement_timeout is "pointless"; idle-in-transaction and transaction timeouts terminate the session; `transaction_timeout` absent from the 16 docs (17+ only); `SET LOCAL` outside a transaction only warns (sql-set); `ALTER ROLE … SET` applies at login (sql-alterrole) | Done |
+| A24 | ~~Rails `variables:` in database.yml~~ **Verified 2026-11-30** in `postgresql_adapter.rb` at v7.1.5, v8.0.2, v8.1.0: `SET SESSION k TO quote(v)` per connection (`:default` → `TO DEFAULT`); 55P03 → `LockWaitTimeout`, 57014 → `QueryCanceled`. Migration calls such as `select_value` reach the connection via `Migration#method_missing` → `DefaultStrategy` (v7.1.5, v8.1.0) | Done |
+| A25 | Postgres accepts whitespace between a number and its unit (`5 s`). The #12 builder accepts it on input but always outputs the unspaced form, so nothing depends on it | Not blocking |
 
 ---
 
