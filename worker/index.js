@@ -2,7 +2,7 @@
 // routes ONLY /api/* here (assets.run_worker_first); every page and asset is
 // served straight from ./dist without touching this code.
 //
-// GET /api/rails-news → latest official Ruby + Rails news as JSON, built from two
+// GET /api/rails-news/ (with or without the trailing slash) → latest official Ruby + Rails news as JSON, built from two
 // fixed feed URLs (src/lib/ruby-news.js), cached at the edge for 6 hours. The
 // homepage ticker renders build-time items first and only swaps in these.
 //
@@ -28,7 +28,7 @@ const json = (body, status, extra = {}) =>
 
 async function railsNews(request, ctx) {
 	const cache = typeof caches !== 'undefined' ? caches.default : null;
-	const key = new Request(new URL('/api/rails-news', request.url).toString(), { method: 'GET' });
+	const key = new Request(new URL('/api/rails-news/', request.url).toString(), { method: 'GET' });
 	const hit = cache && (await cache.match(key));
 	if (hit) return hit;
 
@@ -47,7 +47,10 @@ async function railsNews(request, ctx) {
 export default {
 	async fetch(request, env, ctx) {
 		const { pathname } = new URL(request.url);
-		if (pathname === '/api/rails-news') {
+		// The zone adds a trailing slash to every path (301) before this Worker runs,
+		// so routes are matched with or without it.
+		const route = pathname.replace(/\/+$/, '');
+		if (route === '/api/rails-news') {
 			if (request.method !== 'GET' && request.method !== 'HEAD') {
 				return json({ error: 'Method not allowed' }, 405, { allow: 'GET, HEAD' });
 			}

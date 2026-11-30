@@ -4,7 +4,7 @@
 // - First paint: items fetched at BUILD time from the two official feeds
 //   (src/lib/ruby-news.js), or the committed fallback if the build is offline,
 //   so the bar is never empty and never changes height (zero CLS).
-// - After load: one same-origin request to /api/rails-news (the Worker, 6 h edge
+// - After load: one same-origin request to /api/rails-news/ (the Worker, 6 h edge
 //   cache) swaps in fresher items, inside the same fixed 36px box.
 // - Dismiss: remembered for the browser session; an inline pre-paint check hides
 //   the bar before first render so a dismissed bar never flashes.
@@ -99,7 +99,7 @@ const day = (iso: string) =>
 	async function refresh() {
 		if (!bar || document.documentElement.hasAttribute('data-ticker-hidden')) return;
 		try {
-			const res = await fetch('/api/rails-news', { headers: { accept: 'application/json' } });
+			const res = await fetch('/api/rails-news/', { headers: { accept: 'application/json' } });
 			if (!res.ok) return;
 			const body: unknown = await res.json();
 			const raw = (body as { items?: unknown }).items;

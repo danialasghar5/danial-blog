@@ -83,6 +83,11 @@ test('worker: GET /api/rails-news returns JSON items with cache and security hea
 		assert.equal(body.items.length, 4);
 		assert.ok(body.items.every((i) => i.url.startsWith('https://')));
 
+		// Production adds a trailing slash (zone 301) before the Worker runs.
+		const slashed = await worker.fetch(new Request('https://danialasghar.com/api/rails-news/'), {}, ctx);
+		assert.equal(slashed.status, 200);
+		assert.equal(((await slashed.json()) as { items: unknown[] }).items.length, 4);
+
 		const post = await worker.fetch(new Request('https://danialasghar.com/api/rails-news', { method: 'POST' }), {}, ctx);
 		assert.equal(post.status, 405);
 		const other = await worker.fetch(new Request('https://danialasghar.com/api/nope'), {}, ctx);
