@@ -197,9 +197,13 @@ By default a locking `SELECT` waits for conflicting locks. Two modifiers change 
 Account.lock("FOR UPDATE NOWAIT").find(id)
 # => raises ActiveRecord::LockWaitTimeout
 
-# Take the next row nobody else holds
-job = Job.where(state: "ready").order(:id).limit(1)
-         .lock("FOR UPDATE SKIP LOCKED").first
+# Take the next row nobody else holds — inside a transaction, or the lock
+# is released the moment the SELECT finishes and two workers can claim it
+Job.transaction do
+  job = Job.where(state: "ready").order(:id).limit(1)
+           .lock("FOR UPDATE SKIP LOCKED").first
+  job&.update!(state: "running")
+end
 ```
 
 **`NOWAIT`** errors instead of waiting (SQLSTATE `55P03`, which Rails raises as `ActiveRecord::LockWaitTimeout`). Use it when failing is better than blocking: a request that should answer "this record is being edited", or a job that would rather reschedule than tie up a worker.
