@@ -65,6 +65,10 @@ const d = DEFAULTS;
 			<p class="tool-error" id="pw-target-error"></p>
 		</div>
 	</div>
+	<div class="tool-actions-row">
+		<button type="button" class="btn btn-secondary btn-sm" data-reset>Reset to defaults</button>
+	</div>
+	<p class="tool-hint" data-notice hidden></p>
 
 	<div class="tool-result" data-result hidden>
 		<div class="tool-verdict" data-verdict role="status" aria-live="polite"><p></p></div>
@@ -79,11 +83,11 @@ const d = DEFAULTS;
 
 <style>
 	/* .tool-field sets display:flex, which would otherwise beat the hidden attribute. */
-	[data-sq-field][hidden] { display: none; }
+	[data-sq-field][hidden], [data-puma-widget] [data-notice][hidden] { display: none; }
 </style>
 
 <script>
-	import { RAILS_DEFAULT_THREADS, SHARE_KEYS, calculate, explain, parseInputs, renderConfig, sanitizeShared, shareState, type PumaCalc, type PumaInputs, type PumaRaw } from './logic';
+	import { DEFAULTS, RAILS_DEFAULT_THREADS, SHARE_KEYS, calculate, explain, parseInputs, renderConfig, sanitizeShared, shareState, type PumaCalc, type PumaInputs, type PumaRaw } from './logic';
 	import { decodeHashState } from '../_shared/hash-state';
 	import { formatNumber } from '../_shared/format';
 
@@ -206,6 +210,7 @@ const d = DEFAULTS;
 				paintErrors(parsed.errors);
 				if (result) result.hidden = true;
 				root.dispatchEvent(new CustomEvent('tool:clear', { bubbles: true, detail: {} }));
+				root.dispatchEvent(new CustomEvent('tool:error', { bubbles: true, detail: { message: parsed.errors[0]?.message ?? 'Check the inputs.' } }));
 				return;
 			}
 			paintErrors([]);
@@ -223,7 +228,27 @@ const d = DEFAULTS;
 
 		// Share link first (values re-validated; invalid ones fall back to defaults), then the first render.
 		const shared = decodeHashState(location.hash, SHARE_KEYS);
-		if (shared) applyRaw(sanitizeShared(shared));
+		const notice = root.querySelector<HTMLElement>('[data-notice]');
+		if (shared) {
+			const kept = sanitizeShared(shared);
+			applyRaw(kept);
+			const dropped = Object.keys(shared).filter((k) => !(k in kept));
+			if (notice && dropped.length) {
+				notice.textContent = `Ignored invalid values from the link: ${dropped.join(', ')}.`;
+				notice.hidden = false;
+			}
+		}
+		root.querySelector('[data-reset]')?.addEventListener('click', () => {
+			applyRaw(DEFAULTS);
+			if (notice) notice.hidden = true;
+			try {
+				history.replaceState(null, '', location.pathname + location.search);
+			} catch {
+				/* the hash stays */
+			}
+			if (sqField) sqField.hidden = !(sqBox?.checked ?? false);
+			run();
+		});
 		if (sqField) sqField.hidden = !(sqBox?.checked ?? false);
 
 		let timer: number | undefined;
