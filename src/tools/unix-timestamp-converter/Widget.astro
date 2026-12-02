@@ -1,0 +1,344 @@
+---
+// Unix timestamp converter widget. Markup only; parsing and formatting live in logic.ts.
+// Defaults are rendered so the page reads correctly before the script runs.
+const ZONES = [
+	'UTC',
+	'America/New_York',
+	'America/Chicago',
+	'America/Denver',
+	'America/Los_Angeles',
+	'America/Sao_Paulo',
+	'Europe/London',
+	'Europe/Berlin',
+	'Europe/Paris',
+	'Africa/Johannesburg',
+	'Asia/Dubai',
+	'Asia/Kolkata',
+	'Asia/Singapore',
+	'Asia/Tokyo',
+	'Australia/Sydney',
+	'Pacific/Auckland',
+];
+const EXAMPLES = ['now', '1700000000', '1700000000123', '1700000000123456789', '1234567890.123456', '2026-03-08T07:00:00Z', '-1'];
+---
+
+<div data-tool-widget class="ts-widget">
+	<div class="tool-fields">
+		<div class="tool-field stacked">
+			<label class="tool-label" for="ts-input">Timestamp or date</label>
+			<input
+				class="tool-input ts-wide"
+				id="ts-input"
+				name="q"
+				type="text"
+				value="now"
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				inputmode="text"
+				aria-describedby="ts-input-hint ts-input-error"
+				aria-invalid="false"
+			/>
+			<span class="tool-hint" id="ts-input-hint">Epoch seconds, milliseconds, microseconds or nanoseconds (negative for before 1970), an ISO 8601 date such as 2026-03-08T07:00:00Z, or "now" for a live clock.</span>
+			<p class="tool-error" id="ts-input-error"></p>
+		</div>
+		<div class="ts-examples" role="group" aria-label="Examples">
+			{EXAMPLES.map((ex) => (
+				<button type="button" class="btn btn-secondary btn-sm" data-example={ex}>{ex}</button>
+			))}
+		</div>
+	</div>
+	<div class="tool-fields two-col">
+		<div class="tool-field stacked">
+			<label class="tool-label" for="ts-unit">Unit of a number</label>
+			<select class="tool-select ts-wide" id="ts-unit" name="unit" aria-describedby="ts-unit-hint">
+				<option value="auto" selected>Detect from digit count</option>
+				<option value="s">Seconds</option>
+				<option value="ms">Milliseconds</option>
+				<option value="us">Microseconds</option>
+				<option value="ns">Nanoseconds</option>
+			</select>
+			<span class="tool-hint" id="ts-unit-hint" data-unit-hint>10 digits is seconds, 13 milliseconds, 16 microseconds, 19 nanoseconds.</span>
+		</div>
+		<div class="tool-field stacked">
+			<label class="tool-label" for="ts-tz">Time zone</label>
+			<select class="tool-select ts-wide" id="ts-tz" name="tz" aria-describedby="ts-tz-hint">
+				{ZONES.map((z) => (
+					<option value={z} selected={z === 'UTC'}>{z}</option>
+				))}
+			</select>
+			<span class="tool-hint" id="ts-tz-hint">Defaults to your browser's zone. Dates typed without an offset are read in this zone.</span>
+		</div>
+	</div>
+
+	<div class="tool-result" data-result hidden>
+		<div class="tool-verdict" data-verdict role="status" aria-live="polite"></div>
+		<div class="tool-actions-row" data-live-controls hidden>
+			<button type="button" class="btn btn-secondary btn-sm" data-freeze>Stop at this second</button>
+			<span class="tool-hint" data-live-note>The clock pauses while this tab is hidden.</span>
+		</div>
+		<div class="tool-table-wrap">
+			<table class="tool-table ts-table" data-table aria-label="Converted values"></table>
+		</div>
+		<div class="tool-output">
+			<div class="tool-output-head">
+				<span>Ruby and Rails</span>
+				<button type="button" class="btn btn-secondary btn-sm" data-copy-ruby>Copy</button>
+			</div>
+			<pre tabindex="0" aria-label="Ruby code for this timestamp" data-ruby></pre>
+		</div>
+	</div>
+</div>
+
+<style>
+	.ts-widget { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+	.ts-wide { width: 100%; max-width: 100%; }
+	.ts-examples { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+	.ts-examples .btn { font-family: var(--font-mono); font-size: var(--fs-xs); max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+	.ts-widget .tool-result { margin-top: 0; }
+	.ts-widget .tool-table-wrap { max-width: 100%; }
+	.ts-table :global(th), .ts-table :global(td) { white-space: normal; vertical-align: top; }
+	.ts-table :global(th[scope='row']) { width: 11rem; font-weight: 600; color: var(--text-muted); background: transparent; position: static; }
+	.ts-table :global(td) { font-family: var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+	.ts-widget pre { padding: var(--space-4); overflow-x: auto; }
+	.ts-widget .tool-output-head .btn { flex: none; }
+	@media (max-width: 560px) {
+		.ts-table :global(th[scope='row']) { width: 34%; }
+		.ts-table :global(th), .ts-table :global(td) { padding-inline: 8px; }
+	}
+</style>
+
+<script>
+	import { copyText } from '../_shared/copy';
+	import { decodeHashState } from '../_shared/hash-state';
+	import { isValidTimeZone } from '../_shared/format';
+	import {
+		UNIT_LABEL,
+		UNIT_MODES,
+		convert,
+		nsFromDate,
+		parseInput,
+		relativeTime,
+		rubySnippet,
+		type Converted,
+		type UnitMode,
+	} from './logic';
+
+	const root = document.querySelector<HTMLElement>('[data-tool-widget]');
+
+	if (root) {
+		const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel) as T;
+		const input = q<HTMLInputElement>('#ts-input');
+		const unitSel = q<HTMLSelectElement>('#ts-unit');
+		const unitHint = q<HTMLElement>('[data-unit-hint]');
+		const tzSel = q<HTMLSelectElement>('#ts-tz');
+		const errorEl = q<HTMLElement>('#ts-input-error');
+		const result = q<HTMLElement>('[data-result]');
+		const verdict = q<HTMLElement>('[data-verdict]');
+		const liveControls = q<HTMLElement>('[data-live-controls]');
+		const table = q<HTMLTableElement>('[data-table]');
+		const ruby = q<HTMLElement>('[data-ruby]');
+		const DEFAULT_UNIT_HINT = unitHint.textContent ?? '';
+
+		const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string): HTMLElementTagNameMap[K] => {
+			const node = document.createElement(tag);
+			if (text !== undefined) node.textContent = text;
+			return node;
+		};
+		const emit = (name: string, detail: Record<string, unknown>) => root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+
+		const zone = (): string => (isValidTimeZone(tzSel.value) ? tzSel.value : 'UTC');
+		const unitMode = (): UnitMode => ((UNIT_MODES as readonly string[]).includes(unitSel.value) ? (unitSel.value as UnitMode) : 'auto');
+
+		let live = false;
+		let staticNs: bigint | null = null; // the instant shown when not live, for refreshing "relative"
+		let relativeCell: HTMLElement | null = null;
+		let linkNotice = '';
+
+		const setError = (message: string | null) => {
+			input.setAttribute('aria-invalid', message ? 'true' : 'false');
+			errorEl.textContent = message ?? '';
+		};
+
+		const rows = (c: Converted, tz: string): [string, string][] => [
+			['Unix seconds', c.epoch.s],
+			['Milliseconds', c.epoch.ms],
+			['Microseconds', c.epoch.us],
+			['Nanoseconds', c.epoch.ns],
+			['ISO 8601 (UTC)', c.isoUtc],
+			[`ISO 8601 (${tz})`, c.isoZone],
+			[`Local time (${tz})`, c.local],
+			['RFC 2822', c.rfc2822 ?? 'Not representable: RFC 2822 needs a year from 1900 to 9999 and a whole-minute offset.'],
+			['HTTP date', c.httpDate ?? 'Not representable: HTTP dates need a four-digit year.'],
+			['Relative', c.relative],
+		];
+
+		const renderTable = (pairs: [string, string][]) => {
+			const body = el('tbody');
+			relativeCell = null;
+			for (const [label, value] of pairs) {
+				const tr = el('tr');
+				const th = el('th', label);
+				th.setAttribute('scope', 'row');
+				const td = el('td', value);
+				if (label === 'Relative') relativeCell = td;
+				tr.append(th, td);
+				body.append(tr);
+			}
+			table.replaceChildren(body);
+		};
+
+		const clear = () => {
+			result.hidden = true;
+			verdict.replaceChildren();
+			table.replaceChildren();
+			ruby.textContent = '';
+			relativeCell = null;
+			staticNs = null;
+			emit('tool:clear', {});
+		};
+
+		const render = (announce: boolean) => {
+			const tz = zone();
+			const now = new Date();
+			const parsed = parseInput(input.value, unitMode(), tz);
+			live = parsed.ok && parsed.kind === 'now';
+			liveControls.hidden = !live;
+			unitHint.textContent = DEFAULT_UNIT_HINT;
+
+			if (!parsed.ok) {
+				setError(parsed.message);
+				clear();
+				if (announce) emit('tool:error', { message: parsed.message });
+				return;
+			}
+			setError(null);
+
+			const ns = parsed.kind === 'now' ? nsFromDate(now) : parsed.ns;
+			staticNs = live ? null : ns;
+			const c = convert(ns, tz, now);
+			const notes: string[] = [];
+			if (parsed.kind === 'epoch') {
+				const how = parsed.detected ? `Detected ${UNIT_LABEL[parsed.unit]} from ${parsed.digits} digit${parsed.digits === 1 ? '' : 's'}.` : `Read as ${UNIT_LABEL[parsed.unit]}, as selected.`;
+				notes.push(how);
+				unitHint.textContent = parsed.detected ? `Detected: ${UNIT_LABEL[parsed.unit]} (${parsed.digits} digits). Pick a unit to override.` : `Using ${UNIT_LABEL[parsed.unit]}.`;
+			}
+			if (parsed.kind !== 'now') notes.push(...parsed.warnings);
+
+			result.hidden = false;
+			verdict.setAttribute('aria-live', live ? 'off' : 'polite');
+			verdict.className = 'tool-verdict is-ok';
+			const state = el('span', live ? 'Live' : 'Valid');
+			state.className = 'state';
+			const headline = el('p', `${c.isoUtc} (${c.relative}).`);
+			verdict.replaceChildren(state, headline, ...notes.map((n) => el('p', n)));
+
+			const pairs = rows(c, tz);
+			renderTable(pairs);
+			const code = rubySnippet(ns, tz, c);
+			ruby.textContent = code;
+
+			const text = [...pairs.map(([k, v]) => `${k}: ${v}`), '', code].join('\n');
+			emit('tool:result', { text, state: { q: input.value.trim(), unit: unitMode(), tz }, tone: 'ok' });
+			// Shown until the user changes something, so the live clock's re-render keeps it.
+			if (linkNotice) verdict.append(el('p', linkNotice));
+		};
+
+		// One timer, only while the tab is visible: the live clock re-renders every second;
+		// a fixed value only refreshes its "Relative" cell.
+		let timer: number | undefined;
+		const tick = () => {
+			if (live) render(false);
+			else if (staticNs !== null && relativeCell) relativeCell.textContent = relativeTime(staticNs, new Date());
+		};
+		const startClock = () => {
+			window.clearInterval(timer);
+			timer = window.setInterval(tick, 1000);
+		};
+		document.addEventListener('visibilitychange', () => {
+			if (document.hidden) window.clearInterval(timer);
+			else {
+				tick();
+				startClock();
+			}
+		});
+
+		root.addEventListener('input', () => (linkNotice = ''));
+		root.addEventListener('change', () => (linkNotice = ''));
+		root.addEventListener('click', (e) => {
+			if ((e.target as HTMLElement).closest('button')) linkNotice = '';
+		});
+
+		let debounce: number | undefined;
+		input.addEventListener('input', () => {
+			window.clearTimeout(debounce);
+			debounce = window.setTimeout(() => render(true), 150);
+		});
+		input.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter') {
+				e.preventDefault();
+				window.clearTimeout(debounce);
+				render(true);
+			}
+		});
+		unitSel.addEventListener('change', () => render(true));
+		tzSel.addEventListener('change', () => render(true));
+
+		root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((button) => {
+			button.addEventListener('click', () => {
+				input.value = button.dataset.example ?? '';
+				unitSel.value = 'auto';
+				render(true);
+				input.focus();
+			});
+		});
+
+		q<HTMLButtonElement>('[data-freeze]').addEventListener('click', () => {
+			input.value = String(Math.floor(Date.now() / 1000));
+			render(true);
+			input.focus();
+		});
+
+		const copyButton = q<HTMLButtonElement>('[data-copy-ruby]');
+		copyButton.addEventListener('click', async () => {
+			const done = await copyText(ruby.textContent ?? '');
+			copyButton.textContent = done ? 'Copied' : 'Copy failed';
+			window.setTimeout(() => (copyButton.textContent = 'Copy'), 1500);
+		});
+
+		// Default zone: the browser's, added to the list when missing.
+		try {
+			const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+			if (browserZone && isValidTimeZone(browserZone)) {
+				if (!Array.from(tzSel.options).some((o) => o.value === browserZone)) tzSel.append(new Option(browserZone, browserZone));
+				tzSel.value = browserZone;
+			}
+		} catch {
+			/* keep UTC */
+		}
+
+		// Share link: each value re-validated on its own; invalid ones are dropped with a notice.
+		const shared = decodeHashState(window.location.hash, ['q', 'unit', 'tz']);
+		if (shared) {
+			const dropped: string[] = [];
+			if (shared.tz !== undefined) {
+				if (isValidTimeZone(shared.tz)) {
+					if (!Array.from(tzSel.options).some((o) => o.value === shared.tz)) tzSel.append(new Option(shared.tz, shared.tz));
+					tzSel.value = shared.tz;
+				} else dropped.push('time zone');
+			}
+			if (shared.unit !== undefined) {
+				if ((UNIT_MODES as readonly string[]).includes(shared.unit)) unitSel.value = shared.unit;
+				else dropped.push('unit');
+			}
+			if (shared.q !== undefined) {
+				if (parseInput(shared.q, unitMode(), zone()).ok) input.value = shared.q;
+				else dropped.push('timestamp');
+			}
+			if (dropped.length) linkNotice = `Ignored invalid values from the link: ${dropped.join(', ')}.`;
+		}
+
+		render(false);
+		if (!document.hidden) startClock();
+	}
+</script>
