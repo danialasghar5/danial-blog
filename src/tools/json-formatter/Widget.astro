@@ -405,7 +405,7 @@ const DEFAULT_JSON = '{"order":{"id":10482,"status":"paid","total":"149.90","pai
 			const size = utf8Bytes(text);
 			if (size > MAX_BYTES) {
 				input.setAttribute('aria-invalid', 'true');
-				inputError.textContent = `The input is ${bytes(size)}; the limit is 5 MB.`;
+				inputError.textContent = `The input is ${formatNumber(size, 0)} bytes; the limit is 5,000,000 bytes (5 MB).`;
 				return fail('The input is over the 5 MB limit.');
 			}
 			if (size <= WORKER_BYTES) return render(processJson(text, options()), text);
@@ -475,7 +475,7 @@ const DEFAULT_JSON = '{"order":{"id":10482,"status":"paid","total":"149.90","pai
 			const file = fileEl.files?.[0];
 			if (!file) return;
 			if (file.size > MAX_BYTES) {
-				inputError.textContent = `${file.name} is ${bytes(file.size)}; the limit is 5 MB. It was not read.`;
+				inputError.textContent = `${file.name} is ${formatNumber(file.size, 0)} bytes; the limit is 5,000,000 bytes (5 MB). It was not read.`;
 				fileEl.value = '';
 				return;
 			}
@@ -483,8 +483,8 @@ const DEFAULT_JSON = '{"order":{"id":10482,"status":"paid","total":"149.90","pai
 			reader.onload = () => {
 				input.value = typeof reader.result === 'string' ? reader.result : '';
 				fileEl.value = '';
-				say(`Opened ${file.name}.`);
 				runNow();
+				say(`Opened ${file.name}.`);
 			};
 			reader.onerror = () => {
 				inputError.textContent = `${file.name} could not be read.`;

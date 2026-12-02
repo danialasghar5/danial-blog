@@ -81,7 +81,7 @@ export function processJson(text: string, options: JsonOptions): JsonOutcome {
 	if (inputBytes > MAX_BYTES) {
 		return {
 			ok: false,
-			error: { message: `The input is ${(inputBytes / 1e6).toFixed(1)} MB; the limit is 5 MB.`, line: 1, column: 1, offset: 0, context: { line: '', caret: 0 }, source: 'scanner' },
+			error: { message: `The input is ${inputBytes.toLocaleString('en-US')} bytes; the limit is 5,000,000 bytes (5 MB).`, line: 1, column: 1, offset: 0, context: { line: '', caret: 0 }, source: 'scanner' },
 		};
 	}
 	const parsed = parseJson(text);

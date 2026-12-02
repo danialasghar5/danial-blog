@@ -65,7 +65,7 @@ test('size limits: just over 5 MB is rejected; a 4.9 MB document is processed', 
 	assert.equal(WORKER_BYTES, 1_000_000);
 	const over = processJson(' '.repeat(MAX_BYTES + 1), OPTS);
 	assert.equal(over.ok, false);
-	if (!over.ok) assert.match(over.error.message, /limit is 5 MB/);
+	if (!over.ok) assert.equal(over.error.message, 'The input is 5,000,001 bytes; the limit is 5,000,000 bytes (5 MB).');
 
 	const row = '{"id":123456,"name":"customer name","email":"someone@example.com","active":true,"score":12.5,"tags":["a","b"]}';
 	const count = Math.floor(4_900_000 / (row.length + 1));
