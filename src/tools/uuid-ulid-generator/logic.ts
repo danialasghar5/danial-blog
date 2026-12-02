@@ -74,11 +74,15 @@ const randomBits = (random: RandomBytes, bits: number): bigint => toBigInt(rando
 
 /**
  * A generator that keeps IDs strictly increasing within one session.
- * Same (or earlier) millisecond as the previous ID: keep the previous timestamp and add 1
- * to the random field, as RFC 9562 §6.2 Method 2 ("Monotonic Random") and the ULID
- * spec's monotonicity section describe. If that field would overflow (2^74 or 2^80
- * IDs in one millisecond, which cannot happen in practice), the timestamp moves on 1 ms.
- * A clock that goes backwards therefore never produces an out-of-order ID.
+ * Same (or earlier) millisecond as the previous ID: keep the previous timestamp and
+ * increase the random field instead of drawing a new one.
+ *   - v7: RFC 9562 §6.2 Method 2 ("Monotonic Random") adds "a random integer of any
+ *     desired length larger than zero", and says an increment of 1 "SHOULD NOT be used by
+ *     implementations that favor unguessability". The step here is random, 1 to 2^32.
+ *   - ULID: the spec's monotonicity section adds 1 to the least significant bit.
+ * If the field would overflow, the timestamp moves on 1 ms and the field is redrawn
+ * (§6.2 allows moving the timestamp ahead). A clock that goes backwards therefore never
+ * produces an out-of-order ID.
  */
 export function createGenerator(kind: Kind, random: RandomBytes, randomUUID?: () => string): (nowMs: number) => string {
 	// crypto.randomUUID() produces a v4 UUID from the same CSPRNG; used when the browser has it.
@@ -94,7 +98,8 @@ export function createGenerator(kind: Kind, random: RandomBytes, randomUUID?: ()
 		if (ms > lastMs) rand = randomBits(random, bits);
 		else {
 			ms = lastMs;
-			rand = lastRand + 1n;
+			const step = kind === 'v7' ? toBigInt(random(4).slice(0, 4)) + 1n : 1n;
+			rand = lastRand + step;
 			if (rand >= limit) {
 				ms = lastMs + 1;
 				rand = randomBits(random, bits);

@@ -243,10 +243,18 @@ test('v7 and ULID: strictly increasing, sorted by timestamp, monotonic within a 
 		const after = next(base - 10_000);
 		assert.ok(after > ids[ids.length - 1]);
 	}
-	// Same millisecond: the random field goes up by exactly one.
+	// Same millisecond, v7: the random field goes up by a random step from 1 to 2^32
+	// (all-zero random bytes give the smallest step, 1).
 	const zero = createGenerator('v7', fixed(0));
 	assert.equal(zero(1645557742000), '017f22e2-79b0-7000-8000-000000000000');
 	assert.equal(zero(1645557742000), '017f22e2-79b0-7000-8000-000000000001');
+	let calls = 0;
+	const stepped = createGenerator('v7', (n) => (calls++ === 1 ? new Uint8Array(n).fill(0xff) : new Uint8Array(n)));
+	const first = stepped(1645557742000);
+	const second = stepped(1645557742000); // step bytes ff ff ff ff → +2^32
+	const r74 = (id: string) => (BigInt('0x' + id.replace(/-/g, '')) >> 64n & 0xfffn) << 62n | (BigInt('0x' + id.replace(/-/g, '')) & ((1n << 62n) - 1n));
+	assert.equal(r74(second) - r74(first), 2n ** 32n);
+	// Same millisecond, ULID: exactly one more, as the ULID spec says.
 	const ulid = createGenerator('ulid', fixed(0));
 	assert.equal(ulid(1469918176385), '01ARYZ6S410000000000000000');
 	assert.equal(ulid(1469918176385), '01ARYZ6S410000000000000001');
@@ -255,7 +263,7 @@ test('v7 and ULID: strictly increasing, sorted by timestamp, monotonic within a 
 test('v7 and ULID: a full random field rolls the timestamp forward instead of overflowing', () => {
 	const v7 = createGenerator('v7', fixed(0xff));
 	assert.equal(v7(1000), formatUuid(new Uint8Array([0, 0, 0, 0, 0x03, 0xe8, 0x7f, 0xff, 0xbf, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff])));
-	const rolled = okInspect(v7(1000));
+	const rolled = okInspect(v7(1000)); // max field + a step of 2^32 overflows 74 bits
 	assert.equal(rolled.timestampMs, 1001);
 	const ulid = createGenerator('ulid', fixed(0xff));
 	ulid(1000);
