@@ -1,0 +1,395 @@
+---
+// JWT decoder widget. Markup only; decoding, claims and verification live in the pure modules
+// next to this file. The token and the secret are never written to the URL, storage or the
+// copied result, and both fields are emptied when the page is hidden or left.
+import { RFC7515_TOKEN } from './examples';
+---
+
+<div class="jw-widget" data-tool-widget>
+	<div class="tool-field stacked">
+		<label class="tool-label" for="jw-token">Token</label>
+		<span class="tool-hint" id="jw-token-hint">Paste a JWT, with or without "Bearer ". It is decoded in this tab and never put in a link or stored.</span>
+		<textarea
+			class="tool-textarea jw-token"
+			id="jw-token"
+			name="token"
+			rows="5"
+			spellcheck="false"
+			autocomplete="off"
+			autocapitalize="off"
+			data-lpignore="true"
+			data-1p-ignore
+			aria-describedby="jw-token-hint jw-token-error"
+			aria-invalid="false">{RFC7515_TOKEN}</textarea>
+		<p class="tool-error" id="jw-token-error"></p>
+	</div>
+
+	<div class="jw-controls">
+		<div class="tool-field stacked">
+			<label class="tool-label" for="jw-secret">Secret <span class="tool-hint">optional, HS256/384/512 only</span></label>
+			<div class="jw-secret-row">
+				<input
+					class="tool-input wide jw-secret"
+					id="jw-secret"
+					name="jw-secret"
+					type="password"
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck="false"
+					data-lpignore="true"
+					data-1p-ignore
+					aria-describedby="jw-secret-hint jw-secret-error"
+					aria-invalid="false" />
+				<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-secret" aria-controls="jw-secret" aria-pressed="false">Show</button>
+			</div>
+			<span class="tool-hint" id="jw-secret-hint">Checked with WebCrypto in this tab. Never stored, never in a link, cleared when you leave the page.</span>
+			<p class="tool-error" id="jw-secret-error"></p>
+		</div>
+		<div class="tool-field stacked">
+			<label class="tool-label" for="jw-encoding">Secret format</label>
+			<select class="tool-select" id="jw-encoding" name="encoding">
+				<option value="text" selected>Text (UTF-8), as most apps use it</option>
+				<option value="base64">Base64 or base64url bytes</option>
+			</select>
+		</div>
+		<div class="tool-field stacked">
+			<label class="tool-label" for="jw-leeway">Clock leeway <span class="tool-hint">seconds</span></label>
+			<input class="tool-input wide" id="jw-leeway" name="leeway" inputmode="numeric" value="0" autocomplete="off" aria-describedby="jw-leeway-hint jw-leeway-error" aria-invalid="false" />
+			<span class="tool-hint" id="jw-leeway-hint">Like the jwt gem's leeway option: exp and nbf may be off by this much.</span>
+			<p class="tool-error" id="jw-leeway-error"></p>
+		</div>
+	</div>
+
+	<div class="tool-actions-row">
+		<button type="button" class="btn btn-primary btn-sm" data-action="run">Decode</button>
+		<button type="button" class="btn btn-secondary btn-sm" data-action="rfc">RFC 7515 example with key</button>
+		<button type="button" class="btn btn-secondary btn-sm" data-action="none">alg: none example</button>
+		<button type="button" class="btn btn-secondary btn-sm" data-action="reset">Clear</button>
+	</div>
+
+	<div class="tool-result" data-result hidden>
+		<div class="tool-verdict" data-verdict>
+			<span class="state" data-verdict-state></span>
+			<p data-sig-line></p>
+			<p data-time-line></p>
+		</div>
+		<div data-warnings hidden>
+			<h3 class="jw-h">Warnings</h3>
+			<ul class="jw-list" data-warning-list></ul>
+		</div>
+
+		<h3 class="jw-h">Claims</h3>
+		<div class="tool-table-wrap">
+			<table class="tool-table jw-claims" aria-label="Claims in the payload">
+				<thead>
+					<tr><th scope="col">Claim</th><th scope="col">Value</th><th scope="col">Meaning</th></tr>
+				</thead>
+				<tbody data-claims></tbody>
+			</table>
+		</div>
+
+		<div class="tool-output">
+			<div class="tool-output-head">
+				<span>Header</span>
+				<button type="button" class="btn btn-secondary btn-sm" data-copy="header">Copy</button>
+			</div>
+			<pre class="jw-pre" tabindex="0" aria-label="Decoded header" data-out="header"></pre>
+		</div>
+		<div class="tool-output">
+			<div class="tool-output-head">
+				<span>Payload</span>
+				<button type="button" class="btn btn-secondary btn-sm" data-copy="payload">Copy</button>
+			</div>
+			<pre class="jw-pre" tabindex="0" aria-label="Decoded payload" data-out="payload"></pre>
+		</div>
+	</div>
+</div>
+
+<style is:global>
+	/* Global, not scoped: rows and lists are built at runtime, without Astro's scoping attributes. */
+	.jw-widget { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+	.jw-widget [hidden] { display: none !important; }
+	.jw-widget .tool-actions-row { margin-top: 0; }
+	.jw-token { width: 100%; font-family: var(--font-mono); font-size: var(--fs-xs); overflow-wrap: anywhere; word-break: break-all; }
+	.jw-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); }
+	@media (min-width: 720px) { .jw-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	.jw-secret-row { display: flex; gap: var(--space-2); align-items: center; min-width: 0; }
+	.jw-secret-row .tool-input { flex: 1 1 auto; min-width: 0; width: auto; font-family: var(--font-mono); }
+	.jw-secret-row .btn { flex: none; }
+	.jw-h { font-size: var(--fs-base); font-weight: 600; margin: var(--space-6) 0 var(--space-2); }
+	.jw-list { margin: 0; padding-left: 1.25rem; font-size: var(--fs-sm); line-height: var(--lh-normal); }
+	.jw-list li + li { margin-top: .35rem; }
+	.jw-claims td { white-space: normal; vertical-align: top; }
+	.jw-claims td:first-child, .jw-claims td:nth-child(2) { font-family: var(--font-mono); overflow-wrap: anywhere; word-break: break-word; }
+	.jw-claims td:nth-child(2) { min-width: 8rem; max-width: 18rem; }
+	.jw-claims td:nth-child(3) { min-width: 12rem; }
+	.jw-claims .jw-sub { display: block; color: var(--text-faint); }
+	/* Phones: one block per claim instead of three squeezed columns. */
+	@media (max-width: 599px) {
+		.jw-widget .jw-claims thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+		.jw-widget .jw-claims, .jw-widget .jw-claims tbody, .jw-widget .jw-claims tr, .jw-widget .jw-claims td { display: block; width: auto; }
+		.jw-widget .jw-claims tr { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+		.jw-widget .jw-claims tr:last-child { border-bottom: 0; }
+		.jw-widget .jw-claims td { padding: 0; border: 0; min-width: 0 !important; max-width: none !important; }
+		.jw-widget .jw-claims td:first-child { font-weight: 600; }
+		.jw-widget .jw-claims td + td { margin-top: 4px; }
+	}
+	.jw-pre { padding: var(--space-4); background: var(--bg-subtle); border-radius: var(--radius); white-space: pre-wrap !important; overflow-wrap: anywhere; }
+</style>
+
+<script>
+	import { copyText } from '../_shared/copy';
+	import { parseNumberField } from '../_shared/validate';
+	import { isValidTimeZone } from '../_shared/format';
+	import { decodeJwt, type Decoded } from './decode';
+	import { claimRows, checkTimes, formatSpan, type TimeCheck } from './claims';
+	import { verifyHmac, parseSecret, algorithmWarnings, isHmacAlg, SECRET_ENCODINGS, type SecretEncoding, type VerifyOutcome } from './verify';
+	import { RFC7515_TOKEN, RFC7515_KEY, UNSECURED_EXAMPLE } from './examples';
+
+	const root = document.querySelector<HTMLElement>('[data-tool-widget]');
+
+	if (root) {
+		const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel) as T;
+		const tokenEl = q<HTMLTextAreaElement>('#jw-token');
+		const secretEl = q<HTMLInputElement>('#jw-secret');
+		const encodingEl = q<HTMLSelectElement>('#jw-encoding');
+		const leewayEl = q<HTMLInputElement>('#jw-leeway');
+		const toggle = q<HTMLButtonElement>('[data-action="toggle-secret"]');
+		const tokenError = q<HTMLElement>('#jw-token-error');
+		const secretError = q<HTMLElement>('#jw-secret-error');
+		const leewayError = q<HTMLElement>('#jw-leeway-error');
+		const result = q<HTMLElement>('[data-result]');
+		const verdict = q<HTMLElement>('[data-verdict]');
+		const verdictState = q<HTMLElement>('[data-verdict-state]');
+		const sigLine = q<HTMLElement>('[data-sig-line]');
+		const timeLine = q<HTMLElement>('[data-time-line]');
+		const warnings = q<HTMLElement>('[data-warnings]');
+		const warningList = q<HTMLElement>('[data-warning-list]');
+		const claims = q<HTMLElement>('[data-claims]');
+		const outHeader = q<HTMLElement>('[data-out="header"]');
+		const outPayload = q<HTMLElement>('[data-out="payload"]');
+		const subtle: SubtleCrypto | null = globalThis.crypto?.subtle ?? null;
+
+		const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] => {
+			const node = document.createElement(tag);
+			if (text !== undefined) node.textContent = text;
+			if (className) node.className = className;
+			return node;
+		};
+		const emit = (name: string, detail: Record<string, unknown>) => root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+		const setError = (input: HTMLElement, target: HTMLElement, message: string) => {
+			input.setAttribute('aria-invalid', message ? 'true' : 'false');
+			target.textContent = message;
+		};
+		const zone = (): string => {
+			try {
+				const z = Intl.DateTimeFormat().resolvedOptions().timeZone;
+				return z && isValidTimeZone(z) ? z : 'UTC';
+			} catch {
+				return 'UTC';
+			}
+		};
+
+		const SIG_TEXT: Record<VerifyOutcome, string> = {
+			valid: 'Signature valid',
+			invalid: 'Signature invalid',
+			'no-secret': 'Signature not checked',
+			unsupported: 'Signature not checked',
+			unsigned: 'Unsigned (alg: none)',
+			error: 'Signature not checked',
+		};
+		const TIME_TEXT: Record<TimeCheck['state'], string> = {
+			valid: 'not expired',
+			expired: 'expired',
+			'not-yet-valid': 'not valid yet',
+			'no-expiry': 'no expiry',
+			'bad-claim': 'bad time claim',
+		};
+
+		const sigSentence = (outcome: VerifyOutcome, alg: string | null): string => {
+			switch (outcome) {
+				case 'valid':
+					return `Signature: valid. The ${alg} HMAC matches the secret you entered.`;
+				case 'invalid':
+					return `Signature: invalid. The ${alg} HMAC does not match this secret. Check the secret format (text or Base64) and that it is the issuing app's current secret.`;
+				case 'no-secret':
+					return `Signature: not checked. Enter the ${alg} secret to verify it. Decoding alone proves nothing: anyone can create a token with these claims.`;
+				case 'unsigned':
+					return 'Signature: none. alg is "none", so nothing protects these claims.';
+				case 'error':
+					return 'Signature: could not be checked. This browser\'s WebCrypto refused the key.';
+				case 'unsupported':
+					return alg === null
+						? 'Signature: not checked, because the header has no usable "alg".'
+						: /^(RS|PS|ES)\d+$|^EdDSA$/.test(alg)
+							? `Signature: not checked. ${alg} uses a public/private key pair; only HS256, HS384 and HS512 can be verified here. RS256 and other public-key verification is not supported yet.`
+							: `Signature: not checked. "${alg}" is not a JWS algorithm this tool knows; only HS256, HS384 and HS512 can be verified.`;
+			}
+		};
+
+		let runId = 0;
+		let lastText = '';
+
+		const clearOutput = () => {
+			result.hidden = true;
+			claims.replaceChildren();
+			outHeader.textContent = '';
+			outPayload.textContent = '';
+			emit('tool:clear', {});
+		};
+
+		const renderClaims = (decoded: Decoded, nowMs: number, tz: string) => {
+			const rows = claimRows(decoded.payload, nowMs, tz);
+			if (rows.length === 0) {
+				const tr = el('tr');
+				const td = el('td', 'The payload is an empty object.');
+				td.colSpan = 3;
+				tr.append(td);
+				return claims.replaceChildren(tr);
+			}
+			claims.replaceChildren(
+				...rows.map((r) => {
+					const tr = el('tr');
+					const meaning = el('td');
+					if (r.label) meaning.append(el('span', r.label));
+					if (r.time) meaning.append(el('span', `${r.time.utc}`, 'jw-sub'), el('span', r.time.local, 'jw-sub'), el('span', r.time.relative, 'jw-sub'));
+					if (r.note) meaning.append(el('span', r.note, 'jw-sub'));
+					tr.append(el('td', r.name), el('td', r.value), meaning);
+					return tr;
+				}),
+			);
+		};
+
+		const update = async () => {
+			const id = ++runId;
+			const raw = tokenEl.value;
+			const leeway = parseNumberField(leewayEl.value, { field: 'leeway', label: 'Leeway', min: 0, max: 86400, integer: true, optional: true });
+			setError(leewayEl, leewayError, leeway.ok ? '' : leeway.error.message);
+			const leewaySeconds = leeway.ok ? (leeway.value ?? 0) : 0;
+
+			const decoded = decodeJwt(raw);
+			if (!decoded.ok) {
+				setError(tokenEl, tokenError, decoded.empty ? '' : decoded.message);
+				clearOutput();
+				if (!decoded.empty) emit('tool:error', { message: decoded.message });
+				return;
+			}
+			setError(tokenEl, tokenError, '');
+
+			const encoding: SecretEncoding = (SECRET_ENCODINGS as readonly string[]).includes(encodingEl.value) ? (encodingEl.value as SecretEncoding) : 'text';
+			const secretText = secretEl.value;
+			const secret = secretText === '' ? null : parseSecret(secretText, encoding);
+			setError(secretEl, secretError, secret && !secret.ok ? secret.message : '');
+			const secretBytes = secret && secret.ok ? secret.bytes : null;
+
+			const nowMs = Date.now();
+			const tz = zone();
+			const times = checkTimes(decoded.payload, nowMs, leewaySeconds);
+			const allWarnings = [...decoded.warnings, ...algorithmWarnings(decoded.alg, decoded.signature.length, secretText, secretBytes?.length ?? 0), ...times.warnings];
+			if (times.lifetime !== null && times.lifetime > 0) allWarnings.push(`Lifetime (exp − iat): ${formatSpan(times.lifetime)}.`);
+
+			let outcome: VerifyOutcome;
+			if (!subtle && isHmacAlg(decoded.alg) && secretBytes) outcome = 'error';
+			else outcome = subtle ? await verifyHmac(subtle, decoded.alg, decoded.signingInput, decoded.signature, secretBytes) : isHmacAlg(decoded.alg) ? 'no-secret' : 'unsupported';
+			if (id !== runId) return; // a newer edit started while WebCrypto was working
+
+			const risky = outcome === 'invalid' || outcome === 'unsigned';
+			const fine = outcome === 'valid' && times.state === 'valid';
+			verdict.className = `tool-verdict ${risky ? 'is-risk' : fine ? 'is-ok' : 'is-warn'}`;
+			verdictState.textContent = `${SIG_TEXT[outcome]} · ${TIME_TEXT[times.state]}`;
+			sigLine.textContent = sigSentence(outcome, decoded.alg);
+			timeLine.textContent = `Time: ${times.summary}`;
+			warnings.hidden = allWarnings.length === 0;
+			warningList.replaceChildren(...allWarnings.map((w) => el('li', w)));
+			renderClaims(decoded, nowMs, tz);
+			const headerJson = JSON.stringify(decoded.header, null, 2);
+			const payloadJson = JSON.stringify(decoded.payload, null, 2);
+			outHeader.textContent = headerJson;
+			outPayload.textContent = payloadJson;
+			result.hidden = false;
+
+			// The copied result holds the decoded JSON and the verdict, never the token or the secret.
+			lastText = [`${SIG_TEXT[outcome]} · ${TIME_TEXT[times.state]}`, sigLine.textContent, timeLine.textContent, '', 'Header:', headerJson, '', 'Payload:', payloadJson].join('\n');
+			emit('tool:result', { text: lastText, tone: risky ? 'risk' : 'ok' });
+		};
+
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const schedule = () => {
+			clearTimeout(timer);
+			timer = setTimeout(() => void update(), 200);
+		};
+		const runNow = () => {
+			clearTimeout(timer);
+			void update();
+		};
+
+		tokenEl.addEventListener('input', schedule);
+		secretEl.addEventListener('input', schedule);
+		leewayEl.addEventListener('input', schedule);
+		encodingEl.addEventListener('change', runNow);
+		for (const field of [tokenEl, secretEl, leewayEl]) {
+			field.addEventListener('keydown', (e) => {
+				const ke = e as KeyboardEvent;
+				if (ke.key === 'Enter' && (field !== tokenEl || ke.ctrlKey || ke.metaKey)) {
+					e.preventDefault();
+					runNow();
+				}
+			});
+		}
+
+		const setSecretVisible = (visible: boolean) => {
+			secretEl.type = visible ? 'text' : 'password';
+			toggle.textContent = visible ? 'Hide' : 'Show';
+			toggle.setAttribute('aria-pressed', String(visible));
+		};
+
+		root.addEventListener('click', async (e) => {
+			const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+			if (!button) return;
+			const action = button.dataset.action;
+			if (action === 'toggle-secret') setSecretVisible(secretEl.type === 'password');
+			if (action === 'run') runNow();
+			if (action === 'rfc') {
+				tokenEl.value = RFC7515_TOKEN;
+				secretEl.value = RFC7515_KEY;
+				encodingEl.value = 'base64';
+				runNow();
+			}
+			if (action === 'none') {
+				tokenEl.value = UNSECURED_EXAMPLE;
+				secretEl.value = '';
+				runNow();
+			}
+			if (action === 'reset') {
+				tokenEl.value = '';
+				secretEl.value = '';
+				encodingEl.value = 'text';
+				leewayEl.value = '0';
+				setSecretVisible(false);
+				runNow();
+				tokenEl.focus();
+			}
+			const copy = button.dataset.copy;
+			if (copy) {
+				const out = copy === 'header' ? outHeader : outPayload;
+				const ok = await copyText(out.textContent ?? '');
+				button.textContent = ok ? 'Copied' : 'Copy failed';
+				setTimeout(() => (button.textContent = 'Copy'), 1500);
+			}
+		});
+
+		// §11.1 item 7: secrets (and tokens, which are credentials too) are cleared when the page is
+		// hidden for navigation, so the back/forward cache and form restore cannot bring them back.
+		window.addEventListener('pagehide', () => {
+			secretEl.value = '';
+			tokenEl.value = '';
+			setSecretVisible(false);
+		});
+		window.addEventListener('pageshow', (e) => {
+			if ((e as PageTransitionEvent).persisted) runNow();
+		});
+
+		// This tool has no share link (shareable: false): nothing is read from the URL.
+		runNow();
+	}
+</script>
