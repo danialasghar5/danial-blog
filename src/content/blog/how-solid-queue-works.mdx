@@ -119,7 +119,7 @@ Running `bin/jobs` starts a few cooperating processes. Four roles matter, and ke
 - **Supervisor** — the parent. Runs the others per your config, tracks their heartbeats, restarts them as needed. Runs in **fork mode** by default (a separate process per worker/dispatcher/scheduler — best isolation), with an **async mode** that runs everything in threads inside one process (lighter, less isolation). It never runs your jobs.
 - **Dispatchers** — handle *scheduled* work: move due jobs from `scheduled_executions` into `ready_executions`, and run the maintenance behind concurrency controls.
 - **Workers** — do the work: poll `ready_executions`, claim jobs, and run them in a pool of **threads** (or **fibers**, in async execution).
-- **Scheduler** — enqueues recurring jobs when they're due.
+- **Scheduler** — enqueues recurring jobs when they're due, following the schedule in `config/recurring.yml`. (The [cron expression explainer](/tools/cron-expression-explainer/) turns a cron line into that YAML and previews the next runs.)
 
 The separation is the whole design: each process type polls a *different table* on its own interval, and the database — not a broker — arbitrates contention. No coordinator decides who does what; the coordination *is* the SQL.
 

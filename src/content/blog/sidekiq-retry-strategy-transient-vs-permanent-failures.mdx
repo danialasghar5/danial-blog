@@ -120,7 +120,7 @@ The core principle follows directly: **retry what might work; discard what can't
 
 ## Why the default Sidekiq retry is a trap
 
-Sidekiq's default retry — [25 attempts with a built-in exponential backoff](https://github.com/sidekiq/sidekiq/wiki/Error-Handling) — is a sensible *floor*, not a strategy. (The backoff grows on a roughly `retry_count**4 + 15` seconds curve with a little randomness, stretching 25 attempts across about 21 days.) Three things go wrong when you leave it unexamined:
+Sidekiq's default retry — [25 attempts with a built-in exponential backoff](https://github.com/sidekiq/sidekiq/wiki/Error-Handling) — is a sensible *floor*, not a strategy. (The backoff grows on a roughly `retry_count**4 + 15` seconds curve with a little randomness, stretching 25 attempts across about 21 days; the [Sidekiq retry schedule calculator](/tools/sidekiq-retry-calculator/) lists every retry time for whatever count you set.) Three things go wrong when you leave it unexamined:
 
 - **Permanent failures burn all 25 attempts.** A job that raises `ActiveRecord::RecordInvalid` retries for three weeks, failing identically every time, cluttering your retry queue and your alerts.
 - **Side effects repeat.** If your job charges a card on line 2 and raises a permanent error on line 4, all 25 attempts re-attempt everything up to line 4. Without idempotency, that's 25 chances to double-charge.
