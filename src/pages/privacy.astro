@@ -2,41 +2,134 @@
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { NAME, EMAIL } from '../consts';
+import { NAME, EMAIL, SOCIALS } from '../consts';
 
-// Bump when the policy text changes (not on every build).
-const LAST_UPDATED = 'October 2026';
+// Bump when the policy text changes (not on every build). Keep this policy a
+// true description of what the site does today: no advertising, no ad cookies.
+// The AdSense disclosure for a future ad launch is drafted separately in
+// docs/privacy-adsense-addendum.md and is NOT published until ads go live.
+const LAST_UPDATED = '2 December 2026';
+const LAST_UPDATED_ISO = '2026-12-02';
 ---
 
 <Page title={`Privacy Policy — ${NAME}`} description={`How ${NAME}'s site handles analytics, newsletter sign-ups, and the in-browser developer tools.`} mainClass="container">
 	<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]} />
 	<article class="policy">
 		<PageHeader class="policy-header" title="Privacy Policy">
-			<p class="updated">Last updated: {LAST_UPDATED}</p>
+			<p class="updated">Last updated: <time datetime={LAST_UPDATED_ISO}>{LAST_UPDATED}</time></p>
 		</PageHeader>
 		<div class="prose">
-			<h2>What this site collects</h2>
 			<p>
-				This site uses Cloudflare Web Analytics to count page views, referrers, and countries so
-				I can see which writing is useful. It is cookieless and does not track you across
-				sites. I don't sell personal data.
+				This policy explains what danialasghar.com does with information when you read an
+				article, use one of the developer tools, or subscribe to the newsletter. The site is
+				run by {NAME}, an independent backend engineer. The short version: the site does not
+				serve advertising, sets no tracking or advertising cookies, and the tools process your
+				data in your own browser. The details are below.
+			</p>
+
+			<h2>Analytics</h2>
+			<p>
+				The site uses Cloudflare Web Analytics to count page views, referrers, countries, and
+				browser types so I can see which writing is useful. It is cookieless: it stores nothing
+				on your device, does not fingerprint you, and does not follow you across other sites.
+				The analytics script loads from Cloudflare, so Cloudflare receives the request data
+				(such as your IP address and user agent) needed to serve it; I only see aggregate
+				statistics, never individual visitors.
 			</p>
 
 			<h2>Newsletter</h2>
 			<p>
-				If you subscribe, your email address is stored by MailerLite, the newsletter provider,
-				and used only to send new articles. Every email has an unsubscribe link.
+				If you subscribe to the newsletter, your email address is sent directly from your browser
+				to MailerLite, the provider that stores the subscriber list and sends the emails. It is
+				used only to send new articles and occasional notes about new tools. Every email has an
+				unsubscribe link, and unsubscribing deletes you from the list. I do not share or sell the
+				list. MailerLite's own handling of your address is described in its privacy policy.
 			</p>
 
-			<h2>Cookies</h2>
+			<h2>The developer tools</h2>
 			<p>
-				The site sets no tracking cookies. Your light/dark theme choice is saved in your
-				browser's local storage and never leaves your device. Fonts are self-hosted, so no
-				font requests go to third parties.
+				The calculators, analyzers and checkers under <a href="/tools/">/tools/</a> run entirely
+				in your browser. Values you enter, logs or migrations you paste, and the results they
+				produce are never sent to this site's servers or to anyone else; closing the tab discards
+				them. Two conveniences are stored locally, on your device only:
+			</p>
+			<ul>
+				<li>
+					<strong>Share links.</strong> When you copy a share link, the tool's inputs are encoded in
+					the part of the URL after the <code>#</code>. Browsers do not send that fragment to the
+					server, so the inputs stay between you and whoever you send the link to.
+				</li>
+				<li>
+					<strong>Recently used.</strong> The tools hub lists the tools you opened most recently. It
+					keeps only the tool names (their URL slugs) in your browser's local storage, never your
+					inputs, and you can clear it at any time by clearing site data for this domain.
+				</li>
+			</ul>
+
+			<h2>Ruby and Rails news ticker</h2>
+			<p>
+				The homepage shows a strip of recent official Ruby and Rails news. After the page loads,
+				your browser makes one request to <code>/api/rails-news/</code> on this same domain to
+				refresh the headlines. That request carries no personal data and nothing you entered; the
+				small server-side function behind it fetches the public news feeds of rubyonrails.org and
+				ruby-lang.org, caches them, and returns the headlines. Your browser never contacts those
+				sites for the ticker. If you dismiss the strip, a flag is kept in session storage so it
+				stays hidden until you close the browser tab.
 			</p>
 
-			<h2>The tools</h2>
-			<p>The developer tools on this site run entirely in your browser. Values you enter are never sent to a server.</p>
+			<h2>Cookies and local storage</h2>
+			<p>
+				The site sets no cookies, and no tracking or advertising cookies of any kind. It uses the
+				browser's own storage for three settings that never leave your device: your light or dark
+				theme choice (local storage), the recently used tools list described above (local
+				storage), and the dismissed news ticker (session storage). Fonts are self-hosted, so no
+				font requests go to third parties. If this ever changes, this policy will be updated
+				before it does.
+			</p>
+
+			<h2>Links to other sites</h2>
+			<p>
+				Articles link to documentation and sources elsewhere on the web, and the site links to my
+				profiles on <a href={SOCIALS.github} rel="noopener">GitHub</a>,
+				<a href={SOCIALS.twitter} rel="noopener">X</a> and, in article metadata, LinkedIn. Those sites have their own
+				privacy policies; this one stops at the edge of this domain.
+			</p>
+
+			<h2>Contact by email</h2>
+			<p>
+				If you email me, I keep the correspondence for as long as it takes to deal with it and for
+				a reasonable record of the conversation afterwards. Your address is used only to reply to
+				you, and is never added to the newsletter without your asking.
+			</p>
+
+			<h2>Hosting and security</h2>
+			<p>
+				The site is served by Cloudflare, which processes the technical request data (IP address,
+				requested URL, headers) needed to deliver pages and to block abusive traffic. Standard
+				server logs of that kind are kept by Cloudflare on its own retention schedule. All pages
+				are served over HTTPS.
+			</p>
+
+			<h2>Your rights</h2>
+			<p>
+				Depending on where you live, you may have the right to ask what personal data is held about
+				you, to have it corrected or deleted, or to object to its use. Because the site collects so
+				little, the usual answers are: the newsletter list (unsubscribe from any email, or ask me to
+				remove you) and email correspondence (ask me to delete it). Send any request to
+				<a href={`mailto:${EMAIL}`}>{EMAIL}</a> and I will respond within 30 days. The site is not
+				aimed at children, and I do not knowingly collect information from anyone under 16.
+			</p>
+
+			<h2>Changes</h2>
+			<p>
+				When this policy changes, the date at the top is updated and the change is described here.
+				Material changes, such as adding any advertising or a new third-party service, will be
+				announced on this page before they take effect.
+			</p>
+			<ul>
+				<li><time datetime={LAST_UPDATED_ISO}>{LAST_UPDATED}</time>: described the news ticker, the recently used tools list, share links, hosting, data rights and contact handling in full.</li>
+				<li>October 2026: first version covering analytics, the newsletter and the in-browser tools.</li>
+			</ul>
 
 			<h2>Contact</h2>
 			<p>Questions about privacy: email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
@@ -51,6 +144,8 @@ const LAST_UPDATED = 'October 2026';
 	/* Body typography from the global .prose; this page runs a smaller heading scale. */
 	.policy h2 { font-size: var(--fs-xl); margin: var(--space-8) 0 var(--space-2); }
 	.prose p { margin: 0 0 var(--space-4); }
+	.prose ul { margin: 0 0 var(--space-4); padding-left: 1.2rem; }
+	.prose li { margin-bottom: var(--space-2); }
 	/* Meta line under the title: small, faint, UI type (not body text). */
 	.updated { color: var(--text-faint); font-size: var(--fs-sm); margin: 0 0 var(--space-8); }
 </style>
