@@ -1,0 +1,349 @@
+---
+// Server-rendered markup only. Defaults are rendered into value="" so the page works before JS.
+import { DEFAULTS } from './logic';
+
+const d = DEFAULTS;
+type F = { key: keyof typeof DEFAULTS; label: string; hint?: string };
+const web: F[] = [
+	{ key: 'pumaWorkers', label: 'Puma workers (processes)', hint: 'Per host; 1 in single mode' },
+	{ key: 'pumaThreads', label: 'Puma threads per worker' },
+	{ key: 'hosts', label: 'Web hosts or containers', hint: 'Each runs the Puma workers above' },
+];
+const jobs: F[] = [
+	{ key: 'sidekiqProcesses', label: 'Sidekiq processes', hint: 'Total across all hosts; 0 if none' },
+	{ key: 'sidekiqConcurrency', label: 'Sidekiq concurrency (threads)' },
+];
+const sq: F[] = [
+	{ key: 'sqThreads', label: 'Solid Queue threads', hint: 'Per worker process (default 3)' },
+	{ key: 'sqProcesses', label: 'Solid Queue worker processes', hint: 'Per host with the Puma plugin; total with bin/jobs' },
+];
+const db: F[] = [
+	{ key: 'dbPool', label: 'DB pool size (database.yml)' },
+	{ key: 'maxConnections', label: 'Postgres max_connections' },
+	{ key: 'reserved', label: 'Other reserved connections', hint: 'reserved_connections (PG 16+), consoles, cron, monitoring' },
+];
+const bouncer: F[] = [
+	{ key: 'poolSize', label: 'default_pool_size', hint: 'Per instance (PgBouncer default 20)' },
+	{ key: 'maxClientConn', label: 'max_client_conn', hint: 'Per instance (PgBouncer default 100)' },
+	{ key: 'bouncers', label: 'PgBouncer instances', hint: 'Clients assumed spread evenly' },
+];
+---
+
+<div data-tool-widget data-pool-widget>
+	<fieldset class="cp-group">
+		<legend class="cp-legend">Web (Puma)</legend>
+		<div class="tool-fields two-col">
+			{web.map((f) => (
+				<div class="tool-field">
+					<label class="tool-label" for={`cp-${f.key}`}>{f.label}{f.hint && <span class="tool-hint">{f.hint}</span>}</label>
+					<input class="tool-input" id={`cp-${f.key}`} name={f.key} inputmode="numeric" value={d[f.key]} aria-describedby={`cp-${f.key}-error`} />
+					<p class="tool-error" id={`cp-${f.key}-error`}></p>
+				</div>
+			))}
+		</div>
+	</fieldset>
+
+	<fieldset class="cp-group">
+		<legend class="cp-legend">Jobs (Sidekiq, Solid Queue)</legend>
+		<div class="tool-fields two-col">
+			{jobs.map((f) => (
+				<div class="tool-field">
+					<label class="tool-label" for={`cp-${f.key}`}>{f.label}{f.hint && <span class="tool-hint">{f.hint}</span>}</label>
+					<input class="tool-input" id={`cp-${f.key}`} name={f.key} inputmode="numeric" value={d[f.key]} aria-describedby={`cp-${f.key}-error`} />
+					<p class="tool-error" id={`cp-${f.key}-error`}></p>
+				</div>
+			))}
+			<div class="tool-field">
+				<label class="tool-label" for="cp-solidQueue">Solid Queue</label>
+				<select class="tool-select" id="cp-solidQueue" name="solidQueue" aria-describedby="cp-solidQueue-error">
+					<option value="none" selected={d.solidQueue === 'none'}>Not used</option>
+					<option value="puma" selected={d.solidQueue === 'puma'}>Puma plugin (fork mode)</option>
+					<option value="jobs" selected={d.solidQueue === 'jobs'}>Separate bin/jobs processes</option>
+				</select>
+				<p class="tool-error" id="cp-solidQueue-error"></p>
+			</div>
+			{sq.map((f) => (
+				<div class="tool-field" data-sq-field hidden>
+					<label class="tool-label" for={`cp-${f.key}`}>{f.label}{f.hint && <span class="tool-hint">{f.hint}</span>}</label>
+					<input class="tool-input" id={`cp-${f.key}`} name={f.key} inputmode="numeric" value={d[f.key]} aria-describedby={`cp-${f.key}-error`} />
+					<p class="tool-error" id={`cp-${f.key}-error`}></p>
+				</div>
+			))}
+		</div>
+	</fieldset>
+
+	<fieldset class="cp-group">
+		<legend class="cp-legend">Postgres and PgBouncer</legend>
+		<div class="tool-fields two-col">
+			{db.map((f) => (
+				<div class="tool-field">
+					<label class="tool-label" for={`cp-${f.key}`}>{f.label}{f.hint && <span class="tool-hint">{f.hint}</span>}</label>
+					<input class="tool-input" id={`cp-${f.key}`} name={f.key} inputmode="numeric" value={d[f.key]} aria-describedby={`cp-${f.key}-error`} />
+					<p class="tool-error" id={`cp-${f.key}-error`}></p>
+				</div>
+			))}
+			<div class="tool-field">
+				<label class="tool-label" for="cp-pgbouncer">PgBouncer pool_mode</label>
+				<select class="tool-select" id="cp-pgbouncer" name="pgbouncer" aria-describedby="cp-pgbouncer-error">
+					<option value="none" selected={d.pgbouncer === 'none'}>No PgBouncer</option>
+					<option value="session" selected={d.pgbouncer === 'session'}>Session</option>
+					<option value="transaction" selected={d.pgbouncer === 'transaction'}>Transaction</option>
+				</select>
+				<p class="tool-error" id="cp-pgbouncer-error"></p>
+			</div>
+			{bouncer.map((f) => (
+				<div class="tool-field" data-bouncer-field hidden>
+					<label class="tool-label" for={`cp-${f.key}`}>{f.label}{f.hint && <span class="tool-hint">{f.hint}</span>}</label>
+					<input class="tool-input" id={`cp-${f.key}`} name={f.key} inputmode="numeric" value={d[f.key]} aria-describedby={`cp-${f.key}-error`} />
+					<p class="tool-error" id={`cp-${f.key}-error`}></p>
+				</div>
+			))}
+		</div>
+	</fieldset>
+
+	<div class="tool-actions-row">
+		<button type="button" class="btn btn-secondary btn-sm" data-reset>Reset to defaults</button>
+	</div>
+	<p class="tool-hint" data-notice hidden></p>
+
+	<div class="tool-result" data-result hidden>
+		<div class="tool-verdict" data-verdict role="status" aria-live="polite"></div>
+		<div class="tool-verdict cp-caveats" data-caveats hidden></div>
+		<dl class="tool-metrics" data-metrics></dl>
+		<div class="tool-table-wrap" tabindex="0" role="region" aria-label="Connection budget per layer">
+			<table class="tool-table" data-table></table>
+		</div>
+		<div class="tool-output">
+			<div class="tool-output-head">
+				<span>Recommended <code>config/database.yml</code></span>
+				<button type="button" class="btn btn-secondary btn-sm" data-copy="yml">Copy</button>
+			</div>
+			<pre data-yml tabindex="0"></pre>
+		</div>
+		<div class="tool-output" data-ini-wrap hidden>
+			<div class="tool-output-head">
+				<span><code>pgbouncer.ini</code></span>
+				<button type="button" class="btn btn-secondary btn-sm" data-copy="ini">Copy</button>
+			</div>
+			<pre data-ini tabindex="0"></pre>
+		</div>
+	</div>
+</div>
+
+<style>
+	.cp-group { margin: 0 0 var(--space-5); padding: 0; border: 0; min-width: 0; }
+	.cp-legend { padding: 0; margin-bottom: var(--space-1); font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); }
+	/* .tool-field sets display:flex, which would otherwise beat the hidden attribute. */
+	[data-pool-widget] [data-sq-field][hidden],
+	[data-pool-widget] [data-bouncer-field][hidden],
+	[data-pool-widget] [data-notice][hidden],
+	[data-pool-widget] [data-caveats][hidden],
+	[data-pool-widget] [data-ini-wrap][hidden] { display: none; }
+	.cp-caveats { margin-top: var(--space-4); }
+	[data-pool-widget] .tool-verdict p { margin: 0; }
+	[data-pool-widget] .tool-verdict .note { margin-top: .4rem; color: var(--text-muted); }
+	[data-pool-widget] .tool-verdict li { margin-bottom: .25rem; }
+	[data-pool-widget] .tool-table tr.total td { font-weight: 600; }
+	[data-pool-widget] .tool-table-wrap:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+</style>
+
+<script>
+	import {
+		DEFAULTS,
+		SHARE_KEYS,
+		calculate,
+		headline,
+		parseInputs,
+		renderDatabaseYml,
+		renderPgbouncerIni,
+		resultText,
+		sanitizeShared,
+		shareState,
+		verdictWord,
+		type PoolCalc,
+		type PoolInputs,
+		type PoolRaw,
+	} from './logic';
+	import { decodeHashState } from '../_shared/hash-state';
+	import { copyText } from '../_shared/copy';
+	import { formatNumber } from '../_shared/format';
+
+	const root = document.querySelector<HTMLElement>('[data-pool-widget]');
+
+	if (root) {
+		const field = (key: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`#cp-${key}`);
+		const errorEl = (key: string) => root.querySelector<HTMLElement>(`#cp-${key}-error`);
+		const result = root.querySelector<HTMLElement>('[data-result]');
+		const verdict = root.querySelector<HTMLElement>('[data-verdict]');
+		const caveats = root.querySelector<HTMLElement>('[data-caveats]');
+		const metrics = root.querySelector<HTMLElement>('[data-metrics]');
+		const table = root.querySelector<HTMLTableElement>('[data-table]');
+		const yml = root.querySelector<HTMLElement>('[data-yml]');
+		const ini = root.querySelector<HTMLElement>('[data-ini]');
+		const iniWrap = root.querySelector<HTMLElement>('[data-ini-wrap]');
+		const notice = root.querySelector<HTMLElement>('[data-notice]');
+		const keys = SHARE_KEYS as readonly (keyof PoolRaw)[];
+
+		const readRaw = (): PoolRaw => Object.fromEntries(keys.map((k) => [k, field(k)?.value ?? ''])) as PoolRaw;
+		const applyRaw = (p: Partial<PoolRaw>) => {
+			for (const [key, value] of Object.entries(p)) {
+				const el = field(key);
+				if (el && typeof value === 'string') el.value = value;
+			}
+		};
+		const syncVisibility = () => {
+			const sqOn = (field('solidQueue')?.value ?? 'none') !== 'none';
+			const bouncerOn = (field('pgbouncer')?.value ?? 'none') !== 'none';
+			root.querySelectorAll<HTMLElement>('[data-sq-field]').forEach((el) => (el.hidden = !sqOn));
+			root.querySelectorAll<HTMLElement>('[data-bouncer-field]').forEach((el) => (el.hidden = !bouncerOn));
+		};
+		const paintErrors = (errors: { field: string; message: string }[]) => {
+			for (const key of keys) {
+				const msg = errors.find((e) => e.field === key)?.message ?? '';
+				const err = errorEl(key);
+				if (err) err.textContent = msg;
+				field(key)?.setAttribute('aria-invalid', msg ? 'true' : 'false');
+			}
+		};
+
+		const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, cls?: string) => {
+			const node = document.createElement(tag);
+			if (text !== undefined) node.textContent = text;
+			if (cls) node.className = cls;
+			return node;
+		};
+		const metric = (label: string, value: string, hint?: string) => {
+			const div = el('div', undefined, 'tool-metric');
+			const dd = el('dd', value);
+			if (hint) dd.append(el('span', hint, 'tool-hint'));
+			div.append(el('dt', label), dd);
+			return div;
+		};
+		const n = (x: number) => formatNumber(x, 0);
+		const row = (cells: string[], cls?: string) => {
+			const tr = el('tr', undefined, cls);
+			cells.forEach((c, idx) => tr.append(el('td', c, idx === 0 ? undefined : 'num')));
+			return tr;
+		};
+
+		const paint = (i: PoolInputs, c: PoolCalc) => {
+			const tone = c.verdict === 'Risk' ? 'is-risk' : 'is-ok';
+			if (verdict) {
+				verdict.className = `tool-verdict ${tone}`;
+				const p = el('p');
+				p.append(el('span', verdictWord(c.verdict), 'state'), `${c.verdict === 'OK' ? '. ' : ': '}${headline(i, c)}`);
+				const parts: HTMLElement[] = [p];
+				const list = c.problems;
+				if (list.length) {
+					const ul = el('ul');
+					for (const msg of list) ul.append(el('li', msg));
+					parts.push(ul);
+				}
+				for (const note of c.notes) parts.push(el('p', note, 'note'));
+				verdict.replaceChildren(...parts);
+			}
+			if (caveats) {
+				caveats.hidden = c.caveats.length === 0;
+				const ul = el('ul');
+				for (const cv of c.caveats) ul.append(el('li', cv));
+				caveats.replaceChildren(el('p', 'Transaction mode breaks session state:'), ul);
+			}
+
+			const m = [
+				metric('Peak connections', n(c.totalPeak), 'every thread holding one'),
+				metric('Per web host', n(c.perHost), `${i.pumaWorkers} × ${i.pumaThreads}${i.solidQueue === 'puma' ? ' + Solid Queue' : ''}`),
+			];
+			if (i.pgbouncer !== 'none') {
+				m.push(metric('PgBouncer clients', n(c.clientsPerBouncer), `per instance; max_client_conn ${n(i.maxClientConn)}`));
+				m.push(metric('Postgres server conns', n(c.serverCap), `${i.bouncers} × default_pool_size ${i.poolSize}`));
+			}
+			m.push(metric('Usable Postgres', n(c.usable), `${n(i.maxConnections)} − 3 superuser${i.reserved ? ` − ${n(i.reserved)}` : ''}`));
+			metrics?.replaceChildren(...m);
+
+			if (table) {
+				const head = el('tr');
+				['Layer', 'Processes', 'In use each', 'Pool each', 'Peak', 'Full pools'].forEach((h, idx) => {
+					const th = el('th', h, idx === 0 ? undefined : 'num');
+					th.scope = 'col';
+					head.append(th);
+				});
+				const thead = el('thead');
+				thead.append(head);
+				const body = el('tbody');
+				for (const l of c.layers) body.append(row([l.label, n(l.processes), n(l.perProcess), n(l.recommendedPool), n(l.peak), n(l.fullPools)]));
+				body.append(row(['Rails total', '', '', '', n(c.totalPeak), n(c.totalFullPools)], 'total'));
+				if (i.pgbouncer !== 'none') body.append(row([`PgBouncer → Postgres (${i.pgbouncer})`, n(i.bouncers), '', n(i.poolSize), n(c.postgresPeak), n(c.serverCap)]));
+				body.append(row(['Postgres usable', '', '', '', n(c.usable), n(c.usable)], 'total'));
+				table.replaceChildren(thead, body);
+			}
+
+			if (yml) yml.textContent = renderDatabaseYml(i, c);
+			const iniText = renderPgbouncerIni(i, c);
+			if (ini) ini.textContent = iniText;
+			if (iniWrap) iniWrap.hidden = !iniText;
+		};
+
+		const run = () => {
+			syncVisibility();
+			const parsed = parseInputs(readRaw());
+			if (!parsed.ok) {
+				paintErrors(parsed.errors);
+				if (result) result.hidden = true;
+				root.dispatchEvent(new CustomEvent('tool:clear', { bubbles: true, detail: {} }));
+				root.dispatchEvent(new CustomEvent('tool:error', { bubbles: true, detail: { message: parsed.errors[0]?.message ?? 'Check the inputs.' } }));
+				return;
+			}
+			paintErrors([]);
+			const i = parsed.value;
+			const c = calculate(i);
+			paint(i, c);
+			if (result) result.hidden = false;
+			root.dispatchEvent(
+				new CustomEvent('tool:result', {
+					bubbles: true,
+					detail: { text: resultText(i, c), state: shareState(i), cta: c.cta, tone: c.verdict === 'Risk' ? 'risk' : 'ok' },
+				}),
+			);
+		};
+
+		// Share link or prefill from another tool first (values re-validated; invalid ones keep the default).
+		const shared = decodeHashState(location.hash, SHARE_KEYS);
+		if (shared) {
+			const kept = sanitizeShared(shared);
+			applyRaw(kept);
+			const dropped = Object.keys(shared).filter((k) => !(k in kept));
+			if (notice && dropped.length) {
+				notice.textContent = `Ignored invalid values from the link: ${dropped.join(', ')}.`;
+				notice.hidden = false;
+			}
+		}
+
+		root.querySelector('[data-reset]')?.addEventListener('click', () => {
+			applyRaw(DEFAULTS);
+			if (notice) notice.hidden = true;
+			try {
+				history.replaceState(null, '', location.pathname + location.search);
+			} catch {
+				/* the hash stays */
+			}
+			run();
+		});
+
+		root.addEventListener('click', async (e) => {
+			const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-copy]');
+			if (!button) return;
+			const source = button.dataset.copy === 'ini' ? ini : yml;
+			button.textContent = (await copyText(source?.textContent ?? '')) ? 'Copied' : 'Copy failed';
+			window.setTimeout(() => (button.textContent = 'Copy'), 1500);
+		});
+
+		let timer: number | undefined;
+		const schedule = () => {
+			window.clearTimeout(timer);
+			timer = window.setTimeout(run, 150);
+		};
+		root.addEventListener('input', schedule);
+		root.addEventListener('change', schedule);
+		run();
+	}
+</script>
