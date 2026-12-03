@@ -1,23 +1,22 @@
 ---
-// Homepage ticker: latest official Ruby and Rails news.
+// The Ruby/Rails news line, docked in the topic sub-bar's rail track (columns
+// 9–12) on the homepage. One headline at a time inside the sub-bar's fixed
+// 44px, rotating every 7s, with a pause control (WCAG 2.2.2) and a dismiss.
 //
 // - First paint: items fetched at BUILD time from the two official feeds
-//   (src/lib/ruby-news.js), or the committed fallback if the build is offline,
-//   so the bar is never empty and never changes height (zero CLS).
+//   (src/lib/news-items.ts), or the committed fallback if the build is offline,
+//   so the line is never empty and never changes height (zero CLS).
 // - After load: one same-origin request to /api/rails-news/ (the Worker, 6 h edge
-//   cache) swaps in fresher items, inside the same fixed 36px box.
+//   cache) swaps in fresher items, in the same box; the static mobile list
+//   (NewsList.astro) is refreshed from the same response.
 // - Dismiss: remembered for the browser session; an inline pre-paint check hides
-//   the bar before first render so a dismissed bar never flashes.
-// - Motion: CSS marquee, paused on hover/focus; off under prefers-reduced-motion
-//   (the list becomes a horizontally scrollable row).
-import fallback from '../data/ruby-news-fallback.json';
-import { fetchNews } from '../lib/ruby-news.js';
+//   the line before first render so a dismissed line never flashes.
+// - Motion: a 300ms crossfade; under prefers-reduced-motion the rotation starts
+//   paused and swaps without a transition when played.
+// - Below 1000px the sub-bar's rail track is hidden; NewsList carries the news.
+import { newsDay, newsItems } from '../lib/news-items';
 
-type NewsItem = { source: string; title: string; url: string; date: string };
-const live: NewsItem[] = await fetchNews(fetch, { timeoutMs: 4000 }).catch(() => []);
-const items: NewsItem[] = live.length >= 3 ? live : (fallback.items as NewsItem[]);
-const day = (iso: string) =>
-	new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso));
+const items = await newsItems();
 ---
 
 <script is:inline>
@@ -25,24 +24,21 @@ const day = (iso: string) =>
 		if (sessionStorage.getItem('da:ticker:dismissed') === '1') document.documentElement.setAttribute('data-ticker-hidden', '');
 	} catch (e) {}
 </script>
-<aside class="news-ticker" aria-label="Latest official Ruby and Rails news" data-news-ticker>
-	<span class="badge">Rails / Ruby updates</span>
-	<div class="viewport">
-		<div class="track" style={`--items: ${items.length}`} data-track>
-			{[false, true].map((clone) => (
-				<ul class="list" aria-hidden={clone ? 'true' : undefined} data-list={clone ? 'clone' : 'main'}>
-					{items.map((i) => (
-						<li>
-							<span class="src">{i.source}</span>
-							<a href={i.url} target="_blank" rel="noopener" tabindex={clone ? -1 : undefined}>{i.title}</a>
-							<time datetime={i.date}>{day(i.date)}</time>
-						</li>
-					))}
-				</ul>
-			))}
-		</div>
-	</div>
-	<button type="button" class="dismiss" aria-label="Hide Ruby and Rails news" data-dismiss>
+<aside class="news-line" aria-label="Latest official Ruby and Rails news" data-news-ticker>
+	<ul class="news-items" data-list="main">
+		{items.map((i, idx) => (
+			<li class:list={{ 'is-current': idx === 0 }} aria-hidden={idx === 0 ? undefined : 'true'}>
+				<span class="src">{i.source}</span>
+				<a href={i.url} target="_blank" rel="noopener" tabindex={idx === 0 ? undefined : -1}>{i.title}</a>
+				<time datetime={i.date}>{newsDay(i.date)}</time>
+			</li>
+		))}
+	</ul>
+	<button type="button" class="news-btn" aria-pressed="false" aria-label="Pause news rotation" data-pause>
+		<svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+		<svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor" /></svg>
+	</button>
+	<button type="button" class="news-btn" aria-label="Hide Ruby and Rails news" data-dismiss>
 		<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
 	</button>
 </aside>
@@ -51,53 +47,113 @@ const day = (iso: string) =>
 	import { safeUrl } from '../lib/ruby-news.js';
 
 	const KEY = 'da:ticker:dismissed';
-	const bar = document.querySelector<HTMLElement>('[data-news-ticker]');
-	const track = bar?.querySelector<HTMLElement>('[data-track]');
-
-	bar?.querySelector('[data-dismiss]')?.addEventListener('click', () => {
-		try {
-			sessionStorage.setItem(KEY, '1');
-		} catch {
-			/* storage blocked: hide for this page view only */
-		}
-		document.documentElement.setAttribute('data-ticker-hidden', '');
-		document.querySelector<HTMLElement>('.site-header .brand')?.focus();
-	});
+	const ROTATE_MS = 7000;
+	const line = document.querySelector<HTMLElement>('[data-news-ticker]');
+	const list = line?.querySelector<HTMLUListElement>('ul[data-list="main"]');
+	const pauseBtn = line?.querySelector<HTMLButtonElement>('[data-pause]');
+	const mobileList = document.querySelector<HTMLUListElement>('[data-news-list]');
+	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	type Item = { source: string; title: string; url: string; date: string };
 	const day = (iso: string) =>
 		new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso));
 
-	function render(items: Item[]) {
-		if (!track) return;
-		const lists = [...track.querySelectorAll<HTMLUListElement>('ul[data-list]')];
-		for (const list of lists) {
-			const clone = list.dataset.list === 'clone';
-			list.replaceChildren(
-				...items.map((i) => {
-					const li = document.createElement('li');
-					const src = document.createElement('span');
-					src.className = 'src';
-					src.textContent = i.source;
-					const a = document.createElement('a');
-					a.href = i.url;
-					a.target = '_blank';
-					a.rel = 'noopener';
-					a.textContent = i.title;
-					if (clone) a.tabIndex = -1;
-					const time = document.createElement('time');
-					time.dateTime = i.date;
-					time.textContent = day(i.date);
-					li.append(src, a, time);
-					return li;
-				}),
-			);
+	// ---- rotation: exactly one <li> is current; the rest are hidden from AT and tab order.
+	let index = 0;
+	let timer: number | undefined;
+	let paused = reduced; // reduced motion: no auto-rotation until the reader asks for it
+	let held = false; // hover / focus pause, separate from the sticky button state
+
+	function show(i: number) {
+		if (!list) return;
+		const lis = [...list.children] as HTMLLIElement[];
+		if (!lis.length) return;
+		index = ((i % lis.length) + lis.length) % lis.length;
+		lis.forEach((li, n) => {
+			const current = n === index;
+			li.classList.toggle('is-current', current);
+			if (current) li.removeAttribute('aria-hidden');
+			else li.setAttribute('aria-hidden', 'true');
+			const a = li.querySelector('a');
+			if (a) a.tabIndex = current ? 0 : -1;
+		});
+	}
+	function stop() {
+		if (timer) window.clearInterval(timer);
+		timer = undefined;
+	}
+	function tick() {
+		stop();
+		if (paused || held || !list || list.children.length < 2) return;
+		timer = window.setInterval(() => show(index + 1), ROTATE_MS);
+	}
+	function setPaused(next: boolean) {
+		paused = next;
+		pauseBtn?.setAttribute('aria-pressed', String(next));
+		pauseBtn?.setAttribute('aria-label', next ? 'Play news rotation' : 'Pause news rotation');
+		tick();
+	}
+	pauseBtn?.addEventListener('click', () => setPaused(!paused));
+	line?.addEventListener('mouseenter', () => { held = true; stop(); });
+	line?.addEventListener('mouseleave', () => { held = false; tick(); });
+	line?.addEventListener('focusin', () => { held = true; stop(); });
+	line?.addEventListener('focusout', (e) => { if (!line.contains(e.relatedTarget as Node | null)) { held = false; tick(); } });
+	document.addEventListener('visibilitychange', () => (document.hidden ? stop() : tick()));
+	if (reduced) setPaused(true);
+	else tick();
+
+	// ---- dismiss: hides the line (and the mobile list) for the session.
+	line?.querySelector('[data-dismiss]')?.addEventListener('click', () => {
+		try {
+			sessionStorage.setItem(KEY, '1');
+		} catch {
+			/* storage blocked: hide for this page view only */
 		}
-		track.style.setProperty('--items', String(items.length));
+		stop();
+		document.documentElement.setAttribute('data-ticker-hidden', '');
+		document.querySelector<HTMLElement>('.topic-rss')?.focus();
+	});
+
+	// ---- refresh from the Worker, in the same boxes. New elements copy the
+	// scoped-style attribute (data-astro-cid-*) from the list's existing entry so
+	// the component CSS applies to them too.
+	function entry(i: Item, current: boolean, proto: Element | null) {
+		const scope = proto ? proto.getAttributeNames().filter((n) => n.startsWith('data-astro-cid')) : [];
+		const make = <K extends keyof HTMLElementTagNameMap>(tag: K) => {
+			const el = document.createElement(tag);
+			for (const n of scope) el.setAttribute(n, '');
+			return el;
+		};
+		const li = make('li');
+		if (current) li.className = 'is-current';
+		else li.setAttribute('aria-hidden', 'true');
+		const src = make('span');
+		src.className = 'src';
+		src.textContent = i.source;
+		const a = make('a');
+		a.href = i.url;
+		a.target = '_blank';
+		a.rel = 'noopener';
+		a.textContent = i.title;
+		if (!current) a.tabIndex = -1;
+		const time = make('time');
+		time.dateTime = i.date;
+		time.textContent = day(i.date);
+		li.append(src, a, time);
+		return li;
+	}
+	function render(items: Item[]) {
+		stop();
+		const proto = list?.firstElementChild ?? null;
+		list?.replaceChildren(...items.map((i, n) => entry(i, n === 0, proto)));
+		const mobileProto = mobileList?.firstElementChild ?? null;
+		mobileList?.replaceChildren(...items.slice(0, 3).map((i) => entry(i, true, mobileProto)));
+		index = 0;
+		tick();
 	}
 
 	async function refresh() {
-		if (!bar || document.documentElement.hasAttribute('data-ticker-hidden')) return;
+		if (!line || document.documentElement.hasAttribute('data-ticker-hidden')) return;
 		try {
 			const res = await fetch('/api/rails-news/', { headers: { accept: 'application/json' } });
 			if (!res.ok) return;
@@ -108,7 +164,7 @@ const day = (iso: string) =>
 				.filter((i): i is Item => !!i && typeof i.title === 'string' && typeof i.url === 'string' && typeof i.date === 'string' && typeof i.source === 'string')
 				.filter((i) => safeUrl(i.url) !== null && !Number.isNaN(Date.parse(i.date)) && (i.source === 'Rails' || i.source === 'Ruby'))
 				.slice(0, 6);
-			const current = [...(bar.querySelectorAll<HTMLAnchorElement>('ul[data-list="main"] a'))].map((a) => a.href).join('|');
+			const current = [...(list?.querySelectorAll<HTMLAnchorElement>('a') ?? [])].map((a) => a.href).join('|');
 			if (items.length >= 3 && items.map((i) => i.url).join('|') !== current) render(items);
 		} catch {
 			/* offline or no Worker (local dev): keep the build-time items */
@@ -120,65 +176,49 @@ const day = (iso: string) =>
 </script>
 
 <style>
-	.news-ticker {
-		display: flex; align-items: center; gap: var(--space-3);
-		height: 36px; padding-inline: var(--space-6) var(--space-3);
-		border-bottom: 1px solid var(--border);
-		background: var(--bg-subtle);
-		font-family: var(--font-sans); font-size: var(--fs-xs); line-height: 1;
-		overflow: hidden; contain: layout paint;
+	/* One row of the sub-bar: source, headline (ellipsis), date, pause, dismiss. */
+	.news-line {
+		display: flex; align-items: center; gap: var(--space-2);
+		height: var(--subbar-h); min-width: 0; flex: 1;
+		font-family: var(--font-sans); font-size: var(--fs-meta); line-height: 1;
+		color: var(--text-faint);
+		contain: layout paint;
 	}
-	:global(html[data-ticker-hidden]) .news-ticker { display: none; }
+	:global(html[data-ticker-hidden]) .news-line { display: none; }
 
-	.badge {
-		flex: none; padding: 4px 10px;
-		border: 1px solid var(--border-strong); border-radius: var(--radius-full);
-		background: var(--bg);
-		font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-		color: var(--text);
+	/* Every item sits in the same grid cell; only the current one is visible. */
+	.news-items {
+		display: grid; flex: 1; min-width: 0; height: 100%;
+		margin: 0; padding: 0; list-style: none; align-items: center;
 	}
+	.news-items li {
+		grid-area: 1 / 1; display: flex; align-items: center; gap: var(--space-2); min-width: 0;
+		opacity: 0; visibility: hidden;
+		transition: opacity .3s ease, visibility 0s linear .3s;
+	}
+	.news-items li.is-current { opacity: 1; visibility: visible; transition-delay: 0s; }
+	.src { flex: none; font-weight: 600; }
+	.news-items a {
+		flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+		color: var(--text-muted); font-weight: 500; text-decoration: none; padding-block: 8px;
+	}
+	.news-items a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+	.news-items a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+	.news-items time { flex: none; font-variant-numeric: tabular-nums; }
 
-	.viewport {
-		flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; overflow: hidden;
-		-webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 32px), transparent);
-		mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 32px), transparent);
-	}
-	.track {
-		display: flex; width: max-content;
-		animation: ticker calc(var(--items, 6) * 7s) linear infinite;
-	}
-	.news-ticker:hover .track, .news-ticker:focus-within .track { animation-play-state: paused; }
-	@keyframes ticker { to { transform: translateX(-50%); } }
-
-	.list { display: flex; margin: 0; padding: 0; list-style: none; }
-	.list li { display: inline-flex; align-items: center; gap: var(--space-2); padding-left: var(--space-5); white-space: nowrap; }
-	.list li::before {
-		content: ''; width: 4px; height: 4px; margin-right: var(--space-3);
-		border-radius: 50%; background: var(--border-strong);
-	}
-	.src { font-weight: 600; color: var(--text-faint); }
-	.list a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
-	.list a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
-	.list a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
-	.list time { color: var(--text-faint); font-variant-numeric: tabular-nums; }
-
-	.dismiss {
+	.news-btn {
 		flex: none; display: grid; place-items: center; width: 28px; height: 28px;
 		border: 0; border-radius: var(--radius-sm); background: transparent;
 		color: var(--text-faint); cursor: pointer;
 	}
-	.dismiss:hover { color: var(--text); background: var(--bg); }
-	.dismiss:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+	.news-btn:hover { color: var(--text); background: var(--bg-subtle); }
+	.news-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+	.news-btn .i-play { display: none; }
+	.news-btn[aria-pressed='true'] .i-pause { display: none; }
+	.news-btn[aria-pressed='true'] .i-play { display: block; }
 
-	@media (max-width: 560px) {
-		.news-ticker { padding-inline: var(--space-4) var(--space-2); gap: var(--space-2); }
-		.badge { padding: 3px 8px; font-size: 10px; }
-		.list time { display: none; }
-	}
+	@media (max-width: 1199px) { .news-items time { display: none; } }
 	@media (prefers-reduced-motion: reduce) {
-		.track { animation: none; }
-		.viewport { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
-		.viewport::-webkit-scrollbar { display: none; }
-		.list[data-list='clone'] { display: none; }
+		.news-items li { transition: none; }
 	}
 </style>
