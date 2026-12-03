@@ -1,0 +1,32 @@
+---
+// The homepage hire card: rail row 1, top-aligned with the H1. The three
+// offers and their prices come from src/data/services.ts (the same source as
+// /services/), so nothing here can drift from the services page.
+import { offers } from '../data/services';
+---
+<aside class="panel hire-card" aria-label="Consulting">
+	<h2>Fixed-scope reliability audits</h2>
+	<p>The problems I write about, fixed against your own code.</p>
+	<ul class="offers">
+		{offers.map((o) => (
+			<li>
+				<span class="offer-name">{o.name}</span>
+				{o.price && <span class="offer-price">from {o.price}</span>}
+			</li>
+		))}
+	</ul>
+	<a class="btn btn-outline hire-btn" href="/services/">See services and prices</a>
+</aside>
+
+<style>
+	.hire-card p { margin: 0; }
+	.offers { list-style: none; margin: var(--space-4) 0 var(--space-5); padding: 0; font-size: var(--fs-label); }
+	.offers li {
+		display: flex; justify-content: space-between; gap: var(--space-3);
+		padding: var(--space-2) 0; border-top: 1px solid var(--border);
+		line-height: var(--lh-snug);
+	}
+	.offer-name { color: var(--text); font-weight: 500; }
+	.offer-price { flex: none; color: var(--text-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+	.hire-btn { width: 100%; }
+</style>

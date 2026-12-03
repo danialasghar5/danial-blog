@@ -1,80 +1,123 @@
 ---
+// Homepage on the 12-column grid. Rows: the hero beside the hire card; the
+// newest-first feed beside the rail (newsletter, topics, author: the three
+// headings whose ids the SEO baseline records); then the Start here, Tools and
+// Selected work bands. DOM order is the phone order: hero, lead, hire card,
+// feed, rail, bands. New headings carry no ids (protected heading-id list).
 import Page from '../layouts/Page.astro';
 import Hero from '../components/Hero.astro';
+import HireCard from '../components/HireCard.astro';
 import PostListItem from '../components/PostListItem.astro';
 import Projects from '../components/Projects.astro';
 import Newsletter from '../components/Newsletter.astro';
-import WorkPanel from '../components/WorkPanel.astro';
+import NewsList from '../components/NewsList.astro';
 import Avatar from '../components/Avatar.astro';
-import FormattedDate from '../components/FormattedDate.astro';
 import AtLeastOnceLoop from '../components/diagram/figures/AtLeastOnceLoop.astro';
 import { getCollection } from 'astro:content';
 import { readingTime } from '../utils/reading-time';
-import { getTopic, liveTopics, topicUrl } from '../data/topics';
+import { liveTopics, topicUrl } from '../data/topics';
+import { liveTools, toolHref } from '../utils/tools';
 import { SITE_TITLE, SITE_DESCRIPTION, NAME, ROLE } from '../consts';
 
 const posts = (await getCollection('blog'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-// Lead: the cornerstone "start here" piece, shown with its own diagram as
-// proof of depth. Falls back to the newest post if the cornerstone is absent.
-const FEATURED_ID = 'sidekiq-job-runs-twice-at-least-once-delivery';
-const featured = posts.find((p) => p.id === FEATURED_ID) ?? posts[0];
-const feed = posts.filter((p) => p.id !== featured?.id).slice(0, 6);
-const featuredTopic = getTopic(featured?.data.category);
+const [lead, ...rest] = posts;
+const feed = rest.slice(0, 5);
 const counts = Object.fromEntries(liveTopics().map((t) => [t.slug, posts.filter((p) => p.data.category === t.slug).length]));
+
+// Start here: each live hub's cornerstone (topics.ts startHere), in hub order.
+// A cornerstone's own lead diagram is shown where the article has one.
+const FIGURES: Record<string, typeof AtLeastOnceLoop> = { 'sidekiq-job-runs-twice-at-least-once-delivery': AtLeastOnceLoop };
+const startHere = liveTopics()
+  .map((t) => ({ topic: t, post: posts.find((p) => p.id === t.startHere) }))
+  .filter((s) => !!s.post) as { topic: ReturnType<typeof liveTopics>[number]; post: (typeof posts)[number] }[];
+
+// Tools band: the featured live tools first (sortTools), six of them.
+const allTools = await liveTools();
+const tools = allTools.slice(0, 6);
 ---
 
 <Page title={`${SITE_TITLE} — Reliability Engineering for Rails & AI Backends`} description={SITE_DESCRIPTION} ticker>
-  <Hero />
+  <div class="container">
+    <div class="grid-12 home">
+      <div class="feed-track row-hero"><Hero /></div>
 
-  <div class="container home-grid">
-    <div class="feed">
-      {featured && (
-        <article class="lead">
-          <h2 class="lead-title"><a href={`/blog/${featured.id}/`}>{featured.data.title.split('::').map((part, i) => <>{i > 0 && <>::<wbr /></>}{part}</>)}</a></h2>
-          <p class="lead-dek">{featured.data.description}</p>
-          <p class="lead-meta">
-            <Avatar size={28} />
-            <span class="lead-author">{NAME}</span>
-            <span class="dot" aria-hidden="true">·</span>
-            <FormattedDate date={featured.data.pubDate} />
-            {featuredTopic && <span class="dot" aria-hidden="true">·</span>}
-            {featuredTopic && <a href={topicUrl(featuredTopic.slug)}>{featuredTopic.title}</a>}
-            <span class="dot" aria-hidden="true">·</span>
-            <span>{readingTime(featured.body)}</span>
-          </p>
-          <div class="lead-figure">
-            <AtLeastOnceLoop />
-          </div>
-        </article>
-      )}
+      <div class="feed-track row-lead">
+        {lead && <PostListItem post={lead} level={2} lead />}
+      </div>
 
-      {feed.map((post) => <PostListItem post={post} />)}
+      <div class="rail-track row-hire"><HireCard /></div>
 
-      <p class="feed-more"><a href="/blog/">All {posts.length} articles <span aria-hidden="true">&rarr;</span></a></p>
-    </div>
+      <div class="feed-track row-feed">
+        {feed.map((post) => <PostListItem post={post} level={2} />)}
+        <p class="feed-more"><a href="/blog/">All {posts.length} articles <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
 
-    <div class="rail">
-      <div class="rail-sticky">
-        <WorkPanel />
-        <Newsletter variant="panel" />
-        <nav class="rail-block" aria-labelledby="rail-topics">
-          <h2 class="rail-heading" id="rail-topics">Topics</h2>
-          <ul class="rail-topics">
-            {liveTopics().map((t) => (
-              <li><a href={topicUrl(t.slug)}>{t.title}</a> <span>{counts[t.slug]}</span></li>
-            ))}
-          </ul>
-        </nav>
-        <section class="rail-block rail-author" aria-labelledby="rail-author">
-          <h2 class="rail-heading" id="rail-author">About the author</h2>
-          <p class="author-line"><Avatar size={36} /> <span><strong>{NAME}</strong><br />{ROLE}</span></p>
-          <p class="author-bio">I build and fix production Rails systems: background jobs, Postgres and AI-backed workflows. <a href="/about/">More about me</a></p>
-        </section>
+      <div class="rail-track row-rail">
+        <div class="rail-sticky">
+          <Newsletter variant="panel" />
+          <nav class="rail-block" aria-labelledby="rail-topics">
+            <h2 class="rail-heading" id="rail-topics">Topics</h2>
+            <ul class="rail-topics">
+              {liveTopics().map((t) => (
+                <li><a href={topicUrl(t.slug)}>{t.title}</a> <span>{counts[t.slug]}</span></li>
+              ))}
+            </ul>
+          </nav>
+          <section class="rail-block rail-author" aria-labelledby="rail-author">
+            <h2 class="rail-heading" id="rail-author">About the author</h2>
+            <p class="author-line"><Avatar size={36} /> <span><strong>{NAME}</strong><br />{ROLE}</span></p>
+            <p class="author-bio">I build and fix production Rails systems: background jobs, Postgres and AI-backed workflows. <a href="/about/">More about me</a></p>
+          </section>
+          <NewsList />
+        </div>
       </div>
     </div>
+
+    {startHere.length > 0 && (
+      <section class="band" aria-label="Start here">
+        <div class="band-head">
+          <h2>Start here</h2>
+          <a class="more" href="/topics/">Topics &rarr;</a>
+        </div>
+        <div class="grid-12 start-grid">
+          {startHere.map(({ topic, post }) => {
+            const Figure = FIGURES[post.id];
+            return (
+              <article class="start">
+                <h3 class="start-title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+                <p class="start-dek">{post.data.description}</p>
+                <p class="start-meta">
+                  <a href={topicUrl(topic.slug)}>{topic.title}</a>
+                  <span class="dot" aria-hidden="true">·</span>
+                  <span>{readingTime(post.body)}</span>
+                </p>
+                {Figure && <div class="start-figure"><Figure /></div>}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    {tools.length > 0 && (
+      <section class="band" aria-label="Tools for production Rails">
+        <div class="band-head">
+          <h2>Tools for production Rails</h2>
+          <a class="more" href="/tools/">All {allTools.length} tools &rarr;</a>
+        </div>
+        <ul class="grid-12 tools-grid">
+          {tools.map((t) => (
+            <li class="tool">
+              <h3 class="tool-title"><a href={toolHref(t.id)}>{t.data.title}</a></h3>
+              <p class="tool-desc">{t.data.description}</p>
+              {t.data.versions.length > 0 && <p class="tool-versions">{t.data.versions.slice(0, 2).join(' · ')}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 
   <Projects
@@ -84,50 +127,27 @@ const counts = Object.fromEntries(liveTopics().map((t) => [t.slug, posts.filter(
 </Page>
 
 <style>
-  /* Feed on the left, a sticky rail on the right (Honeybadger's blog index). */
-  .home-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-12);
-    padding-bottom: var(--space-16);
-  }
+  /* Rows on the grid: hero + hire card (row 1), lead (row 2), feed (row 3), rail (rows 2–3).
+     Below 1000px every track spans the page and the DOM order is the reading order. */
+  .home { row-gap: 0; }
   @media (min-width: 1000px) {
-    .home-grid { grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--space-16); }
+    .row-hero, .row-hire { grid-row: 1; }
+    .row-lead { grid-row: 2; }
+    .row-feed { grid-row: 3; }
+    .row-rail { grid-row: 2 / span 2; }
+    .row-hire { align-self: start; padding-top: var(--space-16); }
   }
-  .feed { min-width: 0; border-top: 1px solid var(--border); }
-  .feed > :global(.entry:first-child) { border-top: 0; }
-
-  .lead { padding: var(--space-10) 0 var(--space-10); }
-  .lead-title {
-    font-size: var(--fs-3xl); font-weight: 800; line-height: 1.06;
-    letter-spacing: var(--tracking-tighter); margin: 0; max-width: 22ch;
+  @media (max-width: 999px) {
+    .row-hire { margin: var(--space-2) 0 var(--space-10); }
+    .row-rail { margin-top: var(--space-12); }
   }
-  .lead-title a { color: var(--text); text-decoration: none; }
-  .lead-title a:hover { color: var(--brand); }
-  .lead-dek {
-    font-family: var(--font-prose); font-size: var(--fs-xl); line-height: 1.5;
-    color: var(--text-muted); margin: var(--space-4) 0 0; max-width: 56ch;
-  }
-  .lead-meta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem;
-    margin: var(--space-5) 0 0; font-size: var(--fs-sm); color: var(--text-faint);
-  }
-  .lead-meta a { display: inline-block; padding-block: 2px; color: var(--text-faint); text-decoration: none; }
-  .lead-meta a:hover { color: var(--brand); }
-  .lead-author { color: var(--text-muted); font-weight: 500; }
-  .dot { color: var(--border-strong); }
-  .lead-figure { margin-top: var(--space-8); }
-  /* The diagram's own title reads as a kicker in the feed; phones get no figure (its labels would shrink below legibility). */
-  .lead-figure :global(.dg-canvas-label) { display: none; }
-  @media (max-width: 639px) { .lead-figure { display: none; } }
-  .lead-figure :global(.dg-figure) { margin: 0; }
 
   .feed-more { margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--border); }
-  .feed-more a { font-weight: 700; font-size: var(--fs-base); color: var(--brand); text-decoration: none; }
+  .feed-more a { font-weight: 700; font-size: var(--fs-ui); color: var(--brand); text-decoration: none; }
   .feed-more a:hover { color: var(--brand-hover); }
 
   /* Rail */
-  .rail { min-width: 0; padding-top: var(--space-10); }
-  .rail-sticky { display: flex; flex-direction: column; gap: var(--space-8); }
+  .rail-sticky { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--entry-pad); }
   @media (min-width: 1000px) {
     .rail-sticky { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
   }
@@ -135,14 +155,42 @@ const counts = Object.fromEntries(liveTopics().map((t) => [t.slug, posts.filter(
   .rail-topics li {
     display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
     padding: var(--space-2) 0; border-top: 1px solid var(--border);
-    font-size: var(--fs-base);
+    font-size: var(--fs-ui);
   }
   .rail-topics li:first-child { border-top: 0; }
   .rail-topics a { color: var(--text); font-weight: 500; text-decoration: none; }
   .rail-topics a:hover { color: var(--brand); }
-  .rail-topics span { color: var(--text-faint); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
-  .author-line { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.35; }
-  .author-line strong { color: var(--text); font-size: var(--fs-base); }
-  .author-bio { font-family: var(--font-prose); font-size: var(--fs-base); color: var(--text-muted); line-height: var(--lh-normal); margin: 0; }
+  .rail-topics span { color: var(--text-faint); font-size: var(--fs-label); font-variant-numeric: tabular-nums; }
+  .author-line { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); font-size: var(--fs-label); color: var(--text-muted); line-height: 1.35; }
+  .author-line strong { color: var(--text); font-size: var(--fs-ui); }
+  .author-bio { font-family: var(--font-prose); font-size: var(--fs-ui); color: var(--text-muted); line-height: var(--lh-normal); margin: 0; }
   .author-bio a { color: var(--brand); }
+
+  /* Start here: the two cornerstones across 6 + 6 columns. */
+  .start-grid { row-gap: var(--space-10); }
+  .start { grid-column: span 6; min-width: 0; }
+  @media (max-width: 999px) { .start { grid-column: 1 / -1; } }
+  .start-title { font-size: var(--fs-title); font-weight: 800; line-height: 1.12; letter-spacing: var(--tracking-tight); margin: 0; text-wrap: balance; }
+  .start-title a { color: var(--text); text-decoration: none; }
+  .start-title a:hover { color: var(--brand); }
+  .start-dek { font-family: var(--font-prose); font-size: var(--fs-read); line-height: var(--lh-normal); color: var(--text-muted); margin: var(--space-3) 0 0; max-width: 62ch; }
+  .start-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: var(--space-4) 0 0; font-size: var(--fs-label); color: var(--text-faint); }
+  .start-meta a { display: inline-block; padding-block: 2px; color: var(--text-faint); text-decoration: none; }
+  .start-meta a:hover { color: var(--brand); }
+  .dot { color: var(--border-strong); }
+  .start-figure { margin-top: var(--space-6); }
+  .start-figure :global(.dg-figure) { margin: 0; }
+  /* The diagram's own kicker-like label stays off the homepage; phones get no figure (its labels would shrink below legibility). */
+  .start-figure :global(.dg-canvas-label) { display: none; }
+  @media (max-width: 719px) { .start-figure { display: none; } }
+
+  /* Tools: a ruled 3 x 2 index, not cards. */
+  .tools-grid { list-style: none; margin: 0; padding: 0; row-gap: 0; }
+  .tool { grid-column: span 4; padding: var(--space-5) 0; border-top: 1px solid var(--border); min-width: 0; }
+  @media (max-width: 999px) { .tool { grid-column: 1 / -1; } }
+  .tool-title { font-size: var(--fs-ui); font-weight: 700; letter-spacing: -0.005em; line-height: var(--lh-snug); margin: 0; }
+  .tool-title a { color: var(--text); text-decoration: none; }
+  .tool-title a:hover { color: var(--brand); }
+  .tool-desc { font-family: var(--font-prose); color: var(--text-muted); font-size: var(--fs-ui); line-height: 1.5; margin: var(--space-2) 0 0; }
+  .tool-versions { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-faint); margin: var(--space-2) 0 0; }
 </style>

@@ -21,9 +21,9 @@ const title = heading ?? (showAll ? 'All projects' : 'Featured work');
 // Project titles sit under the section h2, or straight under the page h1 when the section header is hidden.
 const Title = withHeader ? 'h3' : 'h2';
 ---
-<section class:list={['projects', { 'container block': !bare }]}>
+<section class:list={['projects', { 'container band': !bare }]}>
   {withHeader && (
-    <div class="section-head">
+    <div class="band-head">
       <h2>{title}</h2>
       {!showAll && <a class="more" href="/projects/">All projects &rarr;</a>}
     </div>
@@ -32,7 +32,7 @@ const Title = withHeader ? 'h3' : 'h2';
   <ul class="proj-list">
     {displayProjects.map((p) => (
       <li>
-        <a class="proj" href={`/projects/${p.id}/`}>
+        <a class="proj grid-12" href={`/projects/${p.id}/`}>
           <Title class="proj-title">
             {splitTitle(p.data.title)[0]}<span class="nowrap">{splitTitle(p.data.title)[1]}<svg class="arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </Title>
@@ -47,40 +47,42 @@ const Title = withHeader ? 'h3' : 'h2';
 </section>
 
 <style>
-  .block { padding-block: var(--space-12); }
   /* When a blurb follows the header row, tighten the rule→dek gap so they read
      as one header block. */
-  .section-head:has(+ .section-blurb) { margin-bottom: var(--space-4); }
+  .band-head:has(+ .section-blurb) { margin-bottom: var(--space-4); }
   .section-blurb {
     margin: 0 0 var(--space-6);
-    color: var(--text-muted); font-size: var(--fs-base);
+    font-family: var(--font-prose);
+    color: var(--text-muted); font-size: var(--fs-ui);
     line-height: var(--lh-normal); max-width: 62ch;
   }
 
-  /* Project rows: title on the left, the problem and stack on the right,
-     hairlines between rows — the same rhythm as the writing index. */
+  /* Project rows on the grid: title in columns 1–4, the problem (serif) and
+     stack in columns 5–12, hairlines between rows, the rhythm of the feed. */
   .proj-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
   .proj-list li { border-top: 1px solid var(--border); }
-  /* Under a section head (which draws its own hairline) the first row needs none. */
-  .section-head ~ .proj-list li:first-child,
+  /* Under a band head (which draws its own hairline) the first row needs none. */
+  .band-head ~ .proj-list li:first-child,
   .section-blurb + .proj-list li:first-child { border-top: 0; }
   .proj {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2);
+    row-gap: var(--space-2); align-items: baseline;
     padding: var(--space-6) 0;
     color: var(--text); text-decoration: none;
   }
-  @media (min-width: 760px) {
-    .proj { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-8); align-items: baseline; }
+  .proj-title { grid-column: 1 / span 4; }
+  .proj-body { grid-column: 5 / -1; }
+  @media (max-width: 999px) {
+    .proj-title, .proj-body { grid-column: 1 / -1; }
   }
   .nowrap { white-space: nowrap; }
   .proj-title {
-    margin: 0; font-size: var(--fs-lg); font-weight: 600; line-height: var(--lh-snug);
+    margin: 0; font-size: var(--fs-read); font-weight: 700; line-height: var(--lh-snug);
     letter-spacing: var(--tracking-tight); transition: color .15s ease;
   }
   /* Inline, so on a wrapped title it follows the last word. */
   .arrow { display: inline; margin-left: .4rem; vertical-align: -1px; color: var(--text-faint); transition: transform .15s ease, color .15s ease; }
   .proj:hover .proj-title { color: var(--brand); }
   .proj:hover .arrow { color: var(--brand); transform: translateX(2px); }
-  .desc { margin: 0; max-width: 68ch; color: var(--text-muted); font-size: var(--fs-base); line-height: var(--lh-normal); }
-  .tech { margin: var(--space-2) 0 0; font-size: var(--fs-sm); color: var(--text-faint); }
+  .desc { margin: 0; max-width: 68ch; font-family: var(--font-prose); color: var(--text-muted); font-size: var(--fs-ui); line-height: var(--lh-normal); }
+  .tech { margin: var(--space-2) 0 0; font-size: var(--fs-label); color: var(--text-faint); }
 </style>

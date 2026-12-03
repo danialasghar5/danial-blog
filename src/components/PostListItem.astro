@@ -9,17 +9,19 @@ interface Props {
 	post: any;
 	/** Smaller title, no summary: for related-post lists. */
 	compact?: boolean;
+	/** The lead entry: the newest post at headline size. */
+	lead?: boolean;
 	/** Heading level for the title: 2 directly under the page h1, 3 under a section h2. */
 	level?: 2 | 3;
 }
-const { post, compact = false, level = 3 } = Astro.props;
+const { post, compact = false, lead = false, level = 3 } = Astro.props;
 const Heading = level === 2 ? 'h2' : 'h3';
 const { title, description, pubDate, tags = [], category } = post.data;
 const minutes = readingTime(post.body);
 const topic = getTopic(category);
 const href = `/blog/${post.id}/`;
 ---
-<article class:list={['entry', { compact }]} data-category={category ?? ''} data-tags={tags.join(',')}>
+<article class:list={['entry', { compact, lead }]} data-category={category ?? ''} data-tags={tags.join(',')}>
 	<Heading class="entry-title"><a href={href}>{title.split('::').map((part: string, i: number) => <>{i > 0 && <>::<wbr /></>}{part}</>)}</a></Heading>
 	{!compact && <p class="entry-dek">{description.split('::').map((part: string, i: number) => <>{i > 0 && <>::<wbr /></>}{part}</>)}</p>}
 	<p class="entry-meta">
@@ -37,10 +39,10 @@ const href = `/blog/${post.id}/`;
 <style>
 	/* Feed entry: big bold title, a serif summary, a byline row. Entries are
 	   divided by a hairline; no cards. */
-	.entry { padding: var(--space-8) 0; border-top: 1px solid var(--border); }
+	.entry { padding: var(--entry-pad) 0; border-top: 1px solid var(--border); }
 	.entry-title {
 		font-family: var(--font-sans);
-		font-size: var(--fs-2xl); font-weight: 800; line-height: 1.12;
+		font-size: var(--fs-title); font-weight: 800; line-height: 1.12;
 		letter-spacing: var(--tracking-tight); margin: 0;
 		text-wrap: balance; overflow-wrap: break-word; hyphens: manual;
 	}
@@ -48,14 +50,14 @@ const href = `/blog/${post.id}/`;
 	.entry-title a:hover { color: var(--brand); }
 	.entry-dek {
 		font-family: var(--font-prose);
-		color: var(--text-muted); font-size: var(--fs-lg); line-height: var(--lh-normal);
+		color: var(--text-muted); font-size: var(--fs-read); line-height: var(--lh-normal);
 		margin: var(--space-3) 0 0; max-width: 62ch;
 		overflow-wrap: break-word;
 	}
 	.entry-meta {
 		display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem;
 		margin: var(--space-4) 0 0;
-		font-size: var(--fs-sm); color: var(--text-faint);
+		font-size: var(--fs-label); color: var(--text-faint);
 		font-variant-numeric: tabular-nums;
 	}
 	.entry-author { color: var(--text-muted); font-weight: 500; }
@@ -63,7 +65,10 @@ const href = `/blog/${post.id}/`;
 	.entry-topic:hover { color: var(--brand); }
 	.dot { color: var(--border-strong); }
 
+	/* The lead: headline size, tighter tracking, a wider dek. */
+	.lead .entry-title { font-size: var(--fs-headline); line-height: 1.06; letter-spacing: var(--tracking-tighter); max-width: 22ch; }
+
 	.compact { padding: var(--space-5) 0; }
-	.compact .entry-title { font-size: var(--fs-lg); font-weight: 700; line-height: var(--lh-snug); }
+	.compact .entry-title { font-size: var(--fs-read); font-weight: 700; line-height: var(--lh-snug); }
 	.compact .entry-meta { margin-top: var(--space-2); }
 </style>

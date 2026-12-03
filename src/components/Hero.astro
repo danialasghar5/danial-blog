@@ -1,29 +1,55 @@
 ---
-// Publication masthead: what this site is, in one heading and one serif line.
-// The feed below is the content; there is no button row here.
+// Publication masthead: what this site is, in one heading, one serif line and
+// one line of facts the site can back (live counts; the features /services/
+// already claims). Sits in the feed track beside the hire card.
+import { getCollection } from 'astro:content';
+import { liveTools } from '../utils/tools';
+import { SOCIALS } from '../consts';
+
+const articles = (await getCollection('blog', (p) => !p.data.draft)).length;
+const tools = (await liveTools()).length;
 ---
-<section class="hero container">
+<div class="hero">
   <h1 class="hero-thesis">Reliability engineering for Rails and AI backends.</h1>
   <p class="hero-lede">
     Deep dives on the systems that have to stay correct when things go wrong:
     background jobs, Postgres, and AI backends. Each one is grounded in open-source
     code I build and ship.
   </p>
-</section>
+  <p class="hero-proof">
+    <span><a href="/blog/">{articles} articles</a></span>
+    <span class="dot" aria-hidden="true">·</span>
+    <span><a href="/tools/">{tools} free tools</a></span>
+    <span class="dot" aria-hidden="true">·</span>
+    <span>Featured in <b>Ruby Weekly</b> and <b>RubyFlow</b></span>
+    <span class="dot" aria-hidden="true">·</span>
+    <span><a href={SOCIALS.github} target="_blank" rel="noopener">Open-source code on GitHub</a></span>
+  </p>
+</div>
 
 <style>
-  .hero { padding-block: var(--space-16) var(--space-10); }
+  .hero { padding-block: var(--space-16) var(--space-12); }
   .hero-thesis {
-    font-size: var(--fs-4xl); font-weight: 800;
+    font-size: var(--fs-display); font-weight: 800;
     line-height: 1.02; letter-spacing: -0.035em;
-    margin: 0 0 var(--space-5); max-width: 18ch;
+    margin: 0 0 var(--space-5); max-width: 12.5em;
   }
   .hero-lede {
     font-family: var(--font-prose);
-    font-size: var(--fs-lg); line-height: var(--lh-normal); color: var(--text-muted);
+    font-size: var(--fs-read); line-height: var(--lh-normal); color: var(--text-muted);
     max-width: 58ch; margin: 0;
   }
-  @media (max-width: 560px) {
+  .hero-proof {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2);
+    margin: var(--space-5) 0 0;
+    font-size: var(--fs-label); color: var(--text-faint); line-height: 1.3;
+  }
+  .hero-proof > span { display: inline-flex; align-items: center; min-height: 26px; }
+  .hero-proof b { color: var(--text-muted); font-weight: 600; margin-inline: .3em; }
+  .hero-proof a { display: inline-block; padding-block: 4px; color: var(--text-muted); font-weight: 500; text-decoration: none; }
+  .hero-proof a:hover { color: var(--brand); }
+  .dot { color: var(--border-strong); }
+  @media (max-width: 999px) {
     .hero { padding-block: var(--space-10) var(--space-8); }
   }
 </style>
