@@ -1,17 +1,103 @@
 ---
-# Registry entry only. The page itself is the hand-built static
-# src/pages/tools/connection-pool-calculator.astro (STATIC_TOOL_PAGES), kept at
-# the same URL until its Wave 2 migration onto ToolLayout (TOOLS_ROADMAP.md #10).
 title: 'Sidekiq & Puma Connection Pool Calculator'
-description: 'Size your Rails database pool against Puma threads and Sidekiq concurrency, and check total connections against Postgres max_connections.'
+seoTitle: 'Rails Connection Pool Calculator — Puma & Sidekiq Pool Size'
+description: 'Size your Rails database pool against Puma threads, Sidekiq or Solid Queue concurrency and PgBouncer, and check the total against Postgres max_connections.'
+seoDescription: 'Free Rails connection pool calculator: set the pool size for Puma and Sidekiq, check PgBouncer and Postgres max_connections. Runs in your browser.'
 tier: signature
 group: postgres
 status: live
 order: 30
 featured: true
 pubDate: 2026-10-19
-keywords: ['connection pool', 'database.yml', 'puma', 'sidekiq', 'max_connections', 'ConnectionTimeoutError']
-relatedPosts: ['rails-connection-pool-exhaustion']
+updatedDate: 2026-12-02
+keywords: ['connection pool', 'database.yml', 'puma', 'sidekiq', 'max_connections', 'ConnectionTimeoutError', 'pgbouncer', 'default_pool_size', 'max_client_conn', 'solid queue']
+versions: ['Rails 7.1–8.1', 'Sidekiq 7–8', 'Solid Queue 1.x', 'PgBouncer 1.21–1.26', 'Postgres 13–17']
+relatedPosts: ['rails-connection-pool-exhaustion', 'find-blocking-queries-postgres-pg-locks']
 relatedTopic: database-reliability
+nextTools: ['puma-workers-threads-calculator', 'job-queue-capacity-calculator', 'postgres-timeout-config-builder']
 serviceCta: scaling
+shareable: true
+worker: false
+faq:
+  - q: 'How many connections does Sidekiq need?'
+    a: 'One per running worker thread. If Sidekiq concurrency is 10, its process needs a pool of at least 10 (plus a little headroom) so no job stalls waiting to check out a connection.'
+  - q: 'Should Puma and Sidekiq share the same pool size?'
+    a: "They don't have to. They're separate processes with separate pools, so size each to its own thread count — Puma threads for the web pool, Sidekiq concurrency for the worker pool. One database.yml can serve both if the pool is read from an environment variable you set per process."
+  - q: 'What causes ActiveRecord::ConnectionTimeoutError?'
+    a: 'A thread asked the pool for a connection and none was free within the timeout. Almost always it means the pool is smaller than the number of threads contending for it — a configuration issue, not a database fault.'
+  - q: 'Does PgBouncer fix connection pool exhaustion?'
+    a: 'It fixes the global limit, not the per-process one. PgBouncer lets many Rails connections share fewer Postgres connections, so the total stays under max_connections. Each Rails process still needs a pool at least as large as its own thread count.'
+  - q: 'Should I use PgBouncer session mode or transaction mode with Rails?'
+    a: 'Transaction mode, if the app can live without session state. Rails keeps its pool connections open, so in session mode each one holds a Postgres connection for as long as it is open and nothing is shared. Transaction mode shares server connections between transactions, but breaks session advisory locks, SET without LOCAL and LISTEN. Rails migrations take a session advisory lock, so set advisory_locks: false or run migrations directly against Postgres.'
+  - q: 'Do I need prepared_statements: false with PgBouncer?'
+    a: 'Only in transaction mode on PgBouncer older than 1.21, or when max_prepared_statements is 0. PgBouncer 1.21 added support for protocol-level prepared statements in transaction mode, and 1.24 turned it on by default with max_prepared_statements = 200. SQL-level PREPARE statements still do not work in transaction mode.'
+  - q: 'How many connections does Solid Queue use?'
+    a: "Each worker process needs its worker threads plus two: Solid Queue's README recommends keeping threads at or below the pool size minus 2, because polling and the heartbeat use connections too. With the default of 3 threads, that is a pool of 5 per worker process. Dispatchers and the supervisor connect as well."
 ---
+
+## How to size your Sidekiq connection pool
+
+Every thread that runs a database query needs its own connection from the Rails pool. In a Rails app that means two separate pools to reason about: your web process (Puma) and your worker process (Sidekiq). The pool size is set per process in `config/database.yml`, and the single most common production error, *could not obtain a connection from the pool*, happens when a process runs more threads than its pool has connections.
+
+## The rule: pool size must cover your threads
+
+For the web process, your pool must be at least your Puma thread count. For the worker process, your pool must be at least your Sidekiq concurrency. On Solid Queue the same idea applies, with the guidance to keep worker threads at or below your pool size minus two: two connections are reserved for the queue's own polling and heartbeat. A good default is to set the pool to your thread count plus a small amount of headroom.
+
+A common trap: the default Rails `database.yml` sizes the pool from `RAILS_MAX_THREADS`. If that variable is set to your Puma thread count and your Sidekiq process inherits it, the worker gets a web-sized pool. Size the pool from a variable you set per process, or give it a default large enough for the biggest one. The generated `database.yml` uses `DB_POOL` for this, with one value per process type in the comments.
+
+## Don't exceed Postgres max_connections
+
+The second failure mode is global: the sum of all connections across every Puma worker and every Sidekiq process can exceed Postgres's `max_connections` ceiling, minus the slots Postgres reserves. The [PostgreSQL 17 documentation](https://www.postgresql.org/docs/17/runtime-config-connection.html) sets `superuser_reserved_connections` to three by default, and since PostgreSQL 16 `reserved_connections` can hold back more slots for roles with `pg_use_reserved_connections` (default zero). When the ceiling is reached, new connection attempts are refused database-wide with `too many clients already`. If your peak total approaches that ceiling, the usual fix is a connection pooler like PgBouncer in front of Postgres, or lowering per-process concurrency.
+
+## How it works
+
+The calculator works out the connection budget layer by layer, as the table under the result shows.
+
+- **Per process.** The pool in `database.yml` must be at least the threads in that process: Puma threads, Sidekiq concurrency, or Solid Queue worker threads plus two. The recommended pool is threads + 2 for Puma and Sidekiq, and threads + 2 for Solid Queue (that 2 is the README's polling and heartbeat, not extra headroom).
+- **Peak in use.** Every thread holding a connection at the same moment: web hosts × Puma workers × threads, plus Sidekiq processes × concurrency, plus Solid Queue processes × (threads + 2). This is the number the verdict checks, as in version 1.
+- **Full pools.** What Rails could open if every process filled its recommended pool. `load_async`, Action Cable and threads you start yourself draw from the same pool, so this is the cautious figure. It produces a note, not a Risk.
+- **Usable Postgres slots.** `max_connections − 3 − other reserved`. Put `reserved_connections`, consoles, cron jobs and monitoring into "Other reserved connections".
+- **PgBouncer.** Each Rails connection becomes a PgBouncer client. The calculator checks clients per instance against `max_client_conn`, and instances × `default_pool_size` against usable Postgres slots, because Postgres sees at most that many server connections.
+
+Hosts multiply the web layer only: "Web hosts or containers" each run the Puma workers you entered. Sidekiq processes are a total across the fleet. With the Puma plugin, Solid Queue runs once per web host; with `bin/jobs`, the process count is a total.
+
+**Share links and prefill.** "Copy share link" puts the inputs in the URL hash (`#v=1&…`), which is never sent to the server. Other tools can link here with any of these keys: `pumaWorkers`, `pumaThreads`, `hosts`, `sidekiqProcesses`, `sidekiqConcurrency`, `dbPool`, `maxConnections`, `reserved`, `pgbouncer` (`none`, `session` or `transaction`), `poolSize`, `maxClientConn`, `bouncers`, `solidQueue` (`none`, `puma` or `jobs`), `sqThreads` and `sqProcesses`. Every value is checked against the same limits as typed input. Invalid values are dropped and listed above the result.
+
+## PgBouncer: session or transaction mode
+
+PgBouncer's [configuration reference](https://www.pgbouncer.org/config.html) defines `default_pool_size` as "the maximum number of server connections to allow per user/database pair" (default 20) and `max_client_conn` as the maximum number of client connections (default 100). `pool_mode` decides when a server connection goes back to the pool:
+
+- **Session** (the default): released when the client disconnects. Rails keeps its pool connections open, so each one holds a Postgres connection for as long as it is open and nothing is shared. If the clients on one instance outnumber `default_pool_size`, the extra ones wait in PgBouncer's queue. The calculator marks that as a Risk.
+- **Transaction:** released when the transaction finishes. Many Rails connections share a few server connections, which is the reason to run PgBouncer at all.
+
+PgBouncer's [feature table](https://www.pgbouncer.org/features.html) lists what transaction pooling never supports: `SET`/`RESET`, `LISTEN`, `WITH HOLD` cursors, SQL `PREPARE`/`DEALLOCATE`, `PRESERVE`/`DELETE ROWS` temp tables, `LOAD`, and session-level advisory locks. For a Rails app that means:
+
+- **Migrations.** Active Record takes a session-level advisory lock while migrating. The [Rails configuration guide](https://guides.rubyonrails.org/configuring.html#configuring-a-postgresql-database) says you might need to disable advisory locks with an external pooler like PgBouncer (`advisory_locks: false`). Running migrations directly against Postgres keeps the lock.
+- **Prepared statements.** Protocol-level prepared statements work in transaction mode when `max_prepared_statements` is not 0. PgBouncer added this in 1.21, and since 1.24 it is on by default (200). On older versions, set `prepared_statements: false` in `database.yml`.
+- **Your own code.** Use `SET LOCAL` inside a transaction instead of `SET`, and `pg_advisory_xact_lock` instead of `pg_advisory_lock`. `LISTEN` (Action Cable's PostgreSQL adapter uses it) needs a direct connection.
+
+## Solid Queue
+
+Solid Queue's [README](https://github.com/rails/solid_queue) recommends keeping worker `threads` at or below the queue database's pool size minus 2, because polling and the heartbeat use connections. Workers default to 3 threads and 1 process. By default the Puma plugin forks a supervisor, which forks a separate process for each worker and dispatcher, so those connections do not come from Puma's pool. The calculator counts worker processes only. Dispatchers and the supervisor also connect, so leave a few slots for them in "Other reserved connections".
+
+## Worked example
+
+These are the numbers from [Rule 4 of the pool exhaustion article](/blog/rails-connection-pool-exhaustion/#rule-4-stay-under-postgres-max_connections): 2 web hosts, each with 2 Puma workers of 5 threads, and 3 Sidekiq processes at concurrency 10, with a pool of 12 and `max_connections` 100.
+
+- Recommended pools: web 5 + 2 = 7, Sidekiq 10 + 2 = 12. A pool of 12 covers both.
+- Peak in use: 2 × 2 × 5 + 3 × 10 = 50. Full pools: 4 × 7 + 3 × 12 = 64, the article's total.
+- Usable: 100 − 3 = 97. Verdict: Safe.
+
+Autoscale to 6 web hosts and the peak becomes 6 × 2 × 5 + 30 = 90: still Safe, but at 93% of the ceiling, and full pools (120) would not fit. At 8 hosts the peak is 110 and the verdict is Risk.
+
+Now add one PgBouncer in transaction mode with `default_pool_size` 40 and `max_client_conn` 200. The 110 peak clients fit under 200 (full pools would be 148), and Postgres sees at most 40 connections, well inside 97. The verdict is Safe again, with a note that transactions wait in PgBouncer when all 40 are busy. The `database.yml` gains `advisory_locks: false`, and a `pgbouncer.ini` appears.
+
+## Limitations and assumptions
+
+- **Even spread.** With several PgBouncer instances, clients are assumed to be spread evenly across them. One `[databases]` entry and one user are assumed, so `default_pool_size` applies once per instance. `reserve_pool_size` and `max_db_connections` are not modelled.
+- **One pool value.** "DB pool size" is the single value your processes use today. If you already set a pool per process, check each process type separately.
+- **Queue database.** If Solid Queue uses its own database on the same Postgres server (the Rails 8 default), web and job processes have a second pool for it. Those connections count toward the same `max_connections`.
+- **Peaks, not averages.** Deploy overlap (old and new processes side by side) can come close to doubling the total for a moment. Leave room for it.
+- **Versions.** The PgBouncer facts come from its current documentation and changelog (1.21 and 1.24 changes). The Postgres defaults come from the PostgreSQL 17 documentation. Solid Queue behaviour comes from its README on `main`.
+
+The background, hidden consumers and production diagnostics are in [Rails connection pool exhaustion](/blog/rails-connection-pool-exhaustion/). When the pool is fine but queries still wait, the cause is usually a lock: see [finding blocking queries with pg_locks](/blog/find-blocking-queries-postgres-pg-locks/). For why slow jobs often trace back to the pool, see [why background jobs are slow](/blog/why-background-jobs-are-slow/).

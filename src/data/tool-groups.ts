@@ -72,5 +72,5 @@ export const SERVICE_CTAS = {
 } as const;
 export type ServiceCtaId = keyof typeof SERVICE_CTAS;
 
-/** Tools that already have a hand-built static page under src/pages/tools/. */
-export const STATIC_TOOL_PAGES = ['connection-pool-calculator'] as const;
+/** Tools with a hand-built static page under src/pages/tools/ (none since #10 moved onto ToolLayout). */
+export const STATIC_TOOL_PAGES: readonly string[] = [];

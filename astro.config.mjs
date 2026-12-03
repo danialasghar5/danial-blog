@@ -21,9 +21,6 @@ const datesFrom = (dir, route) =>
 		})
 		.filter(([, d]) => d);
 const pageDates = new Map([...datesFrom('./src/content/blog', 'blog'), ...datesFrom('./src/content/tools', 'tools')]);
-// The hand-built calculator page predates the tools collection and is a protected
-// URL; leave its sitemap entry exactly as it was (TOOLS_ROADMAP.md rule 12).
-pageDates.delete('/tools/connection-pool-calculator/');
 
 // Append a subtle, hoverable "#" anchor to each article heading so readers can
 // deep-link a section. rehypeHeadingIds runs first to assign the same

@@ -53,7 +53,6 @@ const SET_HTML_ALLOWLIST = {
 	'src/layouts/BlogPost.astro': 1, // JSON-LD
 	'src/layouts/CaseStudy.astro': 1, // JSON-LD
 	'src/pages/services.astro': 1, // JSON-LD
-	'src/pages/tools/connection-pool-calculator.astro': 1, // JSON-LD
 	'src/pages/topics/index.astro': 1, // JSON-LD
 	'src/pages/topics/[slug].astro': 2, // JSON-LD + author intro HTML (src/data/topics.ts)
 	'src/components/diagram/figures/DiagnosticDecisionTree.astro': 1, // author SVG
@@ -62,9 +61,7 @@ const SET_HTML_ALLOWLIST = {
 	'src/components/diagram/figures/PushVsPollComparison.astro': 1, // author SVG
 	'src/layouts/ToolLayout.astro': 1, // JSON-LD via jsonLd() (escaped)
 };
-const INNER_HTML_ALLOWLIST = {
-	'src/pages/tools/connection-pool-calculator.astro': 1, // constant string; migrate in Wave 2 (#10)
-};
+const INNER_HTML_ALLOWLIST = {};
 const BANNED = [
 	[/\beval\s*\(/, 'eval()'],
 	[/\bnew\s+Function\s*\(/, 'new Function()'],
