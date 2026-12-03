@@ -221,9 +221,9 @@ function lockTimeline({ query, t1, t2wait, t2 }) {
 // The brand mark at display scale, for the site-wide default card.
 function bigMark() {
 	return {
-		html: `<svg viewBox="0 0 128 128" width="360" height="360" aria-hidden="true"><g fill="none" stroke-width="15" stroke-linecap="round">
-<circle cx="36" cy="80" r="21" stroke="var(--hair-strong)"/><path d="M64 22 V101" stroke="var(--hair-strong)"/>
-<circle cx="85.5" cy="80" r="21" stroke="var(--accent)"/><path d="M114 59 V101" stroke="var(--accent)"/></g></svg>`,
+		html: `<svg viewBox="0 0 128 128" width="360" height="360" aria-hidden="true">
+<path fill="var(--hair-strong)" fill-rule="evenodd" d="M56 8h16v112H36A20 20 0 0 1 16 100V68a20 20 0 0 1 20-20h20zM32 64v40h24V64z"/>
+<path fill="var(--accent)" d="M72 48h20a20 20 0 0 1 20 20v52H72v-16h24V64H72z"/></svg>`,
 		css: '.motif { left: 782px; top: 92px; }',
 	};
 }

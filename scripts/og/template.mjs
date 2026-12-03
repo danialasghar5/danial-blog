@@ -13,8 +13,8 @@ export const PALETTES = {
 	violet: '#AE98FF',
 	// Time and scheduling
 	lime: '#C3E26A',
-	// Brand-only (og-default): the night ruby of the mark
-	ruby: '#FF6F8E',
+	// Brand-only (og-default): the night ruby of the mark (DESIGN.md ruby-night)
+	ruby: '#F04A72',
 };
 
 // Title zone per layout: [left, top, width, height, vertical alignment, max font px]
@@ -27,9 +27,10 @@ const LAYOUTS = {
 	type: { box: [72, 140, 940, 350], align: 'center', max: 84 },
 };
 
-const MARK = `<svg class="mark" viewBox="0 0 128 128" aria-hidden="true"><g fill="none" stroke-width="15" stroke-linecap="round">
-<circle cx="36" cy="80" r="21" stroke="#EDEDF0"/><path d="M64 22 V101" stroke="#EDEDF0"/>
-<circle cx="85.5" cy="80" r="21" stroke="#FF6F8E"/><path d="M114 59 V101" stroke="#FF6F8E"/></g></svg>`;
+// The "da" grid ligature (same geometry as public/favicon.svg): d in night ink, a in ruby-night.
+const MARK = `<svg class="mark" viewBox="0 0 128 128" aria-hidden="true">
+<path fill="#EDEDF0" fill-rule="evenodd" d="M56 8h16v112H36A20 20 0 0 1 16 100V68a20 20 0 0 1 20-20h20zM32 64v40h24V64z"/>
+<path fill="${PALETTES.ruby}" d="M72 48h20a20 20 0 0 1 20 20v52H72v-16h24V64H72z"/></svg>`;
 
 export function renderCard(card, fonts) {
 	const layout = LAYOUTS[card.layout];
@@ -59,8 +60,8 @@ export function renderCard(card, fonts) {
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--ground); }
 body { position: relative; color: var(--ink); font-family: var(--display); -webkit-font-smoothing: antialiased; }
-.brand { position: absolute; left: 72px; top: 54px; display: flex; align-items: center; gap: 14px; }
-.mark { width: 46px; height: 46px; margin-left: -4px; }
+.brand { position: absolute; left: 72px; top: 54px; display: flex; align-items: center; gap: 12px; }
+.mark { width: 44px; height: 44px; margin-left: -5px; }
 .brand span { font-weight: 800; font-size: 27px; letter-spacing: -0.03em; }
 .title { position: absolute; left: ${l}px; top: ${t}px; width: ${w}px; height: ${h}px; display: flex; flex-direction: column; justify-content: ${layout.align}; }
 .title .nw { white-space: nowrap; }
