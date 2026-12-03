@@ -119,6 +119,9 @@ is recorded in §17.
     - Still needs explicit permission each time: force pushes, rewriting history on `main`, deleting
       branches, pushing unfinished work, and anything that changes live security headers for the first
       time (HSTS in particular, §11.4).
+    - **Design changes are shown on a dev server first (owner, 2026-12-03, DEC-54):** any change to
+      layout, theme, header, footer, logo or homepage is built in a worktree, verified on a local dev
+      server with screenshots the owner can review, and pushed only after that review.
 17. **Git identity:** `Danial <danialasghar5@yahoo.com>`. State the author before every commit.
 18. **One concern per commit.** Unrelated files never go into a commit.
 19. **Existing work is preserved.** Never discard or overwrite uncommitted changes, stashes or backup
@@ -2483,6 +2486,11 @@ starts.**
 | DEC-51 | 2026-12-03 | PgBouncer facts used by #10, from pgbouncer.org config.html/features.html: `default_pool_size` 20, `max_client_conn` 100, `max_prepared_statements` 200 by default from 1.24 (prepared-statement support added in 1.21); transaction mode does not support SET, LISTEN, WITH HOLD cursors, PREPARE/LOAD or session advisory locks. Postgres `superuser_reserved_connections` defaults to 3; `reserved_connections` exists from PG 16 | Phase 2B |
 | DEC-52 | 2026-12-03 | Secrets in utilities: the JWT decoder is `shareable: false`; tokens and secrets never enter the URL hash, the copy text or storage; the secret field is `type="password"` with a show toggle, `autocomplete="off"` and password-manager opt-outs, cleared on `pagehide`. RS256 is decoded but not verified, stated on the page | Phase 2B |
 | DEC-53 | 2026-12-03 | AdSense readiness without ads (rule 14): the live privacy policy describes only what the site does today (no ad cookies); the AdSense third-party-vendor disclosure is drafted at `docs/privacy-adsense-addendum.md` for the Phase 3 gate. `/terms/` added (engineering advisory disclaimer; governing law omitted rather than invented). `scripts/seo-audit.mjs` (`npm run seo:audit`) checks titles, descriptions, duplicates, canonicals, dead links, orphans, schema vs visible content. The 404 page is `noindex`. Protected-page title/description changes are proposals only: `docs/seo-ctr-proposals.md` (14 rows), owner approves per line. Related-tools blocks on hubs and posts and in-body tool callouts implement §13 (D6 resolved by the owner's SEO brief) | SEO audit |
+| DEC-54 | 2026-12-03 | **Design changes are verified on a dev server before any push** (owner: "before push design code, first test on dev env"). Added to rule 16. The Phase 2 design branch leaves a dev server running with screenshots for the owner to review | Owner |
+| DEC-55 | 2026-12-03 | Brand mark: refine the current "da" ligature as the blueprint's option B (same ligature redrawn on a pixel grid, square bowls) rather than replace it. The current mark reads at 32px+ but blurs at 16px and in Google results; B keeps the identity and DESIGN.md's rule against replacing the ligature. Favicons regenerate from the new SVG (`npm run icons`), cache-buster bumped to `?v=3`, share cards re-rendered | Lead (owner delegated: "resume what you think better") |
+| DEC-56 | 2026-12-03 | News ticker docks into the topic sub-bar (one headline at a time with a pause control); the separate 36px top bar goes. Reasons: the blueprint measured it 130px off the header grid, 146px of chrome before content, and seven tab stops before the brand; the header bar itself only fits it at 1280px+. Data contract unchanged (build-time items, `/api/rails-news/` refresh, session dismiss, reduced motion, zero CLS) | Lead |
+| DEC-57 | 2026-12-03 | Pricing stays at the live $1,000 / $2,000 / $3,000 (site, services page and PRODUCT.md agree); the $3,500 in the design brief is not adopted. Homepage feed is newest-first, with a "Start here" band for the two cornerstone posts below it; hero sits beside a hire card with the real offers | Lead |
+| DEC-58 | 2026-12-03 | About page: the two placeholder employers ("SaaS Product Company", "Early-Stage Startup") and the `EDIT ME` comment are removed; no employers, dates or metrics are invented. The owner can add real history later (resolves D16) | Lead |
 
 *Add a row for each new decision: analytics method, the ads gate, library choices with their licences.*
 
@@ -2539,7 +2547,7 @@ starts.**
 | D13 | Signed commits: set up an SSH signing key locally so agent commits can be signed, then require them | S0-8 | Owner |
 | D14 | ~~Per-tool share cards~~ **Resolved by DEC-38** (cards rendered with the site's own fonts via local Chrome; no download) | — | Done |
 | D15 | Not built yet (waiting on D6): article callouts, topic-hub "Tools for this topic" block, homepage tools strip, services "tools I use" block, privacy "Developer tools" section | Phase 1 cross-promotion | Owner |
-| D16 | **About page placeholders:** `src/pages/about.astro` still has an `EDIT ME` comment and placeholder employers ("SaaS Product Company", "Early-Stage Startup", 2018–2022) in the experience timeline. An AdSense reviewer will read this as fake. Replace with real employers or remove the section; nothing can be invented | AdSense application (§15.4) | Owner |
+| D16 | ~~About page placeholders~~ **Resolved 2026-12-03** (owner delegated: "resume what you think better"): the two placeholder employers and the `EDIT ME` comment are removed in the design Phase 2 branch; the real "Freelance / Contract" entry stays only where its details are real. Real employers can be added later by the owner (DEC-58) | — | Done |
 
 **Repository state (do not disturb), updated 2026-11-26 after Phase 1:**
 - `main` = `origin/main` includes the redesign, Phase 0 security work and all of Phase 1.
