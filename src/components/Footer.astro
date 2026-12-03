@@ -1,46 +1,56 @@
 ---
+// Site footer on the 12-column grid: identity (columns 1–4, with the serif
+// positioning line and the consulting email), then Writing, Tools, Work and
+// About (two columns each). Every link is a 32px tap row.
 import { SITE_TITLE, SOCIALS, EMAIL } from '../consts';
 import BrandMark from './BrandMark.astro';
+import { liveTopics, topicUrl } from '../data/topics';
+import { groupsWithPages, liveTools } from '../utils/tools';
+
 const today = new Date();
+const tools = await liveTools();
+const groups = groupsWithPages(tools);
 const columns = [
 	{ heading: 'Writing', links: [
 		{ href: '/blog/', label: 'All writing' },
-		{ href: '/topics/', label: 'Topics' },
+		...liveTopics().map((t) => ({ href: topicUrl(t.slug), label: t.title })),
 		{ href: '/rss.xml', label: 'RSS' },
+	] },
+	{ heading: 'Tools', links: [
+		{ href: '/tools/', label: `All ${tools.length} tools` },
+		...groups.map((g) => ({ href: `/tools/${g.id}/`, label: g.label })),
 	] },
 	{ heading: 'Work', links: [
 		{ href: '/services/', label: 'Services' },
-		{ href: '/tools/', label: 'Tools' },
 		{ href: '/projects/', label: 'Projects' },
+		{ href: '/contact/', label: 'Contact' },
 	] },
 	{ heading: 'About', links: [
 		{ href: '/about/', label: 'About' },
-		{ href: '/contact/', label: 'Contact' },
 		{ href: '/privacy/', label: 'Privacy' },
 		{ href: '/terms/', label: 'Terms' },
 	] },
 ];
 ---
 
-<footer>
-	<div class="footer-container">
-		<div class="footer-top">
-			<div class="footer-id">
-				<a href="/" class="footer-brand">
-					<BrandMark size={22} />
-					<span>{SITE_TITLE}</span>
-				</a>
-				<p class="footer-line">Reliability engineering for Rails and AI backends.</p>
-			</div>
-			<nav class="footer-nav" aria-label="Footer">
-				{columns.map((c) => (
-					<div class="footer-col">
-						<p class="footer-heading">{c.heading}</p>
-						<ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-					</div>
-				))}
-			</nav>
+<footer class="site-footer">
+	<div class="footer-inner container grid-12">
+		<div class="footer-id">
+			<a href="/" class="footer-brand">
+				<BrandMark size={28} />
+				<span>{SITE_TITLE}</span>
+			</a>
+			<p class="footer-line">Reliability engineering for Rails and AI backends. Writing, free tools and fixed-scope audits from one body of work.</p>
+			<a class="footer-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
 		</div>
+		<nav class="footer-nav" aria-label="Footer">
+			{columns.map((c) => (
+				<div class="footer-col">
+					<p class="footer-heading">{c.heading}</p>
+					<ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+				</div>
+			))}
+		</nav>
 
 		<div class="footer-bottom">
 			<p class="copyright">&copy; {today.getFullYear()} {SITE_TITLE}</p>
@@ -63,46 +73,47 @@ const columns = [
 </footer>
 
 <style>
-	footer {
+	.site-footer {
 		border-top: 1px solid var(--border);
 		color: var(--text-muted);
-		margin-top: var(--space-24);
+		margin-top: var(--band);
 	}
-	.footer-container {
-		max-width: var(--container);
-		margin-inline: auto;
-		padding: var(--space-12) var(--space-6) var(--space-8);
-	}
-	.footer-top {
-		display: grid; grid-template-columns: 1fr; gap: var(--space-10);
-		padding-bottom: var(--space-10);
-	}
-	@media (min-width: 760px) { .footer-top { grid-template-columns: 1fr auto; } }
+	.footer-inner { padding-block: var(--space-12) var(--space-8); row-gap: var(--space-8); }
 
+	.footer-id { grid-column: 1 / span 4; }
 	.footer-brand {
-		display: inline-flex; align-items: center; gap: .55rem;
-		color: var(--text); font-weight: 600; font-size: var(--fs-sm); text-decoration: none;
+		display: inline-flex; align-items: center; gap: 8px;
+		color: var(--text); font-weight: 800; font-size: var(--fs-ui); letter-spacing: -0.03em; line-height: 1; text-decoration: none;
 	}
-	.footer-line { margin: var(--space-3) 0 0; font-size: var(--fs-sm); color: var(--text-muted); max-width: 36ch; }
+	.footer-line {
+		margin: var(--space-3) 0 0; max-width: 34ch;
+		font-family: var(--font-prose); font-size: var(--fs-ui); line-height: var(--lh-normal); color: var(--text-muted);
+	}
+	.footer-mail { display: inline-block; margin-top: var(--space-3); padding-block: 6px; font-size: var(--fs-label); font-weight: 600; color: var(--brand); text-decoration: none; }
+	.footer-mail:hover { color: var(--brand-hover); }
 
-	.footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
-	@media (min-width: 760px) { .footer-nav { grid-template-columns: repeat(3, 9rem); } }
-	.footer-heading {
-		margin: 0 0 var(--space-3);
-		font-size: var(--fs-xs); font-weight: 600; color: var(--text);
-	}
-	.footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-	.footer-col a { display: inline-block; padding-block: 3px; color: var(--text-muted); font-size: var(--fs-sm); text-decoration: none; }
+	/* Four two-column groups: subgrid keeps them on the page columns. */
+	.footer-nav { grid-column: 5 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-8); }
+	.footer-col { grid-column: span 2; font-size: var(--fs-label); }
+	.footer-heading { margin: 0 0 var(--space-2); font-size: var(--fs-label); font-weight: 700; color: var(--text); }
+	.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+	.footer-col a { display: inline-block; padding-block: 6px; color: var(--text-muted); text-decoration: none; }
 	.footer-col a:hover { color: var(--text); }
 
 	.footer-bottom {
+		grid-column: 1 / -1;
 		display: flex; flex-wrap: wrap; gap: var(--space-4);
 		justify-content: space-between; align-items: center;
-		padding-top: var(--space-6);
+		margin-top: var(--space-4); padding-top: var(--space-6);
 		border-top: 1px solid var(--border);
 	}
-	.copyright { margin: 0; font-size: var(--fs-xs); color: var(--text-faint); }
+	.copyright { margin: 0; font-size: var(--fs-meta); color: var(--text-faint); }
 	.social-links { display: flex; gap: var(--space-1); margin-right: -10px; }
 	.social-links a { color: var(--text-faint); display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; transition: color .15s ease; }
 	.social-links a:hover { color: var(--text); }
+
+	@media (max-width: 999px) {
+		.footer-id, .footer-nav { grid-column: 1 / -1; }
+		.footer-col { grid-column: span 2; }
+	}
 </style>
