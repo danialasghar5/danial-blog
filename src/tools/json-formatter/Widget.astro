@@ -1,0 +1,512 @@
+---
+// JSON formatter widget. Markup only; parsing, formatting and the Ruby output live in the
+// pure modules next to this file. The default document is rendered so the page has content
+// before JS runs.
+const DEFAULT_JSON = '{"order":{"id":10482,"status":"paid","total":"149.90","paid_at":"2026-11-30T14:05:00Z","customer":{"name":"Ada","email":"ada@example.com","vip":true},"items":[{"sku":"BK-101","qty":2,"price":"59.95"},{"sku":"MUG-7","qty":1,"price":"30.00"}],"coupon":null}}';
+---
+
+<div class="jf-widget" data-tool-widget>
+	<div class="tool-field stacked">
+		<label class="tool-label" for="jf-input">JSON</label>
+		<span class="tool-hint" id="jf-hint">Paste JSON or open a file. Files are read in this tab and never uploaded. Up to 5 MB; inputs over 1 MB are processed in a Web Worker.</span>
+		<textarea
+			class="tool-textarea jf-input"
+			id="jf-input"
+			name="json"
+			rows="10"
+			spellcheck="false"
+			autocomplete="off"
+			autocapitalize="off"
+			aria-describedby="jf-hint jf-error"
+			aria-invalid="false">{DEFAULT_JSON}</textarea>
+		<p class="tool-error" id="jf-error" data-input-error></p>
+	</div>
+
+	<div class="jf-controls">
+		<div class="tool-field stacked">
+			<label class="tool-label" for="jf-indent">Output</label>
+			<select class="tool-select" id="jf-indent" name="indent">
+				<option value="2" selected>Format, 2 spaces</option>
+				<option value="4">Format, 4 spaces</option>
+				<option value="tab">Format, tabs</option>
+				<option value="min">Minify</option>
+			</select>
+		</div>
+		<div class="tool-field stacked">
+			<label class="tool-label" for="jf-keys">Ruby hash keys</label>
+			<select class="tool-select" id="jf-keys" name="keys">
+				<option value="symbol" selected>Symbols (name: "x")</option>
+				<option value="string">Strings ("name" =&gt; "x")</option>
+			</select>
+		</div>
+		<div class="tool-field jf-check">
+			<label class="tool-label" for="jf-sort">Sort keys<span class="tool-hint">At every level, by code point</span></label>
+			<input type="checkbox" id="jf-sort" name="sort" />
+		</div>
+	</div>
+
+	<div class="tool-actions-row">
+		<button type="button" class="btn btn-primary btn-sm" data-action="run">Format</button>
+		<input type="file" id="jf-file" class="jf-file" accept=".json,application/json,text/plain" aria-describedby="jf-hint" />
+		<label for="jf-file" class="btn btn-secondary btn-sm jf-file-label">Open file…</label>
+		<button type="button" class="btn btn-secondary btn-sm" data-action="example">Load example</button>
+		<button type="button" class="btn btn-secondary btn-sm" data-action="broken">Broken example</button>
+		<button type="button" class="btn btn-secondary btn-sm" data-action="reset">Clear</button>
+		<span class="status jf-status" data-status role="status" aria-live="polite"></span>
+	</div>
+	<p class="tool-hint" data-link-notice hidden></p>
+
+	<div class="tool-result" data-result hidden>
+		<div class="tool-verdict" data-verdict>
+			<span class="state" data-verdict-state></span>
+			<p data-verdict-text></p>
+		</div>
+		<pre class="jf-context" data-context hidden tabindex="0" aria-label="Where the error is"></pre>
+		<div data-warnings hidden>
+			<h3 class="jf-h">Warnings</h3>
+			<ul class="jf-list" data-warning-list></ul>
+		</div>
+
+		<div data-valid>
+			<dl class="tool-metrics" data-metrics></dl>
+
+			<div class="jf-views" role="group" aria-label="Show the result as">
+				<button type="button" class="btn btn-secondary btn-sm" data-view="text" aria-pressed="true">Formatted</button>
+				<button type="button" class="btn btn-secondary btn-sm" data-view="tree" aria-pressed="false">Tree</button>
+				<button type="button" class="btn btn-secondary btn-sm" data-view="ruby" aria-pressed="false">Ruby hash</button>
+			</div>
+
+			<div class="tool-output" data-panel="text">
+				<div class="tool-output-head">
+					<span data-text-label>Formatted JSON</span>
+					<button type="button" class="btn btn-secondary btn-sm" data-copy="text">Copy</button>
+				</div>
+				<pre class="jf-pre" tabindex="0" aria-label="Formatted JSON" data-out="text"></pre>
+			</div>
+
+			<div class="tool-output" data-panel="tree" hidden>
+				<div class="tool-output-head">
+					<span>Tree <span class="tool-hint">click a row to open or close it</span></span>
+					<span class="jf-tree-actions">
+						<button type="button" class="btn btn-secondary btn-sm" data-tree="expand">Expand all</button>
+						<button type="button" class="btn btn-secondary btn-sm" data-tree="collapse">Collapse all</button>
+					</span>
+				</div>
+				<div class="jf-tree" data-tree-root></div>
+			</div>
+
+			<div class="tool-output" data-panel="ruby" hidden>
+				<div class="tool-output-head">
+					<span data-ruby-label>Ruby hash</span>
+					<button type="button" class="btn btn-secondary btn-sm" data-copy="ruby">Copy as Ruby hash</button>
+				</div>
+				<pre class="jf-pre" tabindex="0" aria-label="Ruby hash" data-out="ruby"></pre>
+			</div>
+			<p class="tool-hint" data-share-note hidden>Share links include the JSON only when it is 1,500 characters or fewer. This one carries your options only.</p>
+		</div>
+	</div>
+</div>
+
+<style is:global>
+	/* Global, not scoped: the tree and lists are built at runtime, without Astro's scoping attributes. */
+	.jf-widget { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+	.jf-widget [hidden] { display: none !important; }
+	.jf-widget .tool-actions-row { margin-top: 0; align-items: center; }
+	.jf-input { width: 100%; min-height: 12rem; font-family: var(--font-mono); font-size: var(--fs-xs); }
+	.jf-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: end; }
+	@media (min-width: 640px) { .jf-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	.jf-check input { width: 1rem; height: 1rem; margin: 0; }
+	.jf-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+	.jf-file:focus-visible + .jf-file-label { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+	.jf-status { font-size: var(--fs-xs); color: var(--text-faint); }
+	.jf-h { font-size: var(--fs-base); font-weight: 600; margin: var(--space-5) 0 var(--space-2); }
+	.jf-list { margin: 0; padding-left: 1.25rem; font-size: var(--fs-sm); line-height: var(--lh-normal); }
+	.jf-list li + li { margin-top: .35rem; }
+	.jf-context { margin: var(--space-3) 0 0; padding: var(--space-3); font-size: var(--fs-xs); background: var(--bg-subtle); border-radius: var(--radius); overflow-x: auto; white-space: pre; }
+	.jf-views { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+	.jf-views .btn[aria-pressed='true'] { border-color: var(--text); color: var(--text); font-weight: 600; }
+	.jf-pre { max-height: 32rem; overflow: auto; padding: var(--space-4); background: var(--bg-subtle); border-radius: var(--radius); }
+	.jf-widget .tool-output-head { flex-wrap: wrap; }
+	.jf-widget .tool-output-head .btn { flex: none; }
+	.jf-tree-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+	.jf-tree { max-height: 32rem; overflow: auto; padding: var(--space-3) var(--space-4); background: var(--bg-subtle); border-radius: var(--radius); font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.7; }
+	.jf-tree details > :not(summary) { margin-left: 1.1rem; padding-left: .6rem; border-left: 1px solid var(--border); }
+	.jf-tree summary { cursor: pointer; overflow-wrap: anywhere; }
+	.jf-tree summary:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+	.jf-leaf { overflow-wrap: anywhere; }
+	.jf-key { color: var(--text); }
+	.jf-meta { color: var(--text-faint); }
+	.jf-str { color: var(--dg-accent); }
+	.jf-lit { color: var(--text-muted); font-style: italic; }
+	.jf-more { margin: var(--space-1) 0; }
+</style>
+
+<script>
+	import { copyText } from '../_shared/copy';
+	import { createWorkerClient, SupersededError, WorkerTimeoutError } from '../_shared/worker-client';
+	import { formatNumber } from '../_shared/format';
+	import { processJson, utf8Bytes, MAX_BYTES, WORKER_BYTES, type JsonOptions, type JsonOutcome } from './process';
+	import type { JsonNode } from './parse';
+	import { INDENTS, type Indent } from './format';
+	import { RUBY_KEYS, type RubyKeys } from './ruby';
+	import { shareState, readShareHash, type View } from './state';
+
+	const EXAMPLE = '{\n  "user": {"id": 12345678901234567890, "name": "Ada Lovelace", "admin": false,\n  "my-key": "kept as a quoted symbol", "roles": ["owner", "billing"],\n  "settings": {"theme": "dark", "beta": true}, "last_login_at": null, "balance": "1024.50"}\n}';
+	const BROKEN = '{\n  "name": "Ada",\n  "roles": ["owner", "billing",],\n  "active": true\n}';
+	const TREE_CHUNK = 200;
+	const EXPAND_BUDGET = 2000;
+
+	const root = document.querySelector<HTMLElement>('[data-tool-widget]');
+
+	if (root) {
+		const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel) as T;
+		const input = q<HTMLTextAreaElement>('#jf-input');
+		const indentEl = q<HTMLSelectElement>('#jf-indent');
+		const keysEl = q<HTMLSelectElement>('#jf-keys');
+		const sortEl = q<HTMLInputElement>('#jf-sort');
+		const fileEl = q<HTMLInputElement>('#jf-file');
+		const inputError = q<HTMLElement>('[data-input-error]');
+		const status = q<HTMLElement>('[data-status]');
+		const linkNotice = q<HTMLElement>('[data-link-notice]');
+		const result = q<HTMLElement>('[data-result]');
+		const verdict = q<HTMLElement>('[data-verdict]');
+		const verdictState = q<HTMLElement>('[data-verdict-state]');
+		const verdictText = q<HTMLElement>('[data-verdict-text]');
+		const context = q<HTMLElement>('[data-context]');
+		const warnings = q<HTMLElement>('[data-warnings]');
+		const warningList = q<HTMLElement>('[data-warning-list]');
+		const valid = q<HTMLElement>('[data-valid]');
+		const metrics = q<HTMLElement>('[data-metrics]');
+		const outText = q<HTMLElement>('[data-out="text"]');
+		const outRuby = q<HTMLElement>('[data-out="ruby"]');
+		const textLabel = q<HTMLElement>('[data-text-label]');
+		const rubyLabel = q<HTMLElement>('[data-ruby-label]');
+		const treeRoot = q<HTMLElement>('[data-tree-root]');
+		const shareNote = q<HTMLElement>('[data-share-note]');
+
+		let view: View = 'text';
+		let last: Extract<JsonOutcome, { ok: true }> | null = null;
+		let lastText = '';
+
+		const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] => {
+			const node = document.createElement(tag);
+			if (text !== undefined) node.textContent = text;
+			if (className) node.className = className;
+			return node;
+		};
+		const emit = (name: string, detail: Record<string, unknown>) => root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+		const say = (msg: string) => (status.textContent = msg);
+		const bytes = (n: number) => (n >= 1e6 ? `${formatNumber(n / 1e6, 2)} MB` : n >= 1e3 ? `${formatNumber(n / 1e3, 1)} KB` : `${formatNumber(n, 0)} B`);
+
+		const options = (): JsonOptions => ({
+			indent: (INDENTS as readonly string[]).includes(indentEl.value) ? (indentEl.value as Indent) : '2',
+			sortKeys: sortEl.checked,
+			rubyKeys: (RUBY_KEYS as readonly string[]).includes(keysEl.value) ? (keysEl.value as RubyKeys) : 'symbol',
+		});
+
+		// --- Tree view: <details>/<summary>, children built on first open, in chunks. --------
+		const built = new WeakSet<HTMLElement>();
+		const nodes = new WeakMap<HTMLElement, JsonNode>();
+
+		const scalar = (n: JsonNode): HTMLElement => {
+			if (n.t === 'str') return el('span', n.raw, 'jf-str');
+			if (n.t === 'num') return el('span', n.raw);
+			if (n.t === 'bool') return el('span', n.value ? 'true' : 'false', 'jf-lit');
+			return el('span', 'null', 'jf-lit');
+		};
+		const keyLabel = (label: string | null): Node[] => (label === null ? [] : [el('span', label, 'jf-key'), document.createTextNode(': ')]);
+
+		const childrenOf = (n: JsonNode): [string, JsonNode][] =>
+			n.t === 'obj' ? n.entries.map((e) => [e.rawKey, e.value]) : n.t === 'arr' ? n.items.map((v, k) => [String(k), v]) : [];
+
+		const treeNode = (label: string | null, n: JsonNode): HTMLElement => {
+			if (n.t !== 'obj' && n.t !== 'arr') {
+				const row = el('div', undefined, 'jf-leaf');
+				row.append(...keyLabel(label), scalar(n));
+				return row;
+			}
+			const size = n.t === 'obj' ? n.entries.length : n.items.length;
+			if (size === 0) {
+				const row = el('div', undefined, 'jf-leaf');
+				row.append(...keyLabel(label), el('span', n.t === 'obj' ? '{}' : '[]', 'jf-meta'));
+				return row;
+			}
+			const details = el('details');
+			const summary = el('summary');
+			const what = n.t === 'obj' ? `{…} ${formatNumber(size, 0)} ${size === 1 ? 'key' : 'keys'}` : `[…] ${formatNumber(size, 0)} ${size === 1 ? 'item' : 'items'}`;
+			summary.append(...keyLabel(label), el('span', what, 'jf-meta'));
+			details.append(summary);
+			nodes.set(details, n);
+			details.addEventListener('toggle', () => {
+				if (details.open) build(details);
+			});
+			return details;
+		};
+
+		const appendChunk = (details: HTMLElement, entries: [string, JsonNode][], from: number) => {
+			const slice = entries.slice(from, from + TREE_CHUNK);
+			details.append(...slice.map(([label, child]) => treeNode(label, child)));
+			const left = entries.length - from - slice.length;
+			if (left > 0) {
+				const more = el('button', `Show ${formatNumber(Math.min(left, TREE_CHUNK), 0)} more (${formatNumber(left, 0)} left)`, 'btn btn-secondary btn-sm jf-more');
+				more.type = 'button';
+				more.addEventListener('click', () => {
+					more.remove();
+					appendChunk(details, entries, from + TREE_CHUNK);
+				});
+				details.append(more);
+			}
+		};
+
+		const build = (details: HTMLElement) => {
+			if (built.has(details)) return;
+			built.add(details);
+			const n = nodes.get(details);
+			if (n) appendChunk(details, childrenOf(n), 0);
+		};
+
+		const renderTree = (tree: JsonNode) => {
+			const top = treeNode(null, tree);
+			if (top instanceof HTMLDetailsElement) {
+				build(top);
+				top.open = true;
+			}
+			treeRoot.replaceChildren(top);
+		};
+
+		const expandAll = () => {
+			let budget = EXPAND_BUDGET;
+			const open = (details: HTMLDetailsElement) => {
+				if (budget-- <= 0) return;
+				build(details);
+				details.open = true;
+				for (const child of Array.from(details.children)) if (child instanceof HTMLDetailsElement) open(child);
+			};
+			const top = treeRoot.firstElementChild;
+			if (top instanceof HTMLDetailsElement) open(top);
+			say(budget < 0 ? `Expanded the first ${formatNumber(EXPAND_BUDGET, 0)} nodes. Open the rest one at a time.` : 'Expanded.');
+		};
+		const collapseAll = () => {
+			treeRoot.querySelectorAll('details').forEach((d) => (d.open = false));
+			const top = treeRoot.firstElementChild;
+			if (top instanceof HTMLDetailsElement) top.open = true;
+			say('Collapsed.');
+		};
+
+		// --- Rendering ------------------------------------------------------------------------
+		const setView = (next: View) => {
+			view = next;
+			root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === next)));
+			root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== next));
+			if (next === 'tree' && last && !treeRoot.firstChild) renderTree(last.tree);
+		};
+
+		const setVerdict = (tone: 'is-ok' | 'is-warn' | 'is-risk', state: string, text: string) => {
+			verdict.className = `tool-verdict ${tone}`;
+			verdictState.textContent = state;
+			verdictText.textContent = text;
+		};
+
+		const showWarnings = (list: string[]) => {
+			warnings.hidden = list.length === 0;
+			warningList.replaceChildren(...list.map((w) => el('li', w)));
+		};
+
+		const clearOutput = () => {
+			last = null;
+			result.hidden = true;
+			outText.textContent = '';
+			outRuby.textContent = '';
+			treeRoot.replaceChildren();
+			emit('tool:clear', {});
+		};
+
+		const fail = (message: string) => {
+			last = null;
+			result.hidden = false;
+			valid.hidden = true;
+			context.hidden = true;
+			showWarnings([]);
+			setVerdict('is-risk', 'Not processed', message);
+			emit('tool:clear', {});
+			emit('tool:error', { message });
+		};
+
+		const render = (r: JsonOutcome, text: string) => {
+			say('');
+			result.hidden = false;
+			if (!r.ok) {
+				last = null;
+				valid.hidden = true;
+				showWarnings([]);
+				const e = r.error;
+				setVerdict('is-risk', 'Invalid JSON', `Line ${formatNumber(e.line, 0)}, column ${formatNumber(e.column, 0)}: ${e.message}`);
+				context.hidden = false;
+				context.textContent = `${e.context.line}\n${' '.repeat(e.context.caret)}^`;
+				input.setAttribute('aria-invalid', 'true');
+				emit('tool:clear', {});
+				emit('tool:error', { message: `Invalid JSON at line ${e.line}, column ${e.column}.` });
+				return;
+			}
+			last = r;
+			lastText = text;
+			input.setAttribute('aria-invalid', 'false');
+			context.hidden = true;
+			valid.hidden = false;
+			const o = options();
+			const c = r.counts;
+			const parts = [`${formatNumber(c.objects, 0)} ${c.objects === 1 ? 'object' : 'objects'}`, `${formatNumber(c.arrays, 0)} ${c.arrays === 1 ? 'array' : 'arrays'}`, `${formatNumber(c.keys, 0)} ${c.keys === 1 ? 'key' : 'keys'}`];
+			setVerdict(r.warnings.length ? 'is-warn' : 'is-ok', r.warnings.length ? 'Valid, with warnings' : 'Valid JSON', `${parts.join(', ')}.${o.sortKeys ? ' Keys sorted.' : ''}`);
+			showWarnings(r.warnings);
+
+			const metric = (label: string, value: string) => {
+				const d = el('div', undefined, 'tool-metric');
+				d.append(el('dt', label), el('dd', value));
+				return d;
+			};
+			metrics.replaceChildren(metric('Input', bytes(r.inputBytes)), metric(o.indent === 'min' ? 'Minified' : 'Formatted', bytes(r.outputBytes)), metric('Values', formatNumber(c.objects + c.arrays + c.leaves, 0)));
+
+			const label = o.indent === 'min' ? 'Minified JSON' : 'Formatted JSON';
+			textLabel.textContent = label;
+			outText.setAttribute('aria-label', label);
+			outText.textContent = r.output;
+			rubyLabel.textContent = o.rubyKeys === 'string' ? 'Ruby hash, string keys' : 'Ruby hash, symbol keys';
+			outRuby.textContent = r.ruby ?? '';
+			treeRoot.replaceChildren();
+			if (view === 'tree') renderTree(r.tree);
+
+			const share = shareState({ indent: o.indent, sort: o.sortKeys, keys: o.rubyKeys ?? 'symbol', view }, text);
+			shareNote.hidden = share.includesJson;
+			emit('tool:result', {
+				text: r.output,
+				filename: o.indent === 'min' ? 'minified.json' : 'formatted.json',
+				mime: 'application/json',
+				state: share.state,
+				tone: 'ok',
+			});
+		};
+
+		// --- Running: inline up to 1 MB, in a Web Worker above that. ----------------------------
+		const client = createWorkerClient<{ text: string; options: JsonOptions }, JsonOutcome>({
+			create: typeof Worker === 'undefined' ? null : () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
+			fallback: (p) => processJson(p.text, p.options),
+			timeoutMs: 10_000,
+		});
+
+		let runId = 0;
+		const run = async () => {
+			const id = ++runId;
+			const text = input.value;
+			inputError.textContent = '';
+			if (text.trim() === '') {
+				input.setAttribute('aria-invalid', 'false');
+				return clearOutput();
+			}
+			const size = utf8Bytes(text);
+			if (size > MAX_BYTES) {
+				input.setAttribute('aria-invalid', 'true');
+				inputError.textContent = `The input is ${formatNumber(size, 0)} bytes; the limit is 5,000,000 bytes (5 MB).`;
+				return fail('The input is over the 5 MB limit.');
+			}
+			if (size <= WORKER_BYTES) return render(processJson(text, options()), text);
+			say('Processing in a Web Worker…');
+			try {
+				const out = await client.run({ text, options: options() });
+				if (id === runId) render(out, text);
+			} catch (err) {
+				if (err instanceof SupersededError) return;
+				say('');
+				fail(err instanceof WorkerTimeoutError ? err.message : 'Processing failed unexpectedly. Try a smaller input.');
+			}
+		};
+
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const schedule = () => {
+			clearTimeout(timer);
+			timer = setTimeout(run, input.value.length > WORKER_BYTES ? 500 : 250);
+		};
+		const runNow = () => {
+			clearTimeout(timer);
+			void run();
+		};
+
+		input.addEventListener('input', schedule);
+		input.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runNow();
+		});
+		indentEl.addEventListener('change', runNow);
+		keysEl.addEventListener('change', runNow);
+		sortEl.addEventListener('change', runNow);
+
+		root.addEventListener('click', async (e) => {
+			const target = e.target as HTMLElement;
+			const action = target.closest<HTMLButtonElement>('button[data-action]')?.dataset.action;
+			if (action === 'run') runNow();
+			if (action === 'example' || action === 'broken') {
+				input.value = action === 'example' ? EXAMPLE : BROKEN;
+				runNow();
+			}
+			if (action === 'reset') {
+				input.value = '';
+				fileEl.value = '';
+				clearOutput();
+				input.focus();
+				say('Cleared.');
+			}
+			const viewButton = target.closest<HTMLButtonElement>('button[data-view]');
+			if (viewButton) {
+				setView(viewButton.dataset.view as View);
+				if (last) render(last, lastText); // refreshes the share state with the new view
+			}
+			const treeButton = target.closest<HTMLButtonElement>('button[data-tree]')?.dataset.tree;
+			if (treeButton === 'expand') expandAll();
+			if (treeButton === 'collapse') collapseAll();
+			const copyButton = target.closest<HTMLButtonElement>('button[data-copy]');
+			if (copyButton) {
+				const out = copyButton.dataset.copy === 'ruby' ? outRuby : outText;
+				const original = copyButton.textContent;
+				copyButton.textContent = (await copyText(out.textContent ?? '')) ? 'Copied' : 'Copy failed';
+				setTimeout(() => (copyButton.textContent = original), 1500);
+			}
+		});
+
+		// Local files: size checked before reading; read with FileReader; never uploaded.
+		fileEl.addEventListener('change', () => {
+			const file = fileEl.files?.[0];
+			if (!file) return;
+			if (file.size > MAX_BYTES) {
+				inputError.textContent = `${file.name} is ${formatNumber(file.size, 0)} bytes; the limit is 5,000,000 bytes (5 MB). It was not read.`;
+				fileEl.value = '';
+				return;
+			}
+			const reader = new FileReader();
+			reader.onload = () => {
+				input.value = typeof reader.result === 'string' ? reader.result : '';
+				fileEl.value = '';
+				runNow();
+				say(`Opened ${file.name}.`);
+			};
+			reader.onerror = () => {
+				inputError.textContent = `${file.name} could not be read.`;
+				fileEl.value = '';
+			};
+			reader.readAsText(file);
+		});
+
+		// Shared link: options always, the JSON only when it was small enough to include.
+		const shared = readShareHash(location.hash);
+		if (shared) {
+			const o = shared.options;
+			if (o.indent) indentEl.value = o.indent;
+			if (o.keys) keysEl.value = o.keys;
+			if (o.sort !== undefined) sortEl.checked = o.sort;
+			if (shared.json !== undefined) input.value = shared.json;
+			if (o.view) setView(o.view);
+			if (shared.dropped.length) {
+				linkNotice.textContent = `Ignored invalid values from the link: ${shared.dropped.join(', ')}.`;
+				linkNotice.hidden = false;
+			}
+		}
+		void run();
+	}
+</script>
