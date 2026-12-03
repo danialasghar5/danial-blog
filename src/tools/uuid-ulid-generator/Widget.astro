@@ -1,0 +1,260 @@
+---
+// UUID v4/v7 and ULID generator and inspector. Markup only; generation and decoding
+// live in logic.ts. Randomness comes only from crypto.getRandomValues / crypto.randomUUID.
+const SAMPLE = '017F22E2-79B0-7CC3-98C4-DC0C0C07398F'; // RFC 9562 Appendix A.6
+const EXAMPLES = [
+	{ label: 'UUIDv7 (RFC 9562)', value: SAMPLE },
+	{ label: 'UUIDv4 (RFC 9562)', value: '919108f7-52d1-4320-9bac-f847db4148a8' },
+	{ label: 'UUIDv1 (RFC 9562)', value: 'C232AB00-9414-11EC-B3C8-9F6BDECED846' },
+	{ label: 'ULID', value: '01ARYZ6S41TSV4RRFFQ69G5FAV' },
+];
+---
+
+<div data-tool-widget class="uid-widget">
+	<fieldset class="uid-section">
+		<legend class="uid-legend">Generate</legend>
+		<div class="tool-fields two-col">
+			<div class="tool-field stacked">
+				<label class="tool-label" for="uid-kind">Type</label>
+				<select class="tool-select uid-wide" id="uid-kind" name="kind" aria-describedby="uid-kind-hint">
+					<option value="v7" selected>UUID v7 (time-ordered)</option>
+					<option value="v4">UUID v4 (random)</option>
+					<option value="ulid">ULID</option>
+				</select>
+				<span class="tool-hint" id="uid-kind-hint" data-kind-hint>48-bit millisecond timestamp, then 74 random bits. Sorts by creation time.</span>
+			</div>
+			<div class="tool-field stacked">
+				<label class="tool-label" for="uid-count">How many <span class="tool-hint">1 to 1,000</span></label>
+				<input class="tool-input uid-wide" id="uid-count" name="n" type="text" inputmode="numeric" value="5" autocomplete="off" aria-describedby="uid-count-error" aria-invalid="false" />
+				<p class="tool-error" id="uid-count-error"></p>
+			</div>
+		</div>
+		<div class="tool-field" data-upper-field>
+			<label class="tool-label" for="uid-upper">Uppercase hex <span class="tool-hint">ULIDs are always uppercase</span></label>
+			<input type="checkbox" id="uid-upper" name="upper" />
+		</div>
+		<div class="tool-actions-row">
+			<button type="button" class="btn btn-primary btn-sm" data-generate>Generate</button>
+		</div>
+		<div class="tool-output" data-gen-output hidden>
+			<div class="tool-output-head">
+				<span data-gen-title>Generated</span>
+				<button type="button" class="btn btn-secondary btn-sm" data-copy-list>Copy all</button>
+			</div>
+			<pre class="uid-list" tabindex="0" aria-label="Generated IDs" data-list></pre>
+		</div>
+	</fieldset>
+
+	<fieldset class="uid-section">
+		<legend class="uid-legend">Inspect a UUID or ULID</legend>
+		<div class="tool-field stacked">
+			<label class="tool-label" for="uid-inspect">UUID or ULID</label>
+			<input
+				class="tool-input uid-wide"
+				id="uid-inspect"
+				name="id"
+				type="text"
+				value={SAMPLE}
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				aria-describedby="uid-inspect-hint uid-inspect-error"
+				aria-invalid="false"
+			/>
+			<span class="tool-hint" id="uid-inspect-hint">With or without hyphens, braces or a urn:uuid: prefix; ULIDs in any case.</span>
+			<p class="tool-error" id="uid-inspect-error"></p>
+		</div>
+		<div class="uid-examples" role="group" aria-label="Examples">
+			{EXAMPLES.map((ex) => (
+				<button type="button" class="btn btn-secondary btn-sm" data-example={ex.value}>{ex.label}</button>
+			))}
+		</div>
+		<div class="tool-result" data-result hidden>
+			<div class="tool-verdict" data-verdict role="status" aria-live="polite"></div>
+			<div class="tool-table-wrap">
+				<table class="tool-table uid-table" data-table aria-label="Decoded fields"></table>
+			</div>
+		</div>
+	</fieldset>
+</div>
+
+<style>
+	.uid-widget { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+	.uid-section { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+	.uid-legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
+	.uid-wide { width: 100%; max-width: 100%; }
+	.uid-widget .tool-actions-row { margin-top: 0; }
+	.uid-widget .tool-output { margin-top: 0; }
+	.uid-widget .tool-output-head .btn { flex: none; }
+	.uid-list { padding: var(--space-4); max-height: 22rem; overflow: auto; }
+	.uid-examples { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+	.uid-examples .btn { max-width: 100%; white-space: normal; text-align: left; }
+	.uid-widget .tool-result { margin-top: 0; }
+	.uid-widget .tool-table-wrap { max-width: 100%; }
+	.uid-table :global(th), .uid-table :global(td) { white-space: normal; vertical-align: top; }
+	.uid-table :global(th[scope='row']) { width: 34%; font-weight: 600; color: var(--text-muted); background: transparent; position: static; }
+	.uid-table :global(td) { font-family: var(--font-mono); overflow-wrap: anywhere; }
+	@media (max-width: 560px) {
+		.uid-table :global(th), .uid-table :global(td) { padding-inline: 8px; }
+	}
+</style>
+
+<script>
+	import { copyText } from '../_shared/copy';
+	import { decodeHashState } from '../_shared/hash-state';
+	import { KINDS, KIND_LABEL, generateBatch, inspectId, parseCount, type Kind, type RandomBytes } from './logic';
+
+	const root = document.querySelector<HTMLElement>('[data-tool-widget]');
+
+	if (root) {
+		const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel) as T;
+		const kindSel = q<HTMLSelectElement>('#uid-kind');
+		const kindHint = q<HTMLElement>('[data-kind-hint]');
+		const count = q<HTMLInputElement>('#uid-count');
+		const countError = q<HTMLElement>('#uid-count-error');
+		const upper = q<HTMLInputElement>('#uid-upper');
+		const upperField = q<HTMLElement>('[data-upper-field]');
+		const genOutput = q<HTMLElement>('[data-gen-output]');
+		const genTitle = q<HTMLElement>('[data-gen-title]');
+		const list = q<HTMLElement>('[data-list]');
+		const idInput = q<HTMLInputElement>('#uid-inspect');
+		const idError = q<HTMLElement>('#uid-inspect-error');
+		const result = q<HTMLElement>('[data-result]');
+		const verdict = q<HTMLElement>('[data-verdict]');
+		const table = q<HTMLTableElement>('[data-table]');
+
+		const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string): HTMLElementTagNameMap[K] => {
+			const node = document.createElement(tag);
+			if (text !== undefined) node.textContent = text;
+			return node;
+		};
+		const emit = (name: string, detail: Record<string, unknown>) => root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+
+		// Randomness: the Web Crypto CSPRNG only. getRandomValues is capped at 65,536 bytes per call.
+		const random: RandomBytes = (n) => crypto.getRandomValues(new Uint8Array(n));
+		const randomUUID = typeof crypto.randomUUID === 'function' ? () => crypto.randomUUID() : undefined;
+
+		const HINTS: Record<Kind, string> = {
+			v7: '48-bit millisecond timestamp, then 74 random bits. Sorts by creation time.',
+			v4: '122 random bits. No order and no timestamp.',
+			ulid: '48-bit millisecond timestamp and 80 random bits, in 26 Crockford base32 characters.',
+		};
+		const kind = (): Kind => ((KINDS as readonly string[]).includes(kindSel.value) ? (kindSel.value as Kind) : 'v7');
+		const shareState = () => ({ kind: kind(), n: count.value.trim(), upper: upper.checked, id: idInput.value.trim() });
+
+		let lastIds: string[] = [];
+
+		const generate = (): boolean => {
+			const k = kind();
+			kindHint.textContent = HINTS[k];
+			upperField.hidden = k === 'ulid';
+			const n = parseCount(count.value);
+			count.setAttribute('aria-invalid', n.ok ? 'false' : 'true');
+			countError.textContent = n.ok ? '' : n.message;
+			if (!n.ok) {
+				genOutput.hidden = true;
+				emit('tool:error', { message: n.message });
+				return false;
+			}
+			lastIds = generateBatch(k, n.value, Date.now(), random, upper.checked, randomUUID);
+			list.textContent = lastIds.join('\n');
+			genTitle.textContent = `${n.value.toLocaleString('en-US')} × ${KIND_LABEL[k]}${k === 'v4' ? '' : ', in creation order'}`;
+			genOutput.hidden = false;
+			const slug = k === 'ulid' ? 'ulid' : `uuid-${k}`;
+			emit('tool:result', { text: lastIds.join('\n') + '\n', filename: `${slug}.txt`, state: shareState(), tone: 'ok' });
+			return true;
+		};
+
+		const renderInspection = (announce: boolean) => {
+			const r = inspectId(idInput.value);
+			if (!r.ok) {
+				const empty = idInput.value.trim() === '';
+				idInput.setAttribute('aria-invalid', empty ? 'false' : 'true');
+				idError.textContent = empty ? '' : r.message;
+				result.hidden = true;
+				table.replaceChildren();
+				verdict.replaceChildren();
+				if (announce && !empty) emit('tool:error', { message: r.message });
+				return;
+			}
+			idInput.setAttribute('aria-invalid', 'false');
+			idError.textContent = '';
+			result.hidden = false;
+			verdict.className = r.standard ? 'tool-verdict is-ok' : 'tool-verdict is-warn';
+			const state = el('span', r.standard ? 'Valid' : 'Non-standard');
+			state.className = 'state';
+			verdict.replaceChildren(state, el('p', r.summary), ...r.notes.map((n) => el('p', n)));
+			const body = el('tbody');
+			for (const f of r.fields) {
+				const tr = el('tr');
+				const th = el('th', f.label);
+				th.setAttribute('scope', 'row');
+				tr.append(th, el('td', f.value));
+				body.append(tr);
+			}
+			table.replaceChildren(body);
+			if (announce) {
+				const text = [r.summary, ...r.notes, '', ...r.fields.map((f) => `${f.label}: ${f.value}`)].join('\n');
+				emit('tool:result', { text, state: shareState(), tone: r.standard ? 'ok' : 'risk' });
+			}
+		};
+
+		q<HTMLButtonElement>('[data-generate]').addEventListener('click', generate);
+		count.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter') {
+				e.preventDefault();
+				generate();
+			}
+		});
+		kindSel.addEventListener('change', generate);
+		upper.addEventListener('change', generate);
+
+		let timer: number | undefined;
+		idInput.addEventListener('input', () => {
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => renderInspection(true), 150);
+		});
+		root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((button) => {
+			button.addEventListener('click', () => {
+				idInput.value = button.dataset.example ?? '';
+				renderInspection(true);
+				idInput.focus();
+			});
+		});
+
+		const copyList = q<HTMLButtonElement>('[data-copy-list]');
+		copyList.addEventListener('click', async () => {
+			const done = await copyText(lastIds.join('\n'));
+			copyList.textContent = done ? 'Copied' : 'Copy failed';
+			window.setTimeout(() => (copyList.textContent = 'Copy all'), 1500);
+		});
+
+		// Share link: each value re-validated on its own; invalid ones are dropped with a notice.
+		let linkNotice = '';
+		const shared = decodeHashState(window.location.hash, ['kind', 'n', 'upper', 'id']);
+		if (shared) {
+			const dropped: string[] = [];
+			if (shared.kind !== undefined) {
+				if ((KINDS as readonly string[]).includes(shared.kind)) kindSel.value = shared.kind;
+				else dropped.push('type');
+			}
+			if (shared.n !== undefined) {
+				if (parseCount(shared.n).ok) count.value = shared.n;
+				else dropped.push('count');
+			}
+			if (shared.upper !== undefined) {
+				if (shared.upper === 'true' || shared.upper === 'false') upper.checked = shared.upper === 'true';
+				else dropped.push('uppercase');
+			}
+			if (shared.id !== undefined) {
+				if (inspectId(shared.id).ok) idInput.value = shared.id;
+				else dropped.push('ID to inspect');
+			}
+			if (dropped.length) linkNotice = `Ignored invalid values from the link: ${dropped.join(', ')}.`;
+		}
+
+		renderInspection(false);
+		generate();
+		if (linkNotice) verdict.append(el('p', linkNotice));
+	}
+</script>
