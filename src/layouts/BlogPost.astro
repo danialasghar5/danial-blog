@@ -11,6 +11,7 @@ import { NAME } from '../consts';
 import { readingTime } from '../utils/reading-time';
 import { getTopic, topicUrl } from '../data/topics';
 import { breadcrumbJsonLd } from '../utils/breadcrumbs';
+import { liveTools, toolHref } from '../utils/tools';
 
 type PostLink = { slug: string; title: string } | null;
 type Heading = { depth: number; slug: string; text: string };
@@ -66,6 +67,11 @@ const related = category
 			.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 			.slice(0, 3)
 	: [];
+
+// Related tools: live tools whose registry entry names this post in
+// relatedPosts (TOOLS_ROADMAP.md §13.3 in reverse). The link lives in the tool
+// entry, never in post frontmatter (§1 rule 13). Nothing renders when empty.
+const tools = id ? (await liveTools()).filter((t) => t.data.relatedPosts.some((p) => p.id === id)) : [];
 
 // Keyword-first SEO title. The brand suffix is added only when the whole title
 // still fits Google's ~60-character display; otherwise it would push the keyword
@@ -143,6 +149,23 @@ const showUpdated =
 		</div>
 
 		<footer class="post-foot">
+			{tools.length > 0 && (
+				<aside class="related-tools" aria-label="Related tools">
+					{/* No id on this heading: heading ids are part of the protected SEO snapshot. */}
+					<h2 class="foot-head">Related tools</h2>
+					<ul class="related-list">
+						{tools.map((t) => (
+							<li>
+								<a class="related-link" href={toolHref(t.id)}>
+									<span class="related-title">{t.data.title}</span>
+									<span class="related-meta">{t.data.description}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</aside>
+			)}
+
 			<ServicesCta category={category} />
 
 			{related.length > 0 && (
@@ -332,6 +355,9 @@ const showUpdated =
 	/* Foot: services note, related posts, previous/next — hairline rows. */
 	.post-foot { margin-top: var(--space-16); display: flex; flex-direction: column; }
 	.related { padding-top: var(--space-8); border-top: 1px solid var(--border); }
+	/* Related tools sit first in the foot; the services note below supplies the hairline. */
+	.related-tools { padding-bottom: var(--space-6); }
+	.related-tools .related-meta { font-size: var(--fs-sm); color: var(--text-muted); line-height: var(--lh-normal); max-width: 60ch; }
 	.foot-head { font-size: var(--fs-sm); font-weight: 600; margin: 0 0 var(--space-2); }
 	.related-list { list-style: none; margin: 0; padding: 0; }
 	.related-link {

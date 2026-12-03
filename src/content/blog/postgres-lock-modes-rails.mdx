@@ -252,7 +252,7 @@ Avoid the session-level `pg_advisory_lock` in pooled code: it survives rollback 
 
 Migrations take table-level locks, and that is where lock modes bite people who never write a locking `SELECT`.
 
-Every `ALTER TABLE ... ADD COLUMN` takes `ACCESS EXCLUSIVE`, the one table lock that also blocks plain `SELECT`s. Adding a column with no default has always been metadata-only, and since Postgres 11 so is one with a non-volatile default. Those finish almost instantly, but still need the lock. A volatile default such as `clock_timestamp()`, or a column type change, additionally rewrites the table while holding it. And even a fast change must queue: behind a long-running query, the waiting `ALTER TABLE` blocks every later query on the table, reads included.
+Every `ALTER TABLE ... ADD COLUMN` takes `ACCESS EXCLUSIVE`, the one table lock that also blocks plain `SELECT`s. Adding a column with no default has always been metadata-only, and since Postgres 11 so is one with a non-volatile default. Those finish almost instantly, but still need the lock. A volatile default such as `clock_timestamp()`, or a column type change, additionally rewrites the table while holding it. And even a fast change must queue: behind a long-running query, the waiting `ALTER TABLE` blocks every later query on the table, reads included. Paste a migration into the [Rails safe migration checker](/tools/rails-safe-migration-checker/) to see the lock each line takes and a safer rewrite where one exists.
 
 The defence is `lock_timeout`, so the migration gives up instead of stalling traffic, and you retry it:
 

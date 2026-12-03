@@ -9,6 +9,7 @@ import FormattedDate from '../../components/FormattedDate.astro';
 import { readingTime } from '../../utils/reading-time';
 import { SITE_TITLE } from '../../consts';
 import { liveTopics, getTopic, topicUrl } from '../../data/topics';
+import { liveTools, toolHref } from '../../utils/tools';
 
 // Rollout gate: only live hubs get a page.
 export async function getStaticPaths() {
@@ -32,6 +33,10 @@ const startHerePost = topic.startHere
 
 // Cross-link only to sibling hubs that are actually published.
 const relatedLive = topic.related.map((s) => getTopic(s)).filter((t) => t?.live);
+
+// Live tools filed under this hub (TOOLS_ROADMAP.md §13.4). Additive: the hub's
+// title, meta, intro and JSON-LD are untouched, and nothing renders when empty.
+const tools = (await liveTools()).filter((t) => t.data.relatedTopic === topic.slug);
 
 const site = Astro.site?.toString() ?? 'https://danialasghar.com/';
 const canonical = new URL(topicUrl(topic.slug), site).toString();
@@ -109,6 +114,22 @@ const jsonLd = {
 		</section>
 	)}
 
+	{tools.length > 0 && (
+		<section class="hub-tools" aria-label="Tools for this topic">
+			<p class="section-eyebrow">Tools for this topic</p>
+			<ul class="tool-list">
+				{tools.map((t) => (
+					<li>
+						<a class="tool-link" href={toolHref(t.id)}>
+							<span class="tool-title">{t.data.title}</span>
+							<span class="tool-desc">{t.data.description}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
+
 	{relatedLive.length > 0 && (
 		<section class="related" aria-label="Related topics">
 			<p class="section-eyebrow">Related topics</p>
@@ -153,6 +174,18 @@ const jsonLd = {
 
 	.hub-list { margin-bottom: var(--space-12); }
 	.hub-list .post-list { border-bottom: 1px solid var(--border); }
+
+	/* Tools: hairline rows like the post list, title then one-line description. */
+	.hub-tools { margin-bottom: var(--space-12); }
+	.tool-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
+	.tool-link {
+		display: flex; flex-direction: column; gap: .2rem;
+		padding: var(--space-4) 0; border-top: 1px solid var(--border);
+		text-decoration: none; color: var(--text);
+	}
+	.tool-title { font-weight: 600; font-size: var(--fs-base); line-height: var(--lh-snug); transition: color .15s ease; }
+	.tool-link:hover .tool-title { color: var(--brand); }
+	.tool-desc { font-size: var(--fs-sm); color: var(--text-muted); line-height: var(--lh-normal); max-width: 60ch; }
 
 	.related-chips { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
 </style>

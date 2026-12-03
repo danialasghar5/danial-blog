@@ -21,11 +21,14 @@ interface Props {
 	// Article fallback (articles with their own TechArticle schema pass none).
 	pubDate?: Date;
 	updatedDate?: Date;
+	// Ask search engines not to index this page (the 404 page only: it is served
+	// with a real 404 status, but a soft-404 copy must never rank either).
+	noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image, type = 'website', suppressArticleSchema = false, ogImageUrl, pubDate, updatedDate } = Astro.props;
+const { title, description, image, type = 'website', suppressArticleSchema = false, ogImageUrl, pubDate, updatedDate, noindex = false } = Astro.props;
 // Post-specific OG image first, then an imported hero, then the branded default.
 const ogImage = ogImageUrl
 	? new URL(ogImageUrl, Astro.site)
@@ -113,6 +116,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 <!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />

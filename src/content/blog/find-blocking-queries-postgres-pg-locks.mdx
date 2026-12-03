@@ -293,7 +293,7 @@ production:
     idle_in_transaction_session_timeout: "60s"
 ```
 
-They apply to every connection that environment opens, migrations and long jobs included, so give those their own limits (a separate config, or `SET LOCAL` inside the transaction that needs longer).
+They apply to every connection that environment opens, migrations and long jobs included, so give those their own limits (a separate config, or `SET LOCAL` inside the transaction that needs longer). The [Postgres timeout config builder](/tools/postgres-timeout-config-builder/) produces one set of these values each for web, jobs and migrations and checks them for conflicts.
 
 ## How this connects to connection-pool exhaustion
 

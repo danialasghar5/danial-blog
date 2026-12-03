@@ -182,6 +182,8 @@ DETAIL:  Process 18321 waits for ShareLock on transaction 4412; blocked by proce
 
 Two statements, two processes, each blocked by the other — and critically, you can see the `WHERE` clauses. Process 18321 is waiting on row `Y`, which 18344 already holds; 18344 is waiting on row `X`, which 18321 already holds. Find the code path behind each statement, and you'll see one locks `X` then `Y` while the other locks `Y` then `X`. That's the cause: **inconsistent lock ordering.** Set `log_lock_waits = on` in `postgresql.conf` to also capture *long waits* before they escalate into deadlocks — an early-warning signal that two code paths are contending.
 
+If you have a report like this from your own log, paste it into the [Postgres deadlock analyzer](/tools/postgres-deadlock-analyzer/) to see the wait cycle and the lock pattern behind it, and use the [lock mode lookup](/tools/postgres-lock-modes/) to check which lock each of the two statements takes.
+
 ## The one rule that prevents most deadlocks
 
 Deadlocks require a *cycle*, and a cycle requires transactions to acquire locks in *different orders*. Remove the inconsistency and you remove the cycle. So the rule is:
