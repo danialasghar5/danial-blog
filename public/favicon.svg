@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Danial Asghar">
-	<style>.d{stroke:#121216}.a{stroke:#B8123A}@media (prefers-color-scheme:dark){.d{stroke:#EDEDF0}.a{stroke:#FF6F8E}}</style>
-	<g fill="none" stroke-width="15" stroke-linecap="round">
-		<circle class="d" cx="36" cy="80" r="21"/>
-		<path class="d" d="M64 22 V101"/>
-		<circle class="a" cx="85.5" cy="80" r="21"/>
-		<path class="a" d="M114 59 V101"/>
-	</g>
+	<!-- The "da" grid ligature: the d's stem is the left edge of the a's bowl. Drawn on an
+	     8-unit grid (1px at 16px), so every edge lands on a pixel. d in ink, a in ruby. -->
+	<style>.d{fill:#121216}.a{fill:#B8123A}@media (prefers-color-scheme:dark){.d{fill:#EDEDF0}.a{fill:#F04A72}}</style>
+	<path class="d" fill-rule="evenodd" d="M56 8h16v112H36A20 20 0 0 1 16 100V68a20 20 0 0 1 20-20h20zM32 64v40h24V64z"/>
+	<path class="a" d="M72 48h20a20 20 0 0 1 20 20v52H72v-16h24V64H72z"/>
 </svg>

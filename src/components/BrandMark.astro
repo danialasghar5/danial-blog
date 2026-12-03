@@ -1,7 +1,9 @@
 ---
-// The brand mark: a "da" ligature. The d's tall stem is also the left edge of
-// the a's bowl, so the two letters lock into one shape. d in ink (follows the
-// theme), a in ruby. public/favicon.svg carries the same geometry.
+// The brand mark: a "da" grid ligature. The d's stem is the left edge of the
+// a's bowl, so the two letters lock into one shape. Filled shapes on an 8-unit
+// grid (1px at 16px) with 3px counters, so the a's counter stays open in a
+// browser tab and in Google's result slot. d in ink (follows the theme), a in
+// ruby. public/favicon.svg carries the same geometry.
 // Decorative (aria-hidden); always paired with the visible "Danial Asghar"
 // wordmark inside a labelled link.
 interface Props {
@@ -20,10 +22,6 @@ const { size = 28, class: className } = Astro.props;
 	focusable="false"
 	style="display:block"
 >
-	<g fill="none" stroke-width="15" stroke-linecap="round">
-		<circle cx="36" cy="80" r="21" stroke="currentColor" />
-		<path d="M64 22 V101" stroke="currentColor" />
-		<circle cx="85.5" cy="80" r="21" stroke="var(--brand)" />
-		<path d="M114 59 V101" stroke="var(--brand)" />
-	</g>
+	<path fill="currentColor" fill-rule="evenodd" d="M56 8h16v112H36A20 20 0 0 1 16 100V68a20 20 0 0 1 20-20h20zM32 64v40h24V64z" />
+	<path fill="var(--brand)" d="M72 48h20a20 20 0 0 1 20 20v52H72v-16h24V64H72z" />
 </svg>
