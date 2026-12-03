@@ -29,7 +29,7 @@ faq:
   - q: 'How do I measure memory per worker?'
     a: 'Under production load, after warm-up, read the resident set size of each worker process (ps -o rss= -p PID, or your APM host metrics) and take the typical value, not the peak of a single boot. Repeat after a few deploys, because gems and caches change the footprint.'
   - q: 'How many database connections does this setup use?'
-    a: 'Each Puma process holds its own pool, sized to at least its thread count. The total is processes times pool size. If Solid Queue runs inside Puma, add its worker threads plus two to each process pool. The connection pool calculator checks that total against Postgres max_connections.'
+    a: 'Each Puma process holds its own pool, sized to at least its thread count. The total is processes times pool size. If you start Solid Queue with the Puma plugin, it forks one worker process per host in its default mode, and that process needs its own pool of worker threads plus two. The connection pool calculator checks that total against Postgres max_connections.'
 ---
 
 ## How it works
@@ -88,7 +88,7 @@ Every Puma process holds its own Active Record pool, so the process count multip
 
 The generated `database.yml` line reads `RAILS_MAX_THREADS`, the same variable that sets Puma's threads, so the pool follows Puma. If Sidekiq or another process reads the same file, it inherits that size too. Give those processes their own variable, as the [pool article](/blog/rails-connection-pool-exhaustion/) recommends.
 
-If Solid Queue runs inside Puma, it shares the process's pool. The calculator adds its worker threads plus two to each process pool, following the same rule as that article. This is an assumption: the model treats Solid Queue as running in every Puma process, which can overcount if it runs in only one.
+If you start Solid Queue with the Puma plugin (`plugin :solid_queue`), it does not run inside the Puma workers. In its default fork mode the supervisor forks a separate worker process on the host, and that process needs its own pool: its worker threads plus two connections for polling and heartbeats, per the Solid Queue README. The calculator adds one such pool per host on top of the Puma pools. Only the non-default `async` mode runs workers in the supervisor's own process.
 
 ## Limitations and assumptions
 

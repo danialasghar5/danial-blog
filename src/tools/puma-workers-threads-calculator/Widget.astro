@@ -51,11 +51,11 @@ const d = DEFAULTS;
 			<p class="tool-error" id="pw-mode-error"></p>
 		</div>
 		<div class="tool-field">
-			<label class="tool-label" for="pw-sq">Solid Queue runs inside Puma<span class="tool-hint">Adds its pool to each process</span></label>
+			<label class="tool-label" for="pw-sq">Solid Queue via the Puma plugin<span class="tool-hint">Adds one forked worker pool per host</span></label>
 			<input type="checkbox" id="pw-sq" name="sq" checked={d.sq} />
 		</div>
 		<div class="tool-field" data-sq-field hidden>
-			<label class="tool-label" for="pw-sqThreads">Solid Queue threads<span class="tool-hint">Its worker threads, per process</span></label>
+			<label class="tool-label" for="pw-sqThreads">Solid Queue threads<span class="tool-hint">Worker threads in that process</span></label>
 			<input class="tool-input" id="pw-sqThreads" name="sqThreads" inputmode="numeric" value={d.sqThreads} aria-describedby="pw-sqThreads-error" />
 			<p class="tool-error" id="pw-sqThreads-error"></p>
 		</div>
@@ -185,7 +185,7 @@ const d = DEFAULTS;
 				cell('Threads per process', formatNumber(c.threads, 0), `Rails default: ${RAILS_DEFAULT_THREADS}`),
 				cell('Capacity', `${formatNumber(c.capacityRps, 1)} req/s`, `limited by ${c.binding === 'both' ? 'threads and CPU' : c.binding}`),
 				cell('Memory used / usable', memText, `${formatNumber(c.memRatio * 100, 0)}% · ${c.memVerdict}`),
-				cell('DB connections', formatNumber(c.dbTotal, 0), `${formatNumber(c.processes, 0)} × pool ${formatNumber(c.poolPerProcess, 0)}`),
+				cell('DB connections', formatNumber(c.dbTotal, 0), `${formatNumber(c.processes, 0)} × pool ${formatNumber(c.poolPerProcess, 0)}${c.sqPool ? ` + ${formatNumber(c.sqPool, 0)} Solid Queue` : ''}`),
 			);
 
 			const snippet = [cfg.puma, '', cfg.database, '', `# Environment: ${cfg.env.join(' ')}`].join('\n');
@@ -195,7 +195,7 @@ const d = DEFAULTS;
 				`Puma: ${c.processes} ${i.mode === 'cluster' ? 'workers' : 'process'} × ${c.threads} threads`,
 				`Capacity: ${formatNumber(c.capacityRps, 1)} req/s (limited by ${c.binding === 'both' ? 'threads and CPU' : c.binding})`,
 				`Memory: ${memText} (${c.memVerdict})`,
-				`DB connections: ${c.dbTotal} (${c.processes} × pool ${c.poolPerProcess})`,
+				`DB connections: ${c.dbTotal} (${c.processes} × pool ${c.poolPerProcess}${c.sqPool ? ` + ${c.sqPool} for the Solid Queue worker` : ''})`,
 				'',
 				snippet,
 			].join('\n');

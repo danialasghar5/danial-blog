@@ -145,6 +145,8 @@ export interface PumaCalc {
 	targetReachable: boolean | undefined;
 	targetMemFits: boolean | undefined;
 	poolPerProcess: number;
+	/** Connections for the forked Solid Queue worker process (0 when off). */
+	sqPool: number;
 	dbTotal: number;
 	state: Verdict;
 	cta: boolean;
@@ -190,8 +192,12 @@ export function calculate(i: PumaInputs): PumaCalc {
 		targetMemFits = targetWorkers * perProcessMB <= usableMB;
 	}
 
-	const poolPerProcess = threads + (i.sq ? i.sqThreads + 2 : 0);
-	const dbTotal = processes * poolPerProcess;
+	// Solid Queue's Puma plugin runs in fork mode by default (its README): the
+	// supervisor forks one separate worker process per host, which holds its own
+	// pool of threads + 2 (polling and heartbeat). It does not share a Puma pool.
+	const poolPerProcess = threads;
+	const sqPool = i.sq ? i.sqThreads + 2 : 0;
+	const dbTotal = processes * poolPerProcess + sqPool;
 
 	const cta = memVerdict === 'Risk' || targetCovered === false;
 	const state: Verdict = cta ? 'Risk' : memVerdict === 'Tight' ? 'Tight' : 'OK';
@@ -216,6 +222,7 @@ export function calculate(i: PumaInputs): PumaCalc {
 		targetReachable,
 		targetMemFits,
 		poolPerProcess,
+		sqPool,
 		dbTotal,
 		state,
 		cta,
@@ -262,13 +269,15 @@ export function renderConfig(i: PumaInputs, c: PumaCalc): { puma: string; databa
 	if (cluster) lines.push('preload_app!');
 	if (i.sq) lines.push('plugin :solid_queue if SOLID_QUEUE_IN_PUMA');
 
-	const extra = i.sq ? ` + ${i.sqThreads + 2}` : '';
 	const db = [
 		'# config/database.yml',
 		'production:',
-		`  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { ${c.threads} }${extra} %>`,
+		`  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { ${c.threads} } %>`,
 	];
-	if (i.sq) db.push(`  # Solid Queue in Puma: ${i.sqThreads} worker threads + 2 for polling and heartbeats.`);
+	if (i.sq) {
+		db.push(`  # The Solid Queue plugin forks its own worker process (fork mode, the default),`);
+		db.push(`  # which needs its own pool of ${i.sqThreads} threads + 2 = ${i.sqThreads + 2} connections per host.`);
+	}
 
 	const env = [];
 	if (cluster) env.push(`WEB_CONCURRENCY=${c.processes}`);

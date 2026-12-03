@@ -123,14 +123,17 @@ test('single mode: one process, CPU binds (20% I/O, 100 ms)', () => {
 	assert.ok(cfg.includes('threads_count = ENV.fetch("RAILS_MAX_THREADS", 2)'));
 });
 
-test('Solid Queue in Puma: pool = threads + sqThreads + 2, per process', () => {
+test('Solid Queue plugin: one forked worker process per host with its own pool (threads + 2)', () => {
+	// Solid Queue README: the Puma plugin runs the supervisor in fork mode by
+	// default, so the worker is a separate process. Puma pools stay at threads.
 	const c = calculate(ok({ cores: '2', sq: true, sqThreads: '3' }));
 	assert.equal(c.threads, 2);
-	assert.equal(c.poolPerProcess, 7); // 2 + 3 + 2
+	assert.equal(c.poolPerProcess, 2); // unchanged by Solid Queue
 	assert.equal(c.processes, 2);
-	assert.equal(c.dbTotal, 14);
+	assert.equal(c.dbTotal, 2 * 2 + (3 + 2)); // 9: two Puma pools + one worker pool
 	const off = calculate(ok({ cores: '2', sq: false, sqThreads: '3' }));
 	assert.equal(off.poolPerProcess, 2);
+	assert.equal(off.dbTotal, 4);
 });
 
 test('renderConfig: cluster snippet and database.yml pool line', () => {
