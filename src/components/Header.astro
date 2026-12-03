@@ -1,15 +1,14 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import BrandMark from './BrandMark.astro';
+import NewsTicker from './NewsTicker.astro';
 import { SITE_TITLE, SOCIALS } from '../consts';
 import { liveTopics, topicUrl } from '../data/topics';
 import { TOOL_GROUPS, groupById } from '../data/tool-groups';
 import { liveTools, toolHref } from '../utils/tools';
 
-import NewsTicker from './NewsTicker.astro';
-
 interface Props {
-  /** Render the Ruby/Rails news ticker above the header bar (homepage). */
+  /** Dock the Ruby/Rails news line into the topic sub-bar's rail track (homepage). */
   ticker?: boolean;
 }
 const { ticker = false } = Astro.props;
@@ -19,8 +18,8 @@ const { pathname } = Astro.url;
 // primary action (the button on the right).
 const navLinks = [
   { href: '/blog/', label: 'Writing', match: ['/blog', '/topics'] },
-  { href: '/projects/', label: 'Projects' },
   { href: '/tools/', label: 'Tools' },
+  { href: '/projects/', label: 'Projects' },
   { href: '/about/', label: 'About' },
 ];
 // Compare without trailing slashes so '/projects/' also lights up on /projects/<slug>/.
@@ -48,11 +47,10 @@ const topicLinks = [
 ];
 ---
 <a href="#main-content" class="skip-link">Skip to content</a>
-{ticker && <NewsTicker />}
 <header class="site-header">
-  <div class="header-inner">
+  <div class="header-inner container">
     <a href="/" class="brand" aria-label={`${SITE_TITLE}, home`}>
-      <BrandMark size={34} />
+      <BrandMark size={32} />
       <span class="brand-name">{SITE_TITLE}</span>
     </a>
 
@@ -106,7 +104,8 @@ const topicLinks = [
     </div>
   </div>
 
-  <!-- Mobile: full-screen sheet under the header bar. -->
+  <!-- Mobile: a sheet hung from the header's bottom edge, so the bar (and its
+       close button) always stays visible above it. -->
   <nav class="nav-mobile" id="mobile-menu" aria-label="Mobile">
     <ul>
       {navLinks.map((l) => (
@@ -117,9 +116,12 @@ const topicLinks = [
             aria-current={isActive(l) ? 'page' : undefined}
           >{l.label}</a>
           {showToolsMenu && l.href === '/tools/' && (
-            <ul class="m-sub" aria-label="Tools">
-              {live.map((t) => <li><a href={toolHref(t.id)}>{t.data.title}</a></li>)}
-            </ul>
+            <details class="m-tools">
+              <summary>All {live.length} tools</summary>
+              <ul class="m-sub" aria-label="Tools">
+                {live.map((t) => <li><a href={toolHref(t.id)}>{t.data.title}</a></li>)}
+              </ul>
+            </details>
           )}
         </li>
       ))}
@@ -128,19 +130,24 @@ const topicLinks = [
   </nav>
 </header>
 {showTopicBar && (
-  <nav class="topic-bar" aria-label="Topics">
-    <div class="topic-inner">
-      <ul>
-        {topicLinks.map((t) => (
-          <li><a href={t.href} class:list={['topic-link', { current: t.current }]} aria-current={t.current ? 'page' : undefined}>{t.label}</a></li>
-        ))}
-      </ul>
-      <a class="topic-rss" href="/rss.xml">
-        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor"><circle cx="3" cy="13" r="2"/><path d="M1 6.5v2.2A6.3 6.3 0 0 1 7.3 15h2.2A8.5 8.5 0 0 0 1 6.5zm0-4.5v2.2A10.8 10.8 0 0 1 11.8 15H14A13 13 0 0 0 1 2z"/></svg>
-        RSS
-      </a>
+  <div class="topic-bar">
+    <div class="topic-inner container grid-12">
+      <nav class="topics feed-track" aria-label="Topics">
+        <ul>
+          {topicLinks.map((t) => (
+            <li><a href={t.href} class:list={['topic-link', { current: t.current }]} aria-current={t.current ? 'page' : undefined}>{t.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class:list={['subbar-rail rail-track', { 'has-news': ticker }]}>
+        {ticker && <NewsTicker />}
+        <a class="topic-rss" href="/rss.xml" aria-label="RSS feed">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor"><circle cx="3" cy="13" r="2"/><path d="M1 6.5v2.2A6.3 6.3 0 0 1 7.3 15h2.2A8.5 8.5 0 0 0 1 6.5zm0-4.5v2.2A10.8 10.8 0 0 1 11.8 15H14A13 13 0 0 0 1 2z"/></svg>
+          <span class="rss-label">RSS</span>
+        </a>
+      </div>
     </div>
-  </nav>
+  </div>
 )}
 
 <style>
@@ -148,7 +155,7 @@ const topicLinks = [
     position: absolute; left: 8px; top: -60px; z-index: 100;
     padding: .5rem .9rem; border-radius: var(--radius-sm);
     background: var(--brand); color: var(--brand-contrast);
-    font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
+    font-size: var(--fs-label); font-weight: 600; text-decoration: none;
     transition: top .15s ease;
   }
   .skip-link:focus { top: 8px; }
@@ -159,20 +166,17 @@ const topicLinks = [
     border-bottom: 1px solid var(--border);
   }
   .header-inner {
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: var(--space-6);
     height: var(--header-h);
     display: flex; align-items: center; gap: var(--space-6);
   }
 
   /* Brand lockup: the "da" ligature mark beside the name in heavy ink. */
   .brand {
-    display: inline-flex; align-items: center; gap: .6rem;
+    display: inline-flex; align-items: center; gap: 10px;
     color: var(--text); text-decoration: none; white-space: nowrap;
     margin-right: auto;
   }
-  .brand-name { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; line-height: 1; }
+  .brand-name { font-weight: 800; font-size: var(--fs-read); letter-spacing: -0.03em; line-height: 1; }
   .brand:hover .brand-name { color: var(--text); }
   .brand :global(svg) { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
   .brand:hover :global(svg) { transform: rotate(-8deg) scale(1.06); }
@@ -194,33 +198,27 @@ const topicLinks = [
   .menu-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
   .tools-menu {
     position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); z-index: 60;
-    width: min(44rem, calc(100vw - 2 * var(--space-6)));
+    width: min(44rem, calc(100vw - 2 * var(--page-margin)));
     border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
     background: var(--bg);
   }
   .tools-menu[hidden] { display: none; }
   .tools-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-6); padding: var(--space-5) var(--space-6); }
-  .tools-col-title {
-    margin: 0 0 var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs);
-    text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint);
-  }
-  .tools-menu ul { display: grid; gap: var(--space-2); }
-  .tools-menu ul a { font-size: var(--fs-sm); font-weight: 500; color: var(--text); text-decoration: none; }
+  .tools-col-title { margin: 0 0 var(--space-2); font-size: var(--fs-label); font-weight: 700; color: var(--text); }
+  .tools-menu ul { display: grid; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+  .tools-menu ul a { display: inline-block; padding-block: 4px; font-size: var(--fs-label); font-weight: 500; color: var(--text-muted); text-decoration: none; }
   .tools-menu ul a:hover { color: var(--brand); }
   .tools-foot {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6);
     padding: var(--space-3) var(--space-6); border-top: 1px solid var(--border);
-    font-size: var(--fs-xs); color: var(--text-faint);
+    font-size: var(--fs-meta); color: var(--text-faint);
   }
   .tools-foot a { font-weight: 600; color: var(--brand); text-decoration: none; }
-  .m-sub { padding-left: var(--space-4) !important; margin: 0 0 var(--space-2) !important; border-left: 1px solid var(--border); }
-  .m-sub a { display: block; padding: var(--space-2) 0; font-size: var(--fs-sm); color: var(--text-muted); text-decoration: none; }
-  .m-sub a:hover { color: var(--brand); }
   @media (prefers-reduced-motion: reduce) { .menu-toggle svg { transition: none; } }
   .nav-link {
     position: relative; display: inline-flex; align-items: center;
     height: var(--header-h);
-    color: var(--text); font-size: var(--fs-base); font-weight: 500;
+    color: var(--text); font-size: var(--fs-ui); font-weight: 500;
     text-decoration: none; transition: color .15s ease;
   }
   .nav-link:hover { color: var(--brand); }
@@ -230,34 +228,48 @@ const topicLinks = [
     height: 2px; background: var(--brand);
   }
 
-  /* Topic bar */
+  /* Topic sub-bar: topics in the feed track, the news line (homepage) and RSS
+     in the rail track. Fixed height, so nothing it loads later can shift the page. */
   .topic-bar { border-bottom: 1px solid var(--border); background: var(--bg); }
-  .topic-inner {
-    max-width: var(--container); margin-inline: auto; padding-inline: var(--space-6);
-    display: flex; align-items: center; gap: var(--space-6);
-    min-height: 44px;
-  }
-  .topic-bar ul {
+  .topic-inner { height: var(--subbar-h); align-items: center; }
+  .topics { min-width: 0; }
+  .topics ul {
     display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0;
-    overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0;
+    overflow-x: auto; scrollbar-width: none; min-width: 0;
     /* Fade the trailing edge so a clipped topic reads as scrollable. */
     -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
     mask-image: linear-gradient(to right, #000 85%, transparent);
   }
-  @media (min-width: 900px) { .topic-bar ul { -webkit-mask-image: none; mask-image: none; } }
-  .topic-bar ul::-webkit-scrollbar { display: none; }
+  @media (min-width: 1000px) { .topics ul { -webkit-mask-image: none; mask-image: none; } }
+  .topics ul::-webkit-scrollbar { display: none; }
   .topic-link {
-    display: inline-flex; align-items: center; min-height: 44px;
-    color: var(--text-faint); font-size: var(--fs-sm); font-weight: 500; white-space: nowrap;
+    display: inline-flex; align-items: center; height: var(--subbar-h);
+    color: var(--text-faint); font-size: var(--fs-label); font-weight: 500; white-space: nowrap;
     text-decoration: none;
   }
   .topic-link:hover, .topic-link.current { color: var(--text); }
   .topic-link.current { font-weight: 600; }
+  .subbar-rail {
+    display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2);
+    height: var(--subbar-h);
+  }
+  @media (min-width: 1000px) {
+    /* The hairline between the tracks sits in the middle of the column gap. */
+    .subbar-rail.has-news { border-left: 1px solid var(--border); padding-left: var(--space-4); margin-left: calc(-1 * var(--col-gap) / 2); }
+  }
   .topic-rss {
-    display: inline-flex; align-items: center; gap: .35rem; min-height: 44px;
-    color: var(--text-faint); font-size: var(--fs-sm); font-weight: 500; text-decoration: none; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    min-height: var(--subbar-h); min-width: 28px; flex: none;
+    color: var(--text-faint); font-size: var(--fs-label); font-weight: 500; text-decoration: none; white-space: nowrap;
   }
   .topic-rss:hover { color: var(--brand); }
+  .has-news .rss-label { display: none; }
+  @media (max-width: 999px) {
+    /* Below the 12-column grid the news lives in the rail (NewsList); RSS joins the topic row. */
+    .topic-inner { display: flex; gap: var(--space-4); }
+    .topics { flex: 1; }
+    .subbar-rail :global(.news-line) { display: none; }
+  }
 
   /* Actions */
   .actions { display: flex; align-items: center; gap: var(--space-1); }
@@ -278,34 +290,48 @@ const topicLinks = [
   .menu-btn:hover { background: var(--bg-subtle); }
   .menu-btn .i-close { display: none; }
 
-  /* Mobile sheet */
+  /* Mobile sheet: absolute under the sticky bar, never over it. */
   .nav-mobile {
     display: none;
-    position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 49;
+    height: calc(100dvh - var(--header-h));
     background: var(--bg);
-    padding: var(--space-4) var(--space-6) var(--space-10);
+    padding: var(--space-2) var(--page-margin) var(--space-10);
     overflow-y: auto;
-    flex-direction: column; gap: var(--space-8);
+    flex-direction: column; gap: var(--space-6);
   }
   .nav-mobile ul { list-style: none; margin: 0; padding: 0; }
-  .nav-mobile li { border-bottom: 1px solid var(--border); }
+  .nav-mobile > ul > li { border-bottom: 1px solid var(--border); }
   .m-link {
     display: block; padding: var(--space-4) 0;
-    font-size: var(--fs-2xl); font-weight: 800; letter-spacing: var(--tracking-tight);
+    font-size: var(--fs-title); font-weight: 800; letter-spacing: var(--tracking-tight);
     color: var(--text); text-decoration: none;
   }
   .m-link.active { color: var(--brand); }
-  .m-cta { justify-content: center; padding-block: .9rem; font-size: var(--fs-base); }
+  .m-tools { margin: calc(-1 * var(--space-2)) 0 var(--space-3); }
+  .m-tools summary {
+    display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; list-style: none;
+    min-height: 32px; font-size: var(--fs-label); font-weight: 600; color: var(--text-muted);
+  }
+  .m-tools summary::-webkit-details-marker { display: none; }
+  .m-tools summary::after {
+    content: ''; width: 6px; height: 6px;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px); transition: transform .15s ease;
+  }
+  .m-tools[open] summary::after { transform: rotate(-135deg) translate(-2px, -1px); }
+  .m-sub { padding-left: var(--space-4); margin: var(--space-2) 0 0; border-left: 1px solid var(--border); }
+  .m-sub a { display: block; padding: var(--space-2) 0; font-size: var(--fs-label); color: var(--text-muted); text-decoration: none; }
+  .m-sub a:hover { color: var(--brand); }
+  .m-cta { justify-content: center; height: 48px; font-size: var(--fs-ui); }
 
-  /* Narrow phones (≤360px): brand + three 44px buttons overflow 320px. Tighten
-     spacing and drop the GitHub icon here; it stays in the footer. */
+  /* Narrow phones (≤360px): tighten the bar so the brand and two buttons fit 320px. */
   @media (max-width: 360px) {
     .header-inner { padding-inline: var(--space-4); gap: var(--space-3); }
-    .brand-name { font-size: 1.125rem; }
-    .actions a.icon-btn { display: none; }
+    .brand-name { font-size: var(--fs-ui); }
   }
-  @media (max-width: 780px) {
-    .nav-desktop, .header-cta { display: none; }
+  @media (max-width: 999px) {
+    .nav-desktop, .header-cta, .actions .icon-btn { display: none; }
     .menu-btn { display: inline-flex; }
     .site-header.is-open .nav-mobile { display: flex; }
     .site-header.is-open .menu-btn .i-open { display: none; }
@@ -329,7 +355,7 @@ const topicLinks = [
     if (e.key === 'Escape' && header?.classList.contains('is-open')) { setOpen(false); btn?.focus(); }
   });
   // Leaving the mobile breakpoint with the sheet open must not leave the page locked.
-  matchMedia('(min-width: 781px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  matchMedia('(min-width: 1000px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 
   // Tools dropdown: a disclosure button next to the "Tools" link. Click/Enter
   // toggles; Escape closes and returns focus; clicking or tabbing out closes.
