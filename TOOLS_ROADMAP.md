@@ -46,7 +46,7 @@
 | — | Strategy and roadmap (this document) | ✅ Written | `docs/tools-roadmap` | Strategy approved 2026-11-26 |
 | 0 | Prep: merge redesign, baseline data, keyword validation | 🔄 Mostly done: redesign merged (D1, D2), SEO baseline, security:check (S0-2), npm audit clean (S0-3), site-wide headers + enforced CSP live (S0-4), header overflow fix. Open: S0-1 and S0-8 (owner), S0-5 CI, S0-6 Dependabot, S0-7 JSON-LD helper migration, D3, D4 | `chore/seo-baseline` | — |
 | 1 | Foundation and first five tools | ✅ Done: foundation + 5 tools live, discovery hub, Tools dropdown, Postgres group page; all audited against §10.8 | `feat/tools-wave1` → `main` | Owner: "if all fixed and done, push" (2026-11-26) |
-| 2 | Signature depth and first utilities | 🔄 **Batch A done** (2026-11-30): #11 and #17 re-audited and set live; #3, #4, #12 built, audited against §10.8 and set live; `/tools/jobs/` group page live; tool chains wired; layout result-listener bug fixed (DEC-44). Awaiting owner review and merge. Remaining Wave 2: #10, #24, #28, #34, #35 | `feat/tools-phase2a` | — |
+| 2 | Signature depth and first utilities | ✅ **Done** (2026-12-03). Batch A (2026-11-30): #11, #17 live; #3, #4, #12 built and live; `/tools/jobs/`; layout listener fix (DEC-44). Batch B (2026-12-03): #10 migrated to the shared layout at the same URL with PgBouncer/hosts/Solid Queue (DEC-49); #24, #28, #34, #35 live, utilities with newsletter only (DEC-40); `/tools/time/`; #17 Solid Queue model corrected (DEC-50). All 10 Wave 2 tools live: 16 tools total. Month-3 review still due (§16) | `feat/tools-phase2a`, `release/phase2b-seo` → `main` | Owner: "post directly" (2026-12-02) |
 | 3 | AI, Rails runtime and the utilities batch | ⏳ Not started | — | — |
 | 4 | Long tail | ⏳ Not started | — | — |
 
@@ -449,7 +449,7 @@ never the core.
 | 7 | Unique-job lock TTL calculator | `unique-job-lock-ttl-calculator` | signature | jobs | ✅ | L | L | S | M | Leads | 4 | planned |
 | 8 | Postgres deadlock log analyzer | `postgres-deadlock-analyzer` | signature | postgres | ✅ | M | L | M | H | Leads | **1** | **live** |
 | 9 | Postgres lock mode lookup | `postgres-lock-modes` | signature | postgres | ✅ | M | M | S | H | Leads | **1** | **live** |
-| 10 | Connection pool calculator v2 | `connection-pool-calculator` *(existing)* | signature | postgres | ✅ | M | L | S | H | Leads | 2 | live (v1) |
+| 10 | Connection pool calculator v2 | `connection-pool-calculator` *(existing)* | signature | postgres | ✅ | M | L | S | H | Leads | 2 | **live (v2)** |
 | 11 | Safe migration checker | `rails-safe-migration-checker` | signature | postgres | ✅ | M | M | M | H | Leads | 2 | **live** |
 | 12 | Postgres timeout builder | `postgres-timeout-config-builder` | signature | postgres | ✅ | M | L | S | M | Leads | 2 | **live** |
 | 13 | Blocking query finder | `postgres-blocking-query-finder` | signature | postgres | ✅ | M | M | S | M | Leads | 3 | planned |
@@ -463,18 +463,18 @@ never the core.
 | 21 | LLM cost estimator | `llm-api-cost-calculator` | signature | ai | ✅ | H | H | S | M | Both | 3 | planned |
 | 22 | LLM rate limit vs worker concurrency planner | `llm-rate-limit-concurrency-planner` | signature | ai | ✅ | M | L | S | H | Leads | 3 | planned |
 | 23 | Context window fit checker | `llm-context-window-checker` | signature | ai | ◐ | M | M | M | M | Ads | 4 | planned |
-| 24 | JSON formatter & validator (+ Ruby hash) | `json-formatter` | utility | data | ✅ | H | H | S | M | Ads | 2 | planned |
+| 24 | JSON formatter & validator (+ Ruby hash) | `json-formatter` | utility | data | ✅ | H | H | S | M | Ads | 2 | **live** |
 | 25 | JSON ↔ YAML converter | `json-yaml-converter` | utility | data | ◐ | H | H | S | M | Ads | 3 | planned |
 | 26 | JSON → Ruby Struct / `Data.define` | `json-to-ruby-class` | utility | data | ✅ | L | L | S | H | Both | 3 | planned |
 | 27 | CSV ↔ JSON converter | `csv-json-converter` | utility | data | ✅ | H | H | S | L | Ads | 4 | planned |
-| 28 | JWT decoder + HS256 verify | `jwt-decoder` | utility | encoding | ✅ | H | H | S | M | Ads | 2 | planned |
+| 28 | JWT decoder + HS256 verify | `jwt-decoder` | utility | encoding | ✅ | H | H | S | M | Ads | 2 | **live** |
 | 29 | Webhook signature verifier | `webhook-signature-verifier` | utility | encoding | ✅ | M | L | S | H | Both | 3 | planned |
 | 30 | Hash / HMAC generator | `hash-hmac-generator` | utility | encoding | ✅ | H | H | S | L | Ads | 4 | planned |
 | 31 | Base64 / URL encode-decode | `base64-url-encoder` | utility | encoding | ✅ | H | H | S | L | Ads | 4 | planned |
 | 32 | CSP header builder | `csp-header-builder` | utility | encoding | ✅ | M | M | M | M | Both | 4 | planned |
 | 33 | Cron explainer + `recurring.yml` | `cron-expression-explainer` | utility | time | ✅ | H | H | S | H | Both | **1** | **live** |
-| 34 | Unix timestamp converter | `unix-timestamp-converter` | utility | time | ✅ | H | H | S | M | Ads | 2 | planned |
-| 35 | UUID v4/v7 & ULID generator | `uuid-ulid-generator` | utility | time | ✅ | H | H | S | M | Ads | 2 | planned |
+| 34 | Unix timestamp converter | `unix-timestamp-converter` | utility | time | ✅ | H | H | S | M | Ads | 2 | **live** |
+| 35 | UUID v4/v7 & ULID generator | `uuid-ulid-generator` | utility | time | ✅ | H | H | S | M | Ads | 2 | **live** |
 | 36 | ISO 8601 duration ↔ ActiveSupport::Duration | `iso8601-duration-converter` | utility | time | ✅ | L | L | S | M | Ads | 4 | planned |
 | 37 | Regex tester (Ruby differences flagged) | `ruby-regex-tester` | utility | code | ✅ | H | H | M | M | Ads | 3 | planned |
 | 38 | SQL formatter (Postgres) | `sql-formatter` | utility | code | ◐ | H | H | S | M | Ads | 3 | planned |
@@ -2478,6 +2478,11 @@ starts.**
 | DEC-46 | 2026-11-30 | #12 timeout builder: suggestions come from stated rules (web `statement_timeout` ≈ half the request deadline if ≥ 3 × p99; each `lock_timeout` ≈ ¼ of its `statement_timeout`; web idle-in-transaction = deadline; web `transaction_timeout` = 2 × deadline, PG 17+ only; jobs `statement_timeout` = 3 × job p99; migrations `statement_timeout` 0 and `lock_timeout` ≤ the web one), shown beside each field and applied only on request; checks run on the values shipped. `database.yml` reads `PG_*` env vars per process type. CTA when any check is a "Fix" (risk) | Phase 2A |
 | DEC-47 | 2026-11-30 | Share links on the new tools (and #17) validate each value on its own, drop invalid ones and show "Ignored invalid values from the link: …" (§12.6). #11 now re-validates its shared counts before showing them | Phase 2A |
 | DEC-48 | 2026-11-30 | #11 and #17 `pubDate` set to their go-live date (2026-11-30); they were never public before. Still no per-tool OG cards (DEC-34); `public/og/` untouched | Phase 2A |
+| DEC-49 | 2026-12-03 | #10 pool calculator v2 served by the shared route at the unchanged URL. Protected-page changes, pre-approved by DEC-39: title "Sidekiq Connection Pool Calculator — Fix Pool Exhaustion" → "Rails Connection Pool Calculator — Puma & Sidekiq Pool Size" (59); description refined (146 chars, keeps "Rails connection pool calculator" and "Puma and Sidekiq"); JSON-LD SoftwareApplication → WebApplication; breadcrumb gains "Postgres & ActiveRecord"; heading ids added (v1 had none); sitemap lastmod now set (the `pageDates.delete` exception removed). H1, canonical and og:image unchanged; v1 FAQ Q&As kept verbatim. Parity test: 6,720 v1 input combinations give identical pool sizes and verdicts | Phase 2B |
+| DEC-50 | 2026-12-03 | Solid Queue connection model: the Puma plugin forks a separate worker process by default (Solid Queue README, "Fork vs. async mode"), so it needs its own pool of threads + 2 and does not add to Puma pools. #10 modelled this correctly; #17 was corrected to match | Phase 2B audit |
+| DEC-51 | 2026-12-03 | PgBouncer facts used by #10, from pgbouncer.org config.html/features.html: `default_pool_size` 20, `max_client_conn` 100, `max_prepared_statements` 200 by default from 1.24 (prepared-statement support added in 1.21); transaction mode does not support SET, LISTEN, WITH HOLD cursors, PREPARE/LOAD or session advisory locks. Postgres `superuser_reserved_connections` defaults to 3; `reserved_connections` exists from PG 16 | Phase 2B |
+| DEC-52 | 2026-12-03 | Secrets in utilities: the JWT decoder is `shareable: false`; tokens and secrets never enter the URL hash, the copy text or storage; the secret field is `type="password"` with a show toggle, `autocomplete="off"` and password-manager opt-outs, cleared on `pagehide`. RS256 is decoded but not verified, stated on the page | Phase 2B |
+| DEC-53 | 2026-12-03 | AdSense readiness without ads (rule 14): the live privacy policy describes only what the site does today (no ad cookies); the AdSense third-party-vendor disclosure is drafted at `docs/privacy-adsense-addendum.md` for the Phase 3 gate. `/terms/` added (engineering advisory disclaimer; governing law omitted rather than invented). `scripts/seo-audit.mjs` (`npm run seo:audit`) checks titles, descriptions, duplicates, canonicals, dead links, orphans, schema vs visible content. The 404 page is `noindex`. Protected-page title/description changes are proposals only: `docs/seo-ctr-proposals.md` (14 rows), owner approves per line. Related-tools blocks on hubs and posts and in-body tool callouts implement §13 (D6 resolved by the owner's SEO brief) | SEO audit |
 
 *Add a row for each new decision: analytics method, the ads gate, library choices with their licences.*
 
@@ -2524,7 +2529,7 @@ starts.**
 | D3 | Supported versions: Sidekiq (6.x? 7.x, 8.x), Rails (7.1–8.x), Postgres (13–17?) | Phase 1 tool specs | Owner |
 | D4 | Search Console access or exports for the baseline and the keyword check | Phase 0 exit | Owner |
 | D5 | Lead measurement method: mailto subject tagging (recommended) vs referrer check | Phase 1 CTA wiring | Owner |
-| D6 | Approval of body edits: article callouts (§13.2), the privacy "Developer tools" section (§11.2), the services "tools I use" block (§13.5), the homepage tools strip (§13.7) | Parts of Phase 1 | Owner |
+| D6 | ~~Body edits~~ **Resolved 2026-12-03** by the owner's SEO brief: topic-hub tool blocks, related-tools asides and in-body callouts shipped (DEC-53). Still unbuilt: the homepage tools strip and the services "tools I use" block (both in the design blueprint) | — | Done |
 | D7 | Whether the hub's title and meta description may change (currently "Developer Tools — Rails & Background Jobs") | Phase 1 hub rewrite | Owner |
 | D8 | Licence for tool code if the repo is ever made public | Not blocking | Owner |
 | D9 | Final AdSense traffic threshold | Phase 3 gate | Owner |
@@ -2534,6 +2539,7 @@ starts.**
 | D13 | Signed commits: set up an SSH signing key locally so agent commits can be signed, then require them | S0-8 | Owner |
 | D14 | ~~Per-tool share cards~~ **Resolved by DEC-38** (cards rendered with the site's own fonts via local Chrome; no download) | — | Done |
 | D15 | Not built yet (waiting on D6): article callouts, topic-hub "Tools for this topic" block, homepage tools strip, services "tools I use" block, privacy "Developer tools" section | Phase 1 cross-promotion | Owner |
+| D16 | **About page placeholders:** `src/pages/about.astro` still has an `EDIT ME` comment and placeholder employers ("SaaS Product Company", "Early-Stage Startup", 2018–2022) in the experience timeline. An AdSense reviewer will read this as fake. Replace with real employers or remove the section; nothing can be invented | AdSense application (§15.4) | Owner |
 
 **Repository state (do not disturb), updated 2026-11-26 after Phase 1:**
 - `main` = `origin/main` includes the redesign, Phase 0 security work and all of Phase 1.
