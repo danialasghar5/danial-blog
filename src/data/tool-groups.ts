@@ -59,7 +59,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
 		menuColumn: 'Developer utilities',
 		order: 7,
 		description:
-			'Time and ID tools for backend developers: read cron schedules, convert Unix timestamps across units and zones, and generate or decode UUIDs and ULIDs. Runs in your browser.',
+			'Time and ID tools for developers: read cron schedules, convert Unix timestamps across zones, and generate or decode UUIDs and ULIDs. Runs in your browser.',
 		intro: [
 			'Time bugs hide in units and zones. Sidekiq 7 stores enqueued_at in float seconds and Sidekiq 8 in milliseconds, a log prints UTC while the dashboard shows local time, and a cron line set for 5 AM runs at a different hour once the clocks change. IDs carry time too: a UUIDv7 or a ULID records the millisecond it was made.',
 			'These tools start from the value in front of you: a cron expression, an epoch number, an ISO 8601 date, a UUID or a ULID. They show when it runs, which instant it is in any time zone, and what an ID encodes, with the Ruby or Rails code to match. Everything runs in this tab; nothing you enter is sent anywhere.',
