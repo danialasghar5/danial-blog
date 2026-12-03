@@ -64,10 +64,10 @@ const { variant = 'band' } = Astro.props;
 	}
 	@media (min-width: 820px) { .nl-inner { grid-template-columns: 1fr 1fr; } }
 
-	.nl-title { font-size: var(--fs-xl); font-weight: 800; margin: 0 0 var(--space-2); letter-spacing: var(--tracking-tight); }
+	.nl-title { font-size: var(--fs-title-sm); font-weight: 800; margin: 0 0 var(--space-2); letter-spacing: var(--tracking-tight); }
 	.nl-blurb {
 		font-family: var(--font-prose);
-		color: var(--text-muted); font-size: var(--fs-base); line-height: var(--lh-normal);
+		color: var(--text-muted); font-size: var(--fs-ui); line-height: var(--lh-normal);
 		margin: 0; max-width: 46ch;
 	}
 
@@ -75,10 +75,10 @@ const { variant = 'band' } = Astro.props;
 	.nl-field { display: flex; gap: .5rem; flex-wrap: wrap; }
 	.nl-field input[type="email"] {
 		flex: 1 1 220px; min-width: 0;
-		font-family: var(--font-sans); font-size: var(--fs-base); color: var(--text);
+		font-family: var(--font-sans); font-size: var(--fs-ui); color: var(--text);
 		padding: 10px 14px;
 		background: var(--card-bg);
-		border: 1px solid var(--border-strong); border-radius: var(--radius);
+		border: 1px solid var(--border-input); border-radius: var(--radius);
 		transition: border-color .15s ease, box-shadow .15s ease;
 	}
 	.nl-field input::placeholder { color: var(--text-faint); }
@@ -93,7 +93,7 @@ const { variant = 'band' } = Astro.props;
 	.nl-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 	.nl-status {
-		font-size: var(--fs-sm); line-height: var(--lh-snug);
+		font-size: var(--fs-label); line-height: var(--lh-snug);
 		color: var(--text-muted); margin: var(--space-4) 0 0; min-height: 1.25em;
 	}
 	.nl-status.is-ok { color: var(--brand); font-weight: 500; }
@@ -110,7 +110,7 @@ const { variant = 'band' } = Astro.props;
 	.is-panel .nl-submit { width: 100%; background: transparent; color: var(--brand) !important; border-color: var(--brand); }
 	.is-panel .nl-submit:hover { background: var(--brand-soft); }
 	.is-panel .nl-fallback { flex-direction: column; align-items: stretch; gap: var(--space-3); }
-	.nl-note { font-size: var(--fs-sm); color: var(--text-faint); }
+	.nl-note { font-size: var(--fs-label); color: var(--text-faint); }
 </style>
 
 <script>

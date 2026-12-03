@@ -76,28 +76,28 @@ const meta = [role, timeframe].filter(Boolean);
 
 	.back {
 		display: inline-block; margin-bottom: var(--space-10);
-		font-size: var(--fs-sm); color: var(--text-muted); text-decoration: none;
+		font-size: var(--fs-label); color: var(--text-muted); text-decoration: none;
 	}
 	.back:hover { color: var(--text); }
 
 	.cs-header { margin-bottom: var(--space-10); }
 	.cs-title {
-		font-size: var(--fs-4xl); font-weight: 700;
+		font-size: var(--fs-display); font-weight: 700;
 		letter-spacing: var(--tracking-tighter); line-height: var(--lh-tight);
 		margin: 0 0 var(--space-5);
 	}
 	.cs-problem {
 		font-family: var(--font-prose);
-		font-size: var(--fs-xl); line-height: var(--lh-normal); color: var(--text-muted);
+		font-size: var(--fs-title-sm); line-height: var(--lh-normal); color: var(--text-muted);
 		margin: 0 0 var(--space-6);
 	}
 	.cs-meta, .cs-tech {
 		display: flex; flex-wrap: wrap; gap: .25rem .5rem;
-		margin: 0 0 var(--space-2); font-size: var(--fs-sm); color: var(--text-faint);
+		margin: 0 0 var(--space-2); font-size: var(--fs-label); color: var(--text-faint);
 	}
 	.cs-tech { display: block; color: var(--text-muted); }
 	.cs-tech .label { color: var(--text-faint); margin-right: .35rem; }
-	.cs-links { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: var(--space-4) 0 0; font-size: var(--fs-sm); font-weight: 600; }
+	.cs-links { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: var(--space-4) 0 0; font-size: var(--fs-label); font-weight: 600; }
 	.cs-links a { color: var(--brand); text-decoration: none; }
 	.cs-links a:hover { color: var(--brand-hover); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -108,17 +108,17 @@ const meta = [role, timeframe].filter(Boolean);
 		border-block: 1px solid var(--border);
 	}
 	.cs-metrics li { display: flex; flex-direction: column; gap: .15rem; }
-	.m-value { font-size: var(--fs-2xl); font-weight: 600; letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
-	.m-label { font-size: var(--fs-sm); color: var(--text-muted); }
+	.m-value { font-size: var(--fs-title); font-weight: 600; letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
+	.m-label { font-size: var(--fs-label); color: var(--text-muted); }
 
 	/* Highlights: a short list between hairlines. */
 	.cs-highlights { margin-bottom: var(--space-12); padding-block: var(--space-6); border-block: 1px solid var(--border); }
-	.cs-highlights h2 { font-size: var(--fs-sm); font-weight: 600; margin: 0 0 var(--space-3); }
+	.cs-highlights h2 { font-size: var(--fs-label); font-weight: 600; margin: 0 0 var(--space-3); }
 	.cs-highlights ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .5rem; }
-	.cs-highlights li { color: var(--text); font-size: var(--fs-sm); line-height: var(--lh-normal); }
+	.cs-highlights li { color: var(--text); font-size: var(--fs-label); line-height: var(--lh-normal); }
 	.cs-highlights li::marker { color: var(--text-faint); }
 
 	@media (max-width: 560px) {
-		.cs-problem { font-size: var(--fs-lg); }
+		.cs-problem { font-size: var(--fs-read); }
 	}
 </style>

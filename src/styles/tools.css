@@ -13,7 +13,7 @@
 .tool-meta {
 	display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);
 	margin: var(--space-4) 0 var(--space-10);
-	font-size: var(--fs-xs); color: var(--text-faint);
+	font-size: var(--fs-meta); color: var(--text-faint);
 }
 .tool-badge {
 	display: inline-flex; align-items: center; gap: .4em;
@@ -35,7 +35,7 @@ a.tool-badge:hover { border-color: var(--text-faint); color: var(--text); }
 	padding: var(--space-2) var(--space-5);
 	border-bottom: 1px solid var(--border);
 	background: var(--bg-subtle);
-	font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-faint);
+	font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-faint);
 	text-transform: uppercase; letter-spacing: .06em;
 }
 .tool-faceplate .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); margin-right: .55em; vertical-align: .05em; }
@@ -55,23 +55,23 @@ a.tool-badge:hover { border-color: var(--text-faint); color: var(--text); }
 .tool-field.stacked { display: block; }
 .tool-field[hidden], .tool-result[hidden] { display: none; }
 .tool-field.stacked .tool-label { display: block; margin-bottom: var(--space-2); }
-.tool-label { font-size: var(--fs-sm); color: var(--text-muted); }
-.tool-hint { display: block; font-size: var(--fs-xs); color: var(--text-faint); margin-top: 2px; }
+.tool-label { font-size: var(--fs-label); color: var(--text-muted); }
+.tool-hint { display: block; font-size: var(--fs-meta); color: var(--text-faint); margin-top: 2px; }
 .tool-input, .tool-select, .tool-textarea {
-	font-family: var(--font-mono); font-size: var(--fs-base); color: var(--text);
+	font-family: var(--font-mono); font-size: var(--fs-ui); color: var(--text);
 	font-variant-numeric: tabular-nums;
 	padding: 7px 10px;
 	background: var(--bg);
-	border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+	border: 1px solid var(--border-input); border-radius: var(--radius-sm);
 	transition: border-color .15s ease, box-shadow .15s ease;
 }
 .tool-input { width: 8rem; text-align: right; }
 .tool-input.wide { width: min(100%, 22rem); text-align: left; }
-.tool-select { font-family: var(--font-sans); font-size: var(--fs-sm); padding-right: 28px; max-width: 100%; }
+.tool-select { font-family: var(--font-sans); font-size: var(--fs-label); padding-right: 28px; max-width: 100%; }
 .tool-field.stacked .tool-select, .tool-field.stacked .tool-input { width: 100%; text-align: left; }
 .tool-textarea {
 	display: block; width: 100%; min-height: 12rem; resize: vertical;
-	font-size: var(--fs-xs); line-height: 1.55; white-space: pre; overflow-wrap: normal; overflow-x: auto;
+	font-size: var(--fs-meta); line-height: 1.55; white-space: pre; overflow-wrap: normal; overflow-x: auto;
 	border-radius: var(--radius);
 }
 .tool-input:hover, .tool-select:hover, .tool-textarea:hover { border-color: var(--text-faint); }
@@ -79,7 +79,7 @@ a.tool-badge:hover { border-color: var(--text-faint); color: var(--text); }
 	outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-ring);
 }
 .tool-input[aria-invalid='true'], .tool-select[aria-invalid='true'], .tool-textarea[aria-invalid='true'] { border-color: var(--dg-hazard); }
-.tool-error { flex-basis: 100%; margin: 2px 0 0; font-size: var(--fs-xs); color: var(--dg-hazard); }
+.tool-error { flex-basis: 100%; margin: 2px 0 0; font-size: var(--fs-meta); color: var(--dg-hazard); }
 .tool-error:empty { display: none; }
 .tool-actions-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
 
@@ -89,7 +89,7 @@ a.tool-badge:hover { border-color: var(--text-faint); color: var(--text); }
 .tool-verdict {
 	padding: var(--space-4) var(--space-5); border-radius: var(--radius);
 	border: 1px solid var(--border); background: var(--bg-subtle);
-	font-size: var(--fs-sm); line-height: var(--lh-normal); color: var(--text);
+	font-size: var(--fs-label); line-height: var(--lh-normal); color: var(--text);
 }
 .tool-verdict.is-ok { background: var(--dg-accent-fill); border-color: var(--dg-accent); }
 .tool-verdict.is-risk, .tool-verdict.is-warn { background: var(--dg-hazard-fill); border-color: var(--dg-hazard); }
@@ -113,35 +113,35 @@ a.tool-badge:hover { border-color: var(--text-faint); color: var(--text); }
 /* Metric readouts: label over a mono figure. */
 .tool-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px; margin-top: var(--space-5); background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .tool-metric { padding: var(--space-3) var(--space-4); background: var(--card-bg); }
-.tool-metric dt { font-size: var(--fs-xs); color: var(--text-faint); }
-.tool-metric dd { margin: 2px 0 0; font-family: var(--font-mono); font-size: var(--fs-lg); font-variant-numeric: tabular-nums; color: var(--text); }
+.tool-metric dt { font-size: var(--fs-meta); color: var(--text-faint); }
+.tool-metric dd { margin: 2px 0 0; font-family: var(--font-mono); font-size: var(--fs-read); font-variant-numeric: tabular-nums; color: var(--text); }
 
 .tool-table-wrap { margin-top: var(--space-5); overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
-.tool-table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
+.tool-table { width: 100%; border-collapse: collapse; font-size: var(--fs-meta); }
 .tool-table th, .tool-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .tool-table th { background: var(--bg-subtle); font-weight: 600; color: var(--text-muted); position: sticky; top: 0; }
 .tool-table td.num, .tool-table th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .tool-table tr:last-child td { border-bottom: 0; }
 
 .tool-output { margin-top: var(--space-5); }
-.tool-output-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-2); font-size: var(--fs-sm); font-weight: 600; }
-.tool-output pre { margin: 0; font-size: var(--fs-xs); white-space: pre; overflow-x: auto; }
+.tool-output-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-2); font-size: var(--fs-label); font-weight: 600; }
+.tool-output pre { margin: 0; font-size: var(--fs-meta); white-space: pre; overflow-x: auto; }
 
 /* ---- Layout-level result actions / CTA / next steps ------------------------ */
 .tool-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6); border-top: 1px solid var(--border); }
 .tool-result-actions[hidden] { display: none; }
 .tool-result-actions [hidden] { display: none; } /* .btn sets display, which would beat the attribute */
-.tool-result-actions .status { font-size: var(--fs-xs); color: var(--text-faint); }
+.tool-result-actions .status { font-size: var(--fs-meta); color: var(--text-faint); }
 .tool-cta {
 	margin-top: var(--space-6); padding: var(--space-4) var(--space-5);
 	border-left: 2px solid var(--brand); background: var(--bg-subtle); border-radius: 0 var(--radius) var(--radius) 0;
-	font-size: var(--fs-sm);
+	font-size: var(--fs-label);
 }
 .tool-cta[hidden] { display: none; }
 .tool-cta a { font-weight: 600; }
 .tool-next { margin-top: var(--space-10); }
-.tool-next h2 { font-size: var(--fs-sm); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); margin: 0 0 var(--space-3); }
-.tool-next ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--fs-sm); font-weight: 600; }
+.tool-next h2 { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); margin: 0 0 var(--space-3); }
+.tool-next ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--fs-label); font-weight: 600; }
 .tool-next a { text-decoration: none; }
 
 .tool-content { margin-top: var(--space-16); padding-top: var(--space-8); border-top: 1px solid var(--border); }

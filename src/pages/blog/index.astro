@@ -40,7 +40,7 @@ const posts = (await getCollection('blog'))
 <style>
 	main { padding-block: var(--space-10) var(--space-16); }
 	.blog-header { margin-bottom: var(--space-8); }
-	.no-posts { color: var(--text-muted); font-size: var(--fs-lg); line-height: var(--lh-normal); max-width: 60ch; padding: var(--space-8) 0; border-top: 1px solid var(--border); margin-top: var(--space-6); }
+	.no-posts { color: var(--text-muted); font-size: var(--fs-read); line-height: var(--lh-normal); max-width: 60ch; padding: var(--space-8) 0; border-top: 1px solid var(--border); margin-top: var(--space-6); }
 
 	.index-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
 	@media (min-width: 1000px) { .index-grid { grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--space-16); } }

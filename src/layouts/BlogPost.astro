@@ -97,7 +97,7 @@ const showUpdated =
 	<Fragment slot="before-main">
 		<div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
 	</Fragment>
-	<div class="post-layout">
+	<div class="post-layout container">
 	<article class="blog-post reading-column">
 
 		<header class="post-header">
@@ -258,16 +258,17 @@ const showUpdated =
 </Page>
 
 <style>
-	/* Reading column on the left, sticky sidebar on the right (Honeybadger's
-	   article page). Below 1100px the sidebar drops and the inline contents show. */
-	main { padding: var(--space-12) var(--space-6) var(--space-8); }
+	/* Reading column on content-start, the sticky sidebar in columns 9–12 from
+	   1200px (Honeybadger's article page). Below that the sidebar drops and the
+	   inline contents show. The layout is the .container, so its edges are the
+	   header's edges. */
+	main { padding-block: var(--space-12) var(--space-8); }
 	.post-layout {
-		max-width: var(--container); margin-inline: auto;
 		display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16);
 	}
 	.post-rail { display: none; }
-	@media (min-width: 1100px) {
-		.post-layout { grid-template-columns: minmax(0, 1fr) var(--rail); }
+	@media (min-width: 1200px) {
+		.post-layout { grid-template-columns: minmax(0, 1fr) var(--rail); column-gap: var(--col-gap); }
 		.post-layout .reading-column { margin-inline: 0 auto; }
 		.post-rail { display: block; }
 		.toc-inline { display: none; }
@@ -283,10 +284,10 @@ const showUpdated =
 	.toc-rail ol { list-style: none; margin: 0; padding: 0; }
 	.toc-rail a {
 		display: block; padding: .35rem 0;
-		font-size: var(--fs-sm); line-height: var(--lh-snug);
+		font-size: var(--fs-label); line-height: var(--lh-snug);
 		color: var(--text-muted); text-decoration: none;
 	}
-	.toc-rail li.sub a { padding-left: var(--space-4); font-size: var(--fs-xs); }
+	.toc-rail li.sub a { padding-left: var(--space-4); font-size: var(--fs-meta); }
 	.toc-rail a:hover { color: var(--text); }
 	.toc-rail a[aria-current] { color: var(--brand); font-weight: 600; }
 
@@ -299,18 +300,18 @@ const showUpdated =
 	/* Header: title, summary, one meta line. */
 	.post-header { margin-bottom: var(--space-10); }
 	.post-title {
-		font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.25rem); font-weight: 800;
+		font-size: var(--fs-article); font-weight: 800;
 		letter-spacing: var(--tracking-tighter); line-height: var(--lh-tight);
 		margin: 0 0 var(--space-5);
 	}
 	.post-desc {
 		font-family: var(--font-prose);
-		font-size: var(--fs-xl); line-height: var(--lh-normal); color: var(--text-muted);
+		font-size: var(--fs-read); line-height: var(--lh-normal); color: var(--text-muted);
 		margin: 0 0 var(--space-6); max-width: 58ch;
 	}
 	.post-meta {
 		display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem;
-		margin: 0; font-size: var(--fs-sm); color: var(--text-faint);
+		margin: 0; font-size: var(--fs-label); color: var(--text-faint);
 		font-variant-numeric: tabular-nums;
 	}
 	.meta-author { color: var(--text); font-weight: 600; }
@@ -331,7 +332,7 @@ const showUpdated =
 	.contents > summary {
 		cursor: pointer; list-style: none;
 		display: flex; align-items: center; gap: .5rem; min-height: 44px;
-		font-size: var(--fs-sm); font-weight: 600; color: var(--text);
+		font-size: var(--fs-label); font-weight: 600; color: var(--text);
 	}
 	.contents > summary::-webkit-details-marker { display: none; }
 	.contents > summary::after {
@@ -346,10 +347,10 @@ const showUpdated =
 	.contents li.sub { padding-left: var(--space-4); }
 	.contents a {
 		display: block; padding: .3rem 0;
-		font-size: var(--fs-sm); line-height: var(--lh-snug);
+		font-size: var(--fs-label); line-height: var(--lh-snug);
 		color: var(--text-muted); text-decoration: none;
 	}
-	.contents li.sub a { font-size: var(--fs-xs); }
+	.contents li.sub a { font-size: var(--fs-meta); }
 	.contents a:hover { color: var(--brand); }
 
 	/* Foot: services note, related posts, previous/next — hairline rows. */
@@ -357,8 +358,8 @@ const showUpdated =
 	.related { padding-top: var(--space-8); border-top: 1px solid var(--border); }
 	/* Related tools sit first in the foot; the services note below supplies the hairline. */
 	.related-tools { padding-bottom: var(--space-6); }
-	.related-tools .related-meta { font-size: var(--fs-sm); color: var(--text-muted); line-height: var(--lh-normal); max-width: 60ch; }
-	.foot-head { font-size: var(--fs-sm); font-weight: 600; margin: 0 0 var(--space-2); }
+	.related-tools .related-meta { font-size: var(--fs-label); color: var(--text-muted); line-height: var(--lh-normal); max-width: 60ch; }
+	.foot-head { font-size: var(--fs-label); font-weight: 600; margin: 0 0 var(--space-2); }
 	.related-list { list-style: none; margin: 0; padding: 0; }
 	.related-link {
 		display: flex; flex-direction: column; gap: .2rem;
@@ -366,9 +367,9 @@ const showUpdated =
 		text-decoration: none; color: var(--text);
 	}
 	.related-list li:last-child .related-link { border-bottom: 0; }
-	.related-title { font-weight: 600; font-size: var(--fs-base); line-height: var(--lh-snug); }
+	.related-title { font-weight: 600; font-size: var(--fs-ui); line-height: var(--lh-snug); }
 	.related-link:hover .related-title { color: var(--brand); }
-	.related-meta { font-size: var(--fs-xs); color: var(--text-faint); }
+	.related-meta { font-size: var(--fs-meta); color: var(--text-faint); }
 
 	.post-nav {
 		display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8);
@@ -377,12 +378,12 @@ const showUpdated =
 	}
 	.post-nav-link { display: flex; flex-direction: column; gap: .35rem; text-decoration: none; color: var(--text); }
 	.post-nav-link.next { text-align: right; }
-	.post-nav-link .dir { font-size: var(--fs-xs); color: var(--text-faint); }
-	.post-nav-link .t { font-weight: 600; font-size: var(--fs-sm); line-height: var(--lh-snug); }
+	.post-nav-link .dir { font-size: var(--fs-meta); color: var(--text-faint); }
+	.post-nav-link .t { font-weight: 600; font-size: var(--fs-label); line-height: var(--lh-snug); }
 	.post-nav-link:hover .t { color: var(--brand); }
 
 	@media (max-width: 560px) {
-		.post-desc { font-size: var(--fs-lg); }
+		.post-desc { font-size: var(--fs-read); }
 		.post-nav { grid-template-columns: 1fr; gap: var(--space-6); }
 		.post-nav-link.next { text-align: left; }
 	}

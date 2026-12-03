@@ -57,7 +57,6 @@ const meta = (t: (typeof tools)[number]) => (t.data.versions.length ? t.data.ver
 							<span class="card-meta">{meta(t)}</span>
 							<span class="card-title">{t.data.title}</span>
 							<span class="card-desc">{t.data.description}</span>
-							<span class="card-go" aria-hidden="true">Open tool &rarr;</span>
 						</a>
 					</li>
 				))}
@@ -170,7 +169,7 @@ const meta = (t: (typeof tools)[number]) => (t.data.versions.length ? t.data.ver
 	.search {
 		display: flex; align-items: center; gap: var(--space-3);
 		max-width: 36rem; padding: 0 var(--space-4);
-		border: 1px solid var(--border-strong); border-radius: var(--radius);
+		border: 1px solid var(--border-input); border-radius: var(--radius);
 		background: var(--bg);
 		transition: border-color .15s ease, box-shadow .15s ease;
 	}
@@ -178,33 +177,30 @@ const meta = (t: (typeof tools)[number]) => (t.data.versions.length ? t.data.ver
 	.search svg { width: 16px; height: 16px; flex: none; color: var(--text-faint); }
 	.search input {
 		flex: 1; min-width: 0; padding: 12px 0; border: 0; outline: 0; background: transparent;
-		font: inherit; font-size: var(--fs-base); color: var(--text);
+		font: inherit; font-size: var(--fs-ui); color: var(--text);
 	}
 	.search kbd {
-		font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-faint);
+		font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-faint);
 		border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 1px 7px;
 	}
 	.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 	.chip {
 		display: inline-flex; align-items: center; gap: .45em; min-height: 36px;
 		padding: 4px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-full);
-		background: var(--bg); color: var(--text-muted); font: inherit; font-size: var(--fs-sm); cursor: pointer;
+		background: var(--bg); color: var(--text-muted); font: inherit; font-size: var(--fs-label); cursor: pointer;
 	}
-	.chip span { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-faint); }
+	.chip span { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-faint); }
 	.chip:hover { border-color: var(--text-faint); color: var(--text); }
 	.chip[aria-pressed='true'] { border-color: var(--brand); color: var(--brand); }
 	.chip:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-ring); }
-	.recent { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; font-size: var(--fs-sm); color: var(--text-faint); }
+	.recent { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; font-size: var(--fs-label); color: var(--text-faint); }
 	.recent a { font-weight: 600; text-decoration: none; }
 	.recent[hidden] { display: none; }
 
 	/* Sections */
 	.block { margin-bottom: var(--space-12); }
 	.block[hidden] { display: none; }
-	.block-title {
-		margin: 0 0 var(--space-4); font-size: var(--fs-xs); font-weight: 600;
-		text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint);
-	}
+	.block-title { margin: 0 0 var(--space-4); font-size: var(--fs-title); font-weight: 800; letter-spacing: var(--tracking-tight); }
 
 	/* Signature cards: instrument-panel cards with a mono meta line. */
 	.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--space-4); }
@@ -217,11 +213,10 @@ const meta = (t: (typeof tools)[number]) => (t.data.versions.length ? t.data.ver
 	}
 	.card:hover { border-color: var(--text-faint); }
 	.card:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-ring); }
-	.card-meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-faint); letter-spacing: -.01em; }
-	.card-title { font-size: var(--fs-lg); font-weight: 700; line-height: var(--lh-snug); }
+	.card-meta { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--text-faint); letter-spacing: -.01em; }
+	.card-title { font-size: var(--fs-read); font-weight: 700; line-height: var(--lh-snug); }
 	.card:hover .card-title { color: var(--brand); }
-	.card-desc { font-size: var(--fs-sm); color: var(--text-muted); line-height: var(--lh-normal); flex: 1; }
-	.card-go { font-size: var(--fs-sm); font-weight: 600; color: var(--brand); }
+	.card-desc { font-size: var(--fs-label); color: var(--text-muted); line-height: var(--lh-normal); flex: 1; }
 
 	/* Utilities: compact rows. */
 	.rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
@@ -229,11 +224,11 @@ const meta = (t: (typeof tools)[number]) => (t.data.versions.length ? t.data.ver
 	.row { display: grid; gap: 2px; padding: var(--space-4) 0; color: var(--text); text-decoration: none; }
 	.row-title { font-weight: 600; }
 	.row:hover .row-title { color: var(--brand); }
-	.row-desc { font-size: var(--fs-sm); color: var(--text-muted); max-width: 68ch; }
+	.row-desc { font-size: var(--fs-label); color: var(--text-muted); max-width: 68ch; }
 
 	.empty { color: var(--text-muted); }
 	.empty[hidden] { display: none; }
-	.group-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); font-size: var(--fs-sm); font-weight: 600; }
+	.group-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); font-size: var(--fs-label); font-weight: 600; }
 	.group-links a { text-decoration: none; }
 
 	@media (prefers-reduced-motion: reduce) { .card, .search { transition: none; } }

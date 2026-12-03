@@ -23,7 +23,8 @@
 	--text-muted: #4D4D57;    /* deks, secondary */
 	--text-faint: #696973;    /* meta: >=4.5:1 on --bg and --bg-subtle */
 	--border: #E6E5E1;        /* hairline */
-	--border-strong: #CFCDC8; /* inputs, card edges */
+	--border-strong: #CFCDC8; /* panel edges, separator dots */
+	--border-input: #8E8C86;  /* form-field borders: 3.36:1 on --bg (WCAG 1.4.11) */
 
 	--brand: #B8123A;         /* ruby: wordmark, links, primary action, current state */
 	--brand-hover: #960C2D;
@@ -65,19 +66,34 @@
 	--space-24: 96px;
 	--space-32: 128px;
 
+	/* ---- Spacing roles ---- */
+	--band: 96px;             /* between homepage bands (64px below 1000px) */
+	--stack-head: 24px;       /* a heading to the content it introduces */
+	--entry-pad: 32px;        /* feed entry vertical padding */
+
 	/* ---- Reading measure (apply on the serif element itself) ---- */
-	--measure: 64ch;          /* ~680px at 20px Charter, under 80 characters a line */
+	--measure: 66ch;          /* ~700px at 20px Charter, under 80 characters a line */
 	--measure-wide: 880px;    /* diagrams */
 
-	/* ---- Type scale ---- */
-	--fs-xs: 0.8125rem;
-	--fs-sm: 0.9375rem;
-	--fs-base: 1.0625rem;    /* 17px UI text */
-	--fs-lg: 1.25rem;        /* 20px article body */
-	--fs-xl: 1.5rem;
-	--fs-2xl: clamp(1.6rem, 1.2rem + 1.6vw, 2rem);
-	--fs-3xl: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
-	--fs-4xl: clamp(2.5rem, 1.6rem + 3.8vw, 4rem);
+	/* ---- Type scale: nine roles, every font-size on the site is one of these ---- */
+	--fs-display: clamp(2.5rem, 1.6rem + 3.8vw, 4rem);           /* 40 → 64: page H1s */
+	--fs-article: clamp(2.2rem, 1.5rem + 2.6vw, 3.25rem);        /* 35 → 52: article titles */
+	--fs-headline: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);      /* 30 → 40: the lead entry, H2s outside prose */
+	--fs-title: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);          /* 24 → 30: feed entry titles, prose H2s, band heads */
+	--fs-title-sm: 1.5rem;                                        /* 24: panel titles, prose H3s */
+	--fs-read: 1.25rem;                                           /* 20: reading text, deks, ledes */
+	--fs-ui: 1.0625rem;                                           /* 17: nav, UI text, panel copy */
+	--fs-label: 0.9375rem;                                        /* 15: buttons, labels, meta rows */
+	--fs-meta: 0.8125rem;                                         /* 13: dates, small print */
+	/* Legacy aliases, kept for the tool widgets under src/tools/ (not restyled here). */
+	--fs-xs: var(--fs-meta);
+	--fs-sm: var(--fs-label);
+	--fs-base: var(--fs-ui);
+	--fs-lg: var(--fs-read);
+	--fs-xl: var(--fs-title-sm);
+	--fs-2xl: var(--fs-title);
+	--fs-3xl: var(--fs-headline);
+	--fs-4xl: var(--fs-display);
 
 	--lh-tight: 1.08;
 	--lh-snug: 1.3;
@@ -99,15 +115,19 @@
 	--radius-lg: 8px;
 	--radius-full: 999px;
 
-	/* ---- Shadows: only the stuck header and focusable panels ---- */
-	--shadow-sm: 0 1px 2px rgba(18, 18, 22, .05);
-	--shadow: 0 2px 6px rgba(18, 18, 22, .06), 0 8px 24px rgba(18, 18, 22, .06);
-	--shadow-lg: 0 10px 32px rgba(18, 18, 22, .10);
-
-	/* ---- Layout ---- */
-	--container: 1180px;
-	--rail: 300px;            /* right rail on home, blog, posts */
+	/* ---- Layout: a 12-column grid, 50px columns and 48px gaps at 1440 ----
+	   Container 1176 = 1128 content + 2 x 24 margin. Feed = columns 1–8 (736px),
+	   rail = columns 9–12 (344px). Below 1000px: 4 columns with 24px gaps. */
+	--container: 1176px;
+	--page-margin: 24px;
+	--grid-cols: 12;
+	--col-gap: 48px;
+	--rail: 344px;            /* right rail on home, blog, posts = columns 9–12 */
 	--header-h: 64px;
+	--subbar-h: 44px;
+}
+@media (max-width: 999px) {
+	:root { --grid-cols: 4; --col-gap: 24px; --band: 64px; }
 }
 
 [data-theme="dark"] {
@@ -122,9 +142,10 @@
 	--text-faint: #8F8F9A;
 	--border: #26262D;
 	--border-strong: #383841;
+	--border-input: #686873;  /* 3.31:1 on night */
 
-	--brand: #FF6F8E;
-	--brand-hover: #FF96AC;
+	--brand: #F04A72;         /* ruby-night: 5.40:1 on night; reads red, not pink */
+	--brand-hover: #FF6F8E;
 	--brand-contrast: #0F0F12;
 
 	/* ---- Diagram system: dark ---- */
@@ -144,10 +165,6 @@
 	--dg-hazard-fill: #2B1814;
 	--dg-decision: #18181D;
 	--dg-future: #8F8F9A;
-
-	--shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
-	--shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .4);
-	--shadow-lg: 0 10px 34px rgba(0, 0, 0, .55);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -187,11 +204,11 @@ h1, h2, h3, h4, h5, h6 {
 	font-weight: 700;
 	text-wrap: balance;
 }
-h1 { font-size: var(--fs-4xl); letter-spacing: var(--tracking-tighter); font-weight: 800; }
-h2 { font-size: var(--fs-3xl); font-weight: 800; letter-spacing: var(--tracking-tighter); }
-h3 { font-size: var(--fs-2xl); }
-h4 { font-size: var(--fs-xl); }
-h5 { font-size: var(--fs-lg); }
+h1 { font-size: var(--fs-display); letter-spacing: var(--tracking-tighter); font-weight: 800; }
+h2 { font-size: var(--fs-headline); font-weight: 800; letter-spacing: var(--tracking-tighter); }
+h3 { font-size: var(--fs-title); }
+h4 { font-size: var(--fs-title-sm); }
+h5 { font-size: var(--fs-read); }
 
 p { margin: 0 0 var(--space-4) 0; text-wrap: pretty; }
 
@@ -217,10 +234,34 @@ main { display: block; }
 	width: 100%;
 	max-width: var(--container);
 	margin-inline: auto;
-	padding-inline: var(--space-6);
+	padding-inline: var(--page-margin);
+}
+
+/* The 12-column grid inside a .container. Feed and rail tracks are the two
+   owned regions; everything else spans columns explicitly. */
+.grid-12 {
+	display: grid;
+	grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+	column-gap: var(--col-gap);
+}
+.feed-track { grid-column: 1 / span 8; min-width: 0; }
+.rail-track { grid-column: 9 / span 4; min-width: 0; }
+@media (max-width: 999px) {
+	.feed-track, .rail-track { grid-column: 1 / -1; }
 }
 
 .section { padding-block: var(--space-16); }
+
+/* ---- Band: a homepage section with its own ruled head ---- */
+.band { padding-top: var(--band); }
+.band-head {
+	display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+	padding-bottom: var(--space-4); margin-bottom: var(--stack-head);
+	border-bottom: 1px solid var(--border);
+}
+.band-head h2 { font-size: var(--fs-title); font-weight: 800; letter-spacing: var(--tracking-tight); margin: 0; }
+.band-head .more { color: var(--brand); font-weight: 600; font-size: var(--fs-label); white-space: nowrap; text-decoration: none; }
+.band-head .more:hover { color: var(--brand-hover); }
 
 /* ---- Buttons ---- */
 .btn {
@@ -228,7 +269,7 @@ main { display: block; }
 	padding: 11px 18px;
 	border-radius: var(--radius);
 	font-family: var(--font-sans);
-	font-weight: 600; font-size: var(--fs-sm);
+	font-weight: 600; font-size: var(--fs-label);
 	line-height: 1;
 	text-decoration: none;
 	border: 1px solid transparent;
@@ -244,7 +285,7 @@ main { display: block; }
 .btn-secondary, .btn-ghost { border-color: var(--border-strong); color: var(--text); background: var(--bg); }
 .btn-secondary:hover, .btn-ghost:hover { border-color: var(--text-faint); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; box-shadow: none; }
-.btn-sm { padding: 7px 13px; font-size: var(--fs-xs); }
+.btn-sm { padding: 0 16px; height: 36px; }
 
 /* ---- Card ---- */
 .card {
@@ -263,18 +304,18 @@ main { display: block; }
 	border-radius: var(--radius-lg);
 	padding: var(--space-6);
 }
-.panel h2, .panel h3 { font-size: var(--fs-xl); font-weight: 800; letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-3); }
-.panel p { font-family: var(--font-prose); color: var(--text-muted); font-size: var(--fs-base); line-height: var(--lh-normal); }
-.rail-heading { font-size: var(--fs-sm); font-weight: 700; color: var(--text); margin: 0 0 var(--space-3); letter-spacing: 0; }
+.panel h2, .panel h3 { font-size: var(--fs-title-sm); font-weight: 800; letter-spacing: var(--tracking-tight); line-height: 1.12; margin: 0 0 var(--space-3); }
+.panel p { font-family: var(--font-prose); color: var(--text-muted); font-size: var(--fs-ui); line-height: var(--lh-normal); }
+.rail-heading { font-size: var(--fs-label); font-weight: 700; color: var(--text); margin: 0 0 var(--space-2); letter-spacing: 0; }
 
 /* ---- Page header (PageHeader.astro) ---- */
-.page-title { font-size: var(--fs-4xl); font-weight: 800; letter-spacing: var(--tracking-tighter); line-height: var(--lh-tight); margin: 0 0 var(--space-4); }
-.page-lede { font-family: var(--font-prose); font-size: var(--fs-lg); color: var(--text-muted); line-height: var(--lh-normal); margin: 0; max-width: 60ch; }
+.page-title { font-size: var(--fs-display); font-weight: 800; letter-spacing: var(--tracking-tighter); line-height: var(--lh-tight); margin: 0 0 var(--space-4); }
+.page-lede { font-family: var(--font-prose); font-size: var(--fs-read); color: var(--text-muted); line-height: var(--lh-normal); margin: 0; max-width: 60ch; }
 
 /* ---- Chips ---- */
 .chip {
 	display: inline-flex; align-items: center;
-	font-size: var(--fs-xs); font-weight: 500;
+	font-size: var(--fs-meta); font-weight: 500;
 	padding: .25rem .6rem;
 	border: 1px solid var(--border);
 	border-radius: 999px;
@@ -286,13 +327,13 @@ main { display: block; }
 .section-head {
 	display: flex; justify-content: space-between; align-items: baseline;
 	gap: var(--space-4);
-	margin-bottom: var(--space-8);
+	margin-bottom: var(--stack-head);
 	padding-bottom: var(--space-4);
 	border-bottom: 1px solid var(--border);
 }
-.section-head h2 { font-size: var(--fs-2xl); font-weight: 800; margin: 0; }
-.section-head .more { color: var(--brand); font-weight: 600; font-size: var(--fs-sm); white-space: nowrap; }
-.section-head .more:hover { opacity: .8; }
+.section-head h2 { font-size: var(--fs-title); font-weight: 800; letter-spacing: var(--tracking-tight); margin: 0; }
+.section-head .more { color: var(--brand); font-weight: 600; font-size: var(--fs-label); white-space: nowrap; text-decoration: none; }
+.section-head .more:hover { color: var(--brand-hover); }
 
 /* ---- Grids ---- */
 .grid-cards {
@@ -324,7 +365,7 @@ pre {
 	border: 1px solid var(--border);
 	background: var(--bg-subtle) !important;
 	overflow-x: auto;
-	font-size: .9rem;
+	font-size: var(--fs-label);
 	line-height: 1.65;
 }
 pre code {
@@ -381,12 +422,12 @@ hr { border: none; border-top: 1px solid var(--border); margin: var(--space-8) 0
 .prose {
 	font-family: var(--font-prose);
 	color: var(--text);
-	font-size: var(--fs-lg);
+	font-size: var(--fs-read);
 	line-height: var(--lh-prose);
 }
 .prose p { margin: 0 0 var(--space-6); }
-.prose h2 { font-family: var(--font-sans); font-size: var(--fs-2xl); font-weight: 800; margin: var(--space-16) 0 var(--space-4); letter-spacing: var(--tracking-tight); scroll-margin-top: calc(var(--header-h) + var(--space-6)); }
-.prose h3 { font-family: var(--font-sans); font-size: var(--fs-xl); font-weight: 700; margin: var(--space-10) 0 var(--space-3); scroll-margin-top: calc(var(--header-h) + var(--space-6)); }
+.prose h2 { font-family: var(--font-sans); font-size: var(--fs-title); font-weight: 800; margin: var(--space-16) 0 var(--space-4); letter-spacing: var(--tracking-tight); scroll-margin-top: calc(var(--header-h) + var(--space-6)); }
+.prose h3 { font-family: var(--font-sans); font-size: var(--fs-title-sm); font-weight: 700; margin: var(--space-10) 0 var(--space-3); scroll-margin-top: calc(var(--header-h) + var(--space-6)); }
 .prose h4 { font-family: var(--font-sans); }
 .prose h4 { scroll-margin-top: calc(var(--header-h) + var(--space-6)); }
 .prose ul, .prose ol { margin: 0 0 var(--space-6); padding-left: var(--space-6); }
@@ -401,7 +442,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: var(--space-8) 0
 	padding: 0 0 0 var(--space-6);
 	margin: var(--space-8) 0;
 	color: var(--text); font-style: italic;
-	font-size: 1.1em;
+	font-size: var(--fs-title-sm);
 }
 .prose blockquote p:last-child { margin-bottom: 0; }
 .prose pre { margin: 0 0 var(--space-6); }
@@ -412,7 +453,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: var(--space-8) 0
 /* Tables: clean editorial style (sans, zebra rows, header rule) */
 .prose table {
 	width: 100%; border-collapse: collapse;
-	font-family: var(--font-sans); font-size: var(--fs-sm);
+	font-family: var(--font-sans); font-size: var(--fs-label);
 	line-height: var(--lh-snug);
 	border: 1px solid var(--border); border-radius: var(--radius);
 	overflow: hidden; margin: var(--space-4) 0 var(--space-8);
@@ -439,13 +480,13 @@ hr { border: none; border-top: 1px solid var(--border); margin: var(--space-8) 0
    Code blocks and tables stay in the column (one left edge for reading);
    only diagrams break out symmetrically to --measure-wide. */
 .reading-column {
-	font-family: var(--font-prose); font-size: var(--fs-lg);
+	font-family: var(--font-prose); font-size: var(--fs-read);
 	width: min(100%, var(--measure));
 	margin-inline: auto;
 }
-.reading-column > :not(.prose) { font-family: var(--font-sans); font-size: var(--fs-base); }
+.reading-column > :not(.prose) { font-family: var(--font-sans); font-size: var(--fs-ui); }
 .reading-column .prose > :is(.dg-figure, img.diagram) {
-	--breakout: min(var(--measure-wide), 100vw - 2 * var(--space-6));
+	--breakout: min(var(--measure-wide), 100vw - 2 * var(--page-margin));
 	width: var(--breakout); max-width: none;
 	margin-inline: calc((100% - var(--breakout)) / 2);
 }
@@ -482,13 +523,13 @@ hr { border: none; border-top: 1px solid var(--border); margin: var(--space-8) 0
 }
 .dg-canvas.dg-scroll { overflow-x: auto; }
 .dg-canvas-label {
-	font-family: var(--font-mono); font-size: var(--fs-xs);
+	font-family: var(--font-mono); font-size: var(--fs-meta);
 	letter-spacing: .08em; text-transform: uppercase;
 	color: var(--dg-accent); margin: 0 0 var(--space-4);
 }
 .dg-svg { display: block; width: 100%; height: auto; }
 .dg-caption {
-	font-family: var(--font-sans); font-size: var(--fs-sm);
+	font-family: var(--font-sans); font-size: var(--fs-label);
 	color: var(--text-muted); line-height: var(--lh-snug); margin-top: var(--space-4);
 }
 /* One arrowhead marker per diagram; context-stroke makes it match each edge's

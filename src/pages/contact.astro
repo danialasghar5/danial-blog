@@ -57,11 +57,11 @@ const channels = [
 		color: var(--text); text-decoration: none;
 	}
 	.channel > div { display: contents; }
-	.ch-label { font-size: var(--fs-sm); color: var(--text-faint); }
+	.ch-label { font-size: var(--fs-label); color: var(--text-faint); }
 	.ch-value { font-weight: 600; transition: color .15s ease; }
 	.channel:hover .ch-value { color: var(--brand); }
-	.ch-note { font-size: var(--fs-sm); color: var(--text-muted); text-align: right; }
-	.big { padding: .8rem 1.4rem; font-size: var(--fs-base); }
+	.ch-note { font-size: var(--fs-label); color: var(--text-muted); text-align: right; }
+	.big { padding: .8rem 1.4rem; font-size: var(--fs-ui); }
 	@media (max-width: 560px) {
 		.channel { grid-template-columns: 1fr; gap: .15rem; }
 		.ch-note { display: none; }
