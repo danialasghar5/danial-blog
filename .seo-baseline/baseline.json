@@ -2881,6 +2881,78 @@
 			"how-h"
 		]
 	},
+	"/terms/": {
+		"loc": "https://danialasghar.com/terms/",
+		"lastmod": null,
+		"title": "Terms of Use — Danial Asghar",
+		"canonical": "https://danialasghar.com/terms/",
+		"meta": {
+			"description": "The terms for reading the articles and using the free in-browser developer tools on danialasghar.com, including the engineering advisory disclaimer.",
+			"og:description": "The terms for reading the articles and using the free in-browser developer tools on danialasghar.com, including the engineering advisory disclaimer.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Terms of Use — Danial Asghar",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/terms/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "The terms for reading the articles and using the free in-browser developer tools on danialasghar.com, including the engineering advisory disclaimer.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Terms of Use — Danial Asghar"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/terms/",
+						"name": "Terms",
+						"position": 2
+					}
+				]
+			}
+		],
+		"h1": [
+			"Terms of Use"
+		],
+		"headingIds": []
+	},
 	"/tools/": {
 		"loc": "https://danialasghar.com/tools/",
 		"lastmod": null,
@@ -2955,23 +3027,23 @@
 	},
 	"/tools/connection-pool-calculator/": {
 		"loc": "https://danialasghar.com/tools/connection-pool-calculator/",
-		"lastmod": null,
-		"title": "Sidekiq Connection Pool Calculator — Fix Pool Exhaustion",
+		"lastmod": "2026-12-02T00:00:00.000Z",
+		"title": "Rails Connection Pool Calculator — Puma & Sidekiq Pool Size",
 		"canonical": "https://danialasghar.com/tools/connection-pool-calculator/",
 		"meta": {
-			"description": "Free calculator: size your Rails database pool for Puma threads and Sidekiq concurrency. Avoid ActiveRecord::ConnectionTimeoutError and Postgres exhaustion.",
-			"og:description": "Free calculator: size your Rails database pool for Puma threads and Sidekiq concurrency. Avoid ActiveRecord::ConnectionTimeoutError and Postgres exhaustion.",
+			"description": "Free Rails connection pool calculator: set the pool size for Puma and Sidekiq, check PgBouncer and Postgres max_connections. Runs in your browser.",
+			"og:description": "Free Rails connection pool calculator: set the pool size for Puma and Sidekiq, check PgBouncer and Postgres max_connections. Runs in your browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Sidekiq Connection Pool Calculator — Fix Pool Exhaustion",
+			"og:title": "Rails Connection Pool Calculator — Puma & Sidekiq Pool Size",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/tools/connection-pool-calculator/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Free calculator: size your Rails database pool for Puma threads and Sidekiq concurrency. Avoid ActiveRecord::ConnectionTimeoutError and Postgres exhaustion.",
+			"twitter:description": "Free Rails connection pool calculator: set the pool size for Puma and Sidekiq, check PgBouncer and Postgres max_connections. Runs in your browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Sidekiq Connection Pool Calculator — Fix Pool Exhaustion"
+			"twitter:title": "Rails Connection Pool Calculator — Puma & Sidekiq Pool Size"
 		},
 		"jsonLd": [
 			{
@@ -3001,54 +3073,89 @@
 					}
 				]
 			},
-			[
-				{
-					"@context": "https://schema.org",
-					"@type": "FAQPage",
-					"mainEntity": [
-						{
-							"@type": "Question",
-							"acceptedAnswer": {
-								"@type": "Answer",
-								"text": "One per running worker thread. If Sidekiq concurrency is 10, its process needs a pool of at least 10 (plus a little headroom) so no job stalls waiting to check out a connection."
-							},
-							"name": "How many connections does Sidekiq need?"
-						},
-						{
-							"@type": "Question",
-							"acceptedAnswer": {
-								"@type": "Answer",
-								"text": "They don't have to. They're separate processes with separate pools, so size each to its own thread count — Puma threads for the web pool, Sidekiq concurrency for the worker pool. One database.yml can serve both if the pool is read from an environment variable you set per process."
-							},
-							"name": "Should Puma and Sidekiq share the same pool size?"
-						},
-						{
-							"@type": "Question",
-							"acceptedAnswer": {
-								"@type": "Answer",
-								"text": "A thread asked the pool for a connection and none was free within the timeout. Almost always it means the pool is smaller than the number of threads contending for it — a configuration issue, not a database fault."
-							},
-							"name": "What causes ActiveRecord::ConnectionTimeoutError?"
-						}
-					]
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
 				},
-				{
-					"@context": "https://schema.org",
-					"@type": "SoftwareApplication",
-					"applicationCategory": "DeveloperApplication",
-					"author": {
-						"@id": "https://danialasghar.com/#person"
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-12-02",
+				"datePublished": "2026-10-19",
+				"description": "Free Rails connection pool calculator: set the pool size for Puma and Sidekiq, check PgBouncer and Postgres max_connections. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "Sidekiq & Puma Connection Pool Calculator",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/connection-pool-calculator/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "One per running worker thread. If Sidekiq concurrency is 10, its process needs a pool of at least 10 (plus a little headroom) so no job stalls waiting to check out a connection."
+						},
+						"name": "How many connections does Sidekiq need?"
 					},
-					"name": "Sidekiq & Puma Connection Pool Calculator",
-					"offers": {
-						"@type": "Offer",
-						"price": "0",
-						"priceCurrency": "USD"
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "They don't have to. They're separate processes with separate pools, so size each to its own thread count — Puma threads for the web pool, Sidekiq concurrency for the worker pool. One database.yml can serve both if the pool is read from an environment variable you set per process."
+						},
+						"name": "Should Puma and Sidekiq share the same pool size?"
 					},
-					"operatingSystem": "Web",
-					"url": "https://danialasghar.com/tools/connection-pool-calculator/"
-				}
-			],
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "A thread asked the pool for a connection and none was free within the timeout. Almost always it means the pool is smaller than the number of threads contending for it — a configuration issue, not a database fault."
+						},
+						"name": "What causes ActiveRecord::ConnectionTimeoutError?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "It fixes the global limit, not the per-process one. PgBouncer lets many Rails connections share fewer Postgres connections, so the total stays under max_connections. Each Rails process still needs a pool at least as large as its own thread count."
+						},
+						"name": "Does PgBouncer fix connection pool exhaustion?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Transaction mode, if the app can live without session state. Rails keeps its pool connections open, so in session mode each one holds a Postgres connection for as long as it is open and nothing is shared. Transaction mode shares server connections between transactions, but breaks session advisory locks, SET without LOCAL and LISTEN. Rails migrations take a session advisory lock, so set advisory_locks: false or run migrations directly against Postgres."
+						},
+						"name": "Should I use PgBouncer session mode or transaction mode with Rails?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Only in transaction mode on PgBouncer older than 1.21, or when max_prepared_statements is 0. PgBouncer 1.21 added support for protocol-level prepared statements in transaction mode, and 1.24 turned it on by default with max_prepared_statements = 200. SQL-level PREPARE statements still do not work in transaction mode."
+						},
+						"name": "Do I need prepared_statements: false with PgBouncer?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Each worker process needs its worker threads plus two: Solid Queue's README recommends keeping threads at or below the pool size minus 2, because polling and the heartbeat use connections too. With the default of 3 threads, that is a pool of 5 per worker process. Dispatchers and the supervisor connect as well."
+						},
+						"name": "How many connections does Solid Queue use?"
+					}
+				]
+			},
 			{
 				"@context": "https://schema.org",
 				"@type": "BreadcrumbList",
@@ -3067,9 +3174,15 @@
 					},
 					{
 						"@type": "ListItem",
-						"item": "https://danialasghar.com/tools/connection-pool-calculator/",
-						"name": "Connection Pool Calculator",
+						"item": "https://danialasghar.com/tools/postgres/",
+						"name": "Postgres & ActiveRecord",
 						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/connection-pool-calculator/",
+						"name": "Sidekiq & Puma Connection Pool Calculator",
+						"position": 4
 					}
 				]
 			}
@@ -3077,7 +3190,18 @@
 		"h1": [
 			"Sidekiq & Puma Connection Pool Calculator"
 		],
-		"headingIds": []
+		"headingIds": [
+			"tool-next-heading",
+			"how-to-size-your-sidekiq-connection-pool",
+			"the-rule-pool-size-must-cover-your-threads",
+			"dont-exceed-postgres-max_connections",
+			"how-it-works",
+			"pgbouncer-session-or-transaction-mode",
+			"solid-queue",
+			"worked-example",
+			"limitations-and-assumptions",
+			"faq"
+		]
 	},
 	"/tools/cron-expression-explainer/": {
 		"loc": "https://danialasghar.com/tools/cron-expression-explainer/",
@@ -3204,9 +3328,15 @@
 					},
 					{
 						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/time/",
+						"name": "Time & IDs",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
 						"item": "https://danialasghar.com/tools/cron-expression-explainer/",
 						"name": "Cron Expression Explainer & recurring.yml Generator",
-						"position": 3
+						"position": 4
 					}
 				]
 			}
@@ -3481,6 +3611,294 @@
 			"Jobs & Queues tools"
 		],
 		"headingIds": []
+	},
+	"/tools/json-formatter/": {
+		"loc": "https://danialasghar.com/tools/json-formatter/",
+		"lastmod": "2026-12-02T00:00:00.000Z",
+		"title": "JSON Formatter & Validator, with Copy as Ruby Hash",
+		"canonical": "https://danialasghar.com/tools/json-formatter/",
+		"meta": {
+			"description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in your browser.",
+			"og:description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "JSON Formatter & Validator, with Copy as Ruby Hash",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/json-formatter/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "JSON Formatter & Validator, with Copy as Ruby Hash"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-12-02",
+				"datePublished": "2026-12-02",
+				"description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "JSON Formatter & Validator",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/json-formatter/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "JavaScript stores every number as a 64-bit float, which holds whole numbers exactly only up to 9,007,199,254,740,991. JSON.parse in a browser silently rounds anything bigger, so 12345678901234567890 becomes 12345678901234567000. This tool never rounds, and Ruby reads such numbers exactly, but a JavaScript client of your API will not. Send large IDs as strings."
+						},
+						"name": "Why does it warn that a number is larger than 2^53?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Ruby only allows the short name: form for keys that look like identifiers: letters, digits and underscores, not starting with a digit, optionally ending in ? or !. Anything else, such as my-key or 1st, has to be quoted. \"my-key\": 1 is still a symbol key, the same one JSON.parse(text, symbolize_names: true) returns."
+						},
+						"name": "Why are some Ruby keys written with quotes, like \"my-key\": 1?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Because JSON does not allow them, and JSON.parse in Ruby and JavaScript rejects them too. Formats such as JSON5 or JSONC add them, but a file that relies on them will fail in production code. The error names the problem and points at the exact character."
+						},
+						"name": "Why are comments and trailing commas rejected?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. Pasted text and opened files are processed in this tab, in a Web Worker for inputs over 1 MB, and the page sends nothing. A share link carries the JSON only when it is 1,500 characters or fewer, inside the URL fragment, which browsers do not send to the server. Larger documents share only the options."
+						},
+						"name": "Is my JSON uploaded anywhere?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/json-formatter/",
+						"name": "JSON Formatter & Validator",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"JSON Formatter & Validator"
+		],
+		"headingIds": [
+			"how-it-works",
+			"a-worked-example",
+			"ruby-and-rails",
+			"limitations",
+			"faq",
+			"nl-heading"
+		]
+	},
+	"/tools/jwt-decoder/": {
+		"loc": "https://danialasghar.com/tools/jwt-decoder/",
+		"lastmod": "2026-12-02T00:00:00.000Z",
+		"title": "JWT Decoder & HS256 Signature Verifier",
+		"canonical": "https://danialasghar.com/tools/jwt-decoder/",
+		"meta": {
+			"description": "Decode a JWT header and payload, see exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser; nothing is sent.",
+			"og:description": "Decode a JWT header and payload, see exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser; nothing is sent.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "JWT Decoder & HS256 Signature Verifier",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/jwt-decoder/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Decode a JWT header and payload, see exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser; nothing is sent.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "JWT Decoder & HS256 Signature Verifier"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-12-02",
+				"datePublished": "2026-12-02",
+				"description": "Decode a JWT header and payload, see exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser; nothing is sent.",
+				"isAccessibleForFree": true,
+				"name": "JWT Decoder & HS256 Verifier",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/jwt-decoder/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The token is decoded and checked in this tab; the page makes no network requests and keeps nothing. Both fields are emptied when you leave the page, and this tool has no share link, so a token never ends up in a URL. Still, a live token is a credential: prefer an expired one or one from staging, and treat any token you have pasted somewhere you do not trust as leaked."
+						},
+						"name": "Is it safe to paste a production token here?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Usually the secret is in a different form from the one the server signs with. Most Rails apps pass the secret string as is, so choose Text. If your secret is stored as Base64 bytes, choose Base64. Also check for a trailing newline copied from an environment file, and that you are using the secret of the environment that issued the token."
+						},
+						"name": "The secret is right, so why does the signature show as invalid?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "RS256 and ES256 tokens are signed with a private key and verified with a public key, which this tool does not import yet. It still decodes them and checks their dates. HS256, HS384 and HS512 use one shared secret, which WebCrypto can check directly."
+						},
+						"name": "Why can it not verify RS256 tokens?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "The server may allow some clock leeway, and its clock may differ from yours. The Ruby jwt gem accepts a leeway option, and Devise-JWT tokens expire one hour after issue unless you change expiration_time. Set the same leeway here to see what the server sees."
+						},
+						"name": "Why is my token expired here while the server still accepts it?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/jwt-decoder/",
+						"name": "JWT Decoder & HS256 Verifier",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"JWT Decoder & HS256 Verifier"
+		],
+		"headingIds": [
+			"how-it-works",
+			"a-worked-example",
+			"ruby-and-rails",
+			"limitations",
+			"faq",
+			"nl-heading"
+		]
 	},
 	"/tools/postgres-deadlock-analyzer/": {
 		"loc": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
@@ -4207,7 +4625,7 @@
 						"@type": "Question",
 						"acceptedAnswer": {
 							"@type": "Answer",
-							"text": "Each Puma process holds its own pool, sized to at least its thread count. The total is processes times pool size. If Solid Queue runs inside Puma, add its worker threads plus two to each process pool. The connection pool calculator checks that total against Postgres max_connections."
+							"text": "Each Puma process holds its own pool, sized to at least its thread count. The total is processes times pool size. If you start Solid Queue with the Puma plugin, it forks one worker process per host in its default mode, and that process needs its own pool of worker threads plus two. The connection pool calculator checks that total against Postgres max_connections."
 						},
 						"name": "How many database connections does this setup use?"
 					}
@@ -4939,6 +5357,394 @@
 			"active-job-retry_on-versus-native-sidekiq-retries",
 			"limitations",
 			"faq"
+		]
+	},
+	"/tools/time/": {
+		"loc": "https://danialasghar.com/tools/time/",
+		"lastmod": null,
+		"title": "Time & IDs Tools | Danial Asghar",
+		"canonical": "https://danialasghar.com/tools/time/",
+		"meta": {
+			"description": "Time and ID tools for developers: read cron schedules, convert Unix timestamps across zones, and generate or decode UUIDs and ULIDs. Runs in your browser.",
+			"og:description": "Time and ID tools for developers: read cron schedules, convert Unix timestamps across zones, and generate or decode UUIDs and ULIDs. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Time & IDs Tools | Danial Asghar",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/time/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Time and ID tools for developers: read cron schedules, convert Unix timestamps across zones, and generate or decode UUIDs and ULIDs. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Time & IDs Tools | Danial Asghar"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/time/",
+						"name": "Time & IDs",
+						"position": 3
+					}
+				]
+			}
+		],
+		"h1": [
+			"Time & IDs tools"
+		],
+		"headingIds": []
+	},
+	"/tools/unix-timestamp-converter/": {
+		"loc": "https://danialasghar.com/tools/unix-timestamp-converter/",
+		"lastmod": "2026-12-02T00:00:00.000Z",
+		"title": "Unix Timestamp Converter: Seconds, ms, µs and ns to Date",
+		"canonical": "https://danialasghar.com/tools/unix-timestamp-converter/",
+		"meta": {
+			"description": "Convert Unix timestamps in seconds, ms, µs or ns to ISO 8601, UTC and any time zone, and dates back to epoch time, with Ruby code. Runs in your browser.",
+			"og:description": "Convert Unix timestamps in seconds, ms, µs or ns to ISO 8601, UTC and any time zone, and dates back to epoch time, with Ruby code. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Unix Timestamp Converter: Seconds, ms, µs and ns to Date",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/unix-timestamp-converter/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Convert Unix timestamps in seconds, ms, µs or ns to ISO 8601, UTC and any time zone, and dates back to epoch time, with Ruby code. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Unix Timestamp Converter: Seconds, ms, µs and ns to Date"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-12-02",
+				"datePublished": "2026-12-02",
+				"description": "Convert Unix timestamps in seconds, ms, µs or ns to ISO 8601, UTC and any time zone, and dates back to epoch time, with Ruby code. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "Unix Timestamp Converter",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/unix-timestamp-converter/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Count the digits. A present-day timestamp has 10 digits in seconds, 13 in milliseconds, 16 in microseconds and 19 in nanoseconds. The tool reads 1 to 11 digits as seconds, 12 to 14 as milliseconds, 15 to 17 as microseconds and 18 or more as nanoseconds, and says which it chose. Pick a unit to override it."
+						},
+						"name": "How do I tell seconds from milliseconds?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "In core Ruby the in: keyword takes a fixed offset such as \"-05:00\", \"UTC\", a military letter or an integer number of seconds, not a zone name. For a named zone that follows daylight saving, use ActiveSupport: Time.zone.at(x) or ActiveSupport::TimeZone[\"America/New_York\"].at(x)."
+						},
+						"name": "Why does Time.at(x, in: \"America/New_York\") raise an error?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Yes. A negative value counts back from 1970-01-01 00:00:00 UTC, so -1 is 23:59:59 on 31 December 1969. JavaScript dates reach 8.64e15 milliseconds either side of 1970, about 271,821 BC to 275,760 AD; the tool rejects anything outside that range with a message."
+						},
+						"name": "Can a Unix timestamp be negative?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. Unix time counts every day as exactly 86,400 seconds, so a leap second such as 23:59:60 has no timestamp of its own. The tool rejects :60 in an ISO date and explains why."
+						},
+						"name": "Do leap seconds change the result?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. Parsing, time zone conversion and the Ruby snippets are computed in your browser with the built-in Intl time zone data. The page makes no network requests with your input."
+						},
+						"name": "Is what I enter sent anywhere?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/time/",
+						"name": "Time & IDs",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/unix-timestamp-converter/",
+						"name": "Unix Timestamp Converter",
+						"position": 4
+					}
+				]
+			}
+		],
+		"h1": [
+			"Unix Timestamp Converter"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"how-it-works",
+			"a-worked-example-a-sidekiq-job-payload",
+			"ruby-and-rails",
+			"limitations",
+			"faq",
+			"nl-heading"
+		]
+	},
+	"/tools/uuid-ulid-generator/": {
+		"loc": "https://danialasghar.com/tools/uuid-ulid-generator/",
+		"lastmod": "2026-12-02T00:00:00.000Z",
+		"title": "UUID v7, v4 and ULID Generator and Decoder",
+		"canonical": "https://danialasghar.com/tools/uuid-ulid-generator/",
+		"meta": {
+			"description": "Generate UUID v4, time-ordered UUID v7 and ULIDs in bulk, or decode any UUID or ULID to its version, variant and timestamp. Runs in your browser.",
+			"og:description": "Generate UUID v4, time-ordered UUID v7 and ULIDs in bulk, or decode any UUID or ULID to its version, variant and timestamp. Runs in your browser.",
+			"og:image": "https://danialasghar.com/og-default.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "UUID v7, v4 and ULID Generator and Decoder",
+			"og:type": "website",
+			"og:url": "https://danialasghar.com/tools/uuid-ulid-generator/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "Generate UUID v4, time-ordered UUID v7 and ULIDs in bulk, or decode any UUID or ULID to its version, variant and timestamp. Runs in your browser.",
+			"twitter:image": "https://danialasghar.com/og-default.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "UUID v7, v4 and ULID Generator and Decoder"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"applicationCategory": "DeveloperApplication",
+				"author": {
+					"@id": "https://danialasghar.com/#person"
+				},
+				"browserRequirements": "Requires JavaScript",
+				"dateModified": "2026-12-02",
+				"datePublished": "2026-12-02",
+				"description": "Generate UUID v4, time-ordered UUID v7 and ULIDs in bulk, or decode any UUID or ULID to its version, variant and timestamp. Runs in your browser.",
+				"isAccessibleForFree": true,
+				"name": "UUID v4, v7 and ULID Generator and Decoder",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"operatingSystem": "Web",
+				"url": "https://danialasghar.com/tools/uuid-ulid-generator/"
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "For a primary key in Postgres, v7 is usually the better choice: new rows get increasing keys, so inserts land at the right edge of the B-tree index instead of on random pages. Use v4 when the ID must not reveal when the row was created, because a v7 carries its creation time to the millisecond."
+						},
+						"name": "Should I use UUIDv7 or UUIDv4 for a primary key?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "They have the same idea and the same 48-bit millisecond timestamp, but different bits. A ULID uses all 80 remaining bits for randomness and is written in 26 Crockford base32 characters. A UUIDv7 gives up 6 of those bits to the version and variant fields and is written as 36 hex characters with hyphens. A ULID stored in a uuid column is 128 bits like any UUID, but it is not a valid v7."
+						},
+						"name": "Is a ULID the same as a UUIDv7?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Yes, within one batch or page session. When two IDs share a millisecond, the later one keeps the timestamp and increases the random bits: a v7 adds a random step (RFC 9562 §6.2 Method 2), and a ULID adds one, as the ULID spec says. A batch of 1,000 is therefore already sorted. IDs from separate machines are only ordered to the millisecond."
+						},
+						"name": "Are IDs generated in the same millisecond still in order?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "All randomness comes from the browser's Web Crypto API: crypto.randomUUID for v4 where the browser has it, otherwise crypto.getRandomValues, which also supplies every v7 and ULID. Math.random is never used. Nothing is sent anywhere, and the page makes no network requests."
+						},
+						"name": "How random are the generated IDs?"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/",
+						"name": "Home",
+						"position": 1
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/",
+						"name": "Tools",
+						"position": 2
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/time/",
+						"name": "Time & IDs",
+						"position": 3
+					},
+					{
+						"@type": "ListItem",
+						"item": "https://danialasghar.com/tools/uuid-ulid-generator/",
+						"name": "UUID v4, v7 and ULID Generator and Decoder",
+						"position": 4
+					}
+				]
+			}
+		],
+		"h1": [
+			"UUID v4, v7 and ULID Generator and Decoder"
+		],
+		"headingIds": [
+			"tool-next-heading",
+			"how-it-works",
+			"a-worked-example",
+			"uuid-primary-keys-in-postgres-and-rails",
+			"limitations",
+			"faq",
+			"nl-heading"
 		]
 	},
 	"/topics/": {
