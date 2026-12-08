@@ -1,0 +1,67 @@
+---
+title: 'DocifyLab — Zero-Upload PDF & Research Tools'
+problem: 'Online PDF and citation tools upload CVs, statements and unpublished manuscripts to servers nobody can audit.'
+order: 5
+featured: false
+role: 'Design & Engineering'
+tech: ['Astro', 'Cloudflare', 'WebAssembly', 'qpdf', 'pdf.js', 'pdf-lib', 'WebCrypto', 'Content-Security-Policy']
+liveUrl: 'https://docifylab.org'
+highlights:
+  - '28 live PDF, redaction, authenticity and research tools that process files in the browser'
+  - 'qpdf compiled to WebAssembly, with pdf.js rendering in a Web Worker'
+  - 'Each tool works inside a sealed frame whose CSP allows only its own origin plus Crossref and OpenAlex'
+  - 'Local-first storage for presets, SHA-256 receipts and CSL-JSON reference collections, with no accounts'
+draft: false
+---
+
+## Problem
+
+The usual free PDF tool asks you to upload the file first. For the documents people
+actually process (CVs, bank statements, signed contracts, manuscripts under review)
+that means trusting a stranger's deletion policy with no way to check it. Citation
+tools have a related problem: they "fix" references without showing which fields
+changed or where the correct data came from.
+
+## Requirements
+
+- Process every file on the user's device, with no upload path at all.
+- Make the privacy claim verifiable from the outside, not just stated.
+- Where a tool can check its own output, check it and show the result.
+- Let researchers verify references against the published record.
+
+## Constraints
+
+- Static hosting only: no application server that could receive a document.
+- Must work on ordinary laptops and phones, within the browser's memory.
+- Reference lookups need the network, so that exception has to be narrow and disclosed.
+
+## Architecture
+
+The site is a static Astro build served from Cloudflare's edge. Each tool page embeds
+its working area from a separate `/workspace/<tool>` path, served with a stricter
+Content-Security-Policy than the outer page: scripts only from the site itself,
+`connect-src` limited to the site plus `api.crossref.org` and `api.openalex.org`,
+`form-action 'none'` and `frame-ancestors 'self'`.
+
+Inside that frame, qpdf compiled to WebAssembly does structural PDF work, pdf.js
+renders pages in a Web Worker, pdf-lib edits PDF objects, and WebCrypto computes
+SHA-256 fingerprints.
+
+## Engineering Decisions
+
+- **Sealed frames over trust.** Even a compromised dependency could not send a file
+  anywhere, because the browser enforces the frame's network policy.
+- **Metadata out, never files.** Reference checks send each reference's details to
+  Crossref and OpenAlex, up to four at a time, and say so before they run.
+- **Receipts without contents.** Checking tools can save a receipt keyed by the file's
+  SHA-256 and size. It holds counts only, never text or findings.
+- **Self-checking output.** Compression measures the result against the requested
+  size; image redaction reopens the saved file and confirms each region is solid.
+
+## Tradeoffs
+
+Client-side processing needs JavaScript and is bounded by the device's memory, and
+the WebAssembly engine downloads before the first job. In exchange, the privacy
+guarantee rests on inspectable response headers and hosting with nowhere to receive
+a file. The full write-up is in
+[Building DocifyLab](/blog/building-docifylab-zero-upload-pdf-research-tools/).
