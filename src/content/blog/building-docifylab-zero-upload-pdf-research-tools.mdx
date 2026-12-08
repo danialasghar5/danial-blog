@@ -1,0 +1,114 @@
+---
+title: "Building DocifyLab: 23+ Zero-Upload PDF, Redaction & Academic Reference Tools on the Edge"
+seoTitle: "Building DocifyLab: Zero-Upload PDF & Reference Tools"
+description: "How DocifyLab runs PDF, redaction and reference tools entirely in the browser: qpdf compiled to WebAssembly, sealed CSP frames and local-first storage."
+ogImage: "/og/building-docifylab-zero-upload-pdf-research-tools.png"
+pubDate: 2026-12-08
+tags:
+  - "pdf"
+  - "privacy"
+  - "webassembly"
+  - "content-security-policy"
+  - "cloudflare"
+  - "astro"
+draft: false
+---
+
+Most free PDF sites work the same way: you pick a file, it goes to someone else's server, and a processed copy comes back. That is fine for a restaurant menu. It is not fine for the files people actually run through these tools: a CV with a home address, a bank statement for a visa application, a signed contract, or an unpublished manuscript under review.
+
+[DocifyLab](https://docifylab.org) is my answer to that. It is a set of document and research tools that do their work in your browser tab. Your file is read, processed and saved on your own device, and never uploaded. 28 tools are live as I write this, with more marked "Soon" in the menu.
+
+This post covers how it is built and the decisions that keep that promise checkable rather than just stated.
+
+## Why I built it
+
+Two problems kept showing up.
+
+The first is privacy. To merge two PDFs, most services want the whole document on their servers first, and you can't check their promise to delete it.
+
+The second is trust in the output. A citation tool that "fixes" your references rarely shows which fields it changed or where the correct data came from.
+
+So DocifyLab has two rules. Files stay on the device. And where a tool can check its own result, it does, and shows you the check.
+
+## Architecture: static pages, sealed frames
+
+The site is a static Astro build served from Cloudflare's edge. There is no application server receiving documents. The hosting has nowhere to put a file even if the browser tried to send one.
+
+### The engines run in your browser
+
+The heavy work is done by libraries that ship with the page:
+
+- **qpdf compiled to WebAssembly** handles structural work such as merging, splitting and rewriting PDFs.
+- **pdf.js** reads and renders pages inside a Web Worker, so large files don't freeze the tab.
+- **pdf-lib** builds and edits PDF objects.
+- The browser's own **WebCrypto** computes SHA-256 fingerprints.
+
+The interesting part is how the page around them is locked down.
+
+### Each tool works inside a sealed frame
+
+Every tool page embeds its working area from a separate path, such as `/workspace/merge-pdf` or `/workspace/check-references`. That frame is served with its own Content-Security-Policy, stricter than the outer page. Here is the part that matters:
+
+```text
+default-src 'self';
+script-src 'self' 'wasm-unsafe-eval';
+connect-src 'self' https://api.crossref.org https://api.openalex.org;
+worker-src 'self' blob:;
+object-src 'none'; base-uri 'none'; form-action 'none';
+frame-ancestors 'self'
+```
+
+Read it as a list of what the frame cannot do:
+
+- It can't load scripts from anywhere but DocifyLab's own static files. `'wasm-unsafe-eval'` lets it compile the bundled WebAssembly, nothing more.
+- `connect-src` lets it talk to its own origin and two public scholarly APIs, and nothing else. A compromised dependency could not send your file to some other server; the browser would block the request.
+- `form-action 'none'` means it can't submit a form anywhere. `frame-ancestors 'self'` means only DocifyLab can embed it.
+
+The outer page also loads Cloudflare's cookieless Web Analytics beacon, which is why its own policy allows that one host. The frame that holds your file does not.
+
+### The one thing that leaves the device, and when
+
+The reference tools are the exception, and they say so before they run. [Check references](https://docifylab.org/check-references) sends the details of each reference (authors, title, year, DOI) to Crossref and OpenAlex, up to four entries at a time. It never sends the file. If a reference has a DOI, Crossref is asked first and OpenAlex second. Without one, it runs a bibliographic search and scores the top three results. When the best match comes from OpenAlex and has a DOI, the tool fetches the Crossref record too, because Crossref carries the publisher's retraction and correction notices.
+
+That is why the frame's policy names exactly those two API hosts, which anyone can confirm from the response headers.
+
+### Local-first storage
+
+There are no accounts. What you choose to keep is stored in your browser, and a [Saved on this device](https://docifylab.org/saved) page shows all of it:
+
+- **Settings:** named presets for each tool (up to 100). A preset called "Default" loads each time that tool opens.
+- **Receipts:** a record of what a checking tool reported for a file, keyed by the file's SHA-256 fingerprint and size (up to 5,000). A receipt holds counts only, never the file's text or anything found in it.
+- **Reference collections:** references saved from the research tools as CSL-JSON (up to 50), exportable as BibTeX for LaTeX or CSL-JSON for Zotero.
+
+One JSON backup file holds everything, so you can move it to another browser. Restoring merges by most recent change and checks each item first.
+
+## Tools that check their own work
+
+The second rule shows up in small ways. [Compress PDF](https://docifylab.org/compress-pdf) can aim for an exact upload limit, such as "under 2 MB", then measures the result against it rather than guessing. [Redact image](https://docifylab.org/redact-image) fills each box you drew, saves the image, opens the saved copy again, and reports whether every region is solid and whether any metadata survived.
+
+When a tool can't be sure, it says so. The aim is findings you can check, not guarantees.
+
+## What's inside
+
+**Core PDF and image tools.** [Merge PDF](https://docifylab.org/merge-pdf), [Split PDF](https://docifylab.org/split-pdf) and [Compress PDF](https://docifylab.org/compress-pdf) cover the everyday jobs. Converters handle JPG to PDF, PDF to JPG or PNG, text extraction, and tables or bank statements to CSV.
+
+**Privacy and document authenticity.**
+
+- [Redact image](https://docifylab.org/redact-image) blacks out names, numbers and faces in a screenshot or photo, and strips its metadata.
+- [Find personal data in PDF](https://docifylab.org/find-personal-data-in-pdf) lists emails, phone numbers, ID numbers, and card and bank details page by page, with values masked to their last four characters. It has presets for HIPAA Safe Harbor and UK GDPR subject access requests.
+- [Check if PDF was edited](https://docifylab.org/check-if-pdf-was-edited) reads the file's save history, metadata, fonts and page drawings. It ranks the signals by strength and lists the usual innocent causes for each. For a file saved more than once, you can download an earlier save and see what it looked like before the later changes.
+- [Verify PDF signature](https://docifylab.org/verify-pdf-signature) checks whether each digital signature is intact, who its certificate names, and whether the document changed after signing.
+
+**Academic and research tools.** The [Research Lab](https://docifylab.org/research-lab) groups the reference and methods tools:
+
+- [Check references against Crossref and OpenAlex](https://docifylab.org/check-references) links every match to its DOI, so you can see the evidence yourself.
+- [PDF to BibTeX](https://docifylab.org/pdf-to-bibtex) finds the reference section of a paper and turns it into a `.bib` file. Lookups are optional; without them, the tool uses only the text it found.
+- Research calculators (Cronbach's alpha, effect size, sample size, APA statistics formatting) show their working and cite the published method behind it.
+
+## Trade-offs
+
+Doing everything client-side has costs. The tools need JavaScript. Big files are limited by the device's memory. The WebAssembly engine downloads before the first job, so a cold first run is slower than a warm server-side tool.
+
+In return, the privacy promise doesn't rest on a policy page. It rests on response headers anyone can inspect and on hosting with nowhere to receive a file.
+
+If you work with documents you'd rather not hand to a stranger, try [DocifyLab](https://docifylab.org). If something is wrong or missing, tell me. That feedback shapes what moves out of "Soon" next.

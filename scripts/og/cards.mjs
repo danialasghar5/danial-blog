@@ -28,6 +28,21 @@ const TABLE_LOCKS = {
 export const cards = [
 	// ---------------------------------------------------------------- posts
 	{
+		slug: 'building-docifylab-zero-upload-pdf-research-tools',
+		out: 'og/building-docifylab-zero-upload-pdf-research-tools.png',
+		title: 'Building DocifyLab: 23+ Zero-Upload PDF, Redaction & Academic Reference Tools on the Edge',
+		topic: 'Projects · DocifyLab', accent: 'cyan', layout: 'band', motif: 'logPanel',
+		data: {
+			// The /workspace/* frame's real Content-Security-Policy (docifylab.org, 2026-12-08).
+			lines: [
+				"script-src 'self' 'wasm-unsafe-eval';",
+				"connect-src 'self' https://api.crossref.org https://api.openalex.org;",
+				"form-action 'none'; frame-ancestors 'self'",
+			],
+			highlight: { "'wasm-unsafe-eval'": 'a', "connect-src": 'f', "'none'": 'e' },
+		},
+	},
+	{
 		slug: 'postgres-race-conditions-row-locks-rails',
 		out: 'og/postgres-race-conditions-row-locks-rails.png',
 		title: 'Fixing Postgres Race Conditions & Row-Level Deadlocks in Production Rails',
