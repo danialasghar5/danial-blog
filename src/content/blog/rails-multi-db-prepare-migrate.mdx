@@ -1,0 +1,269 @@
+---
+title: "Rails db:prepare vs db:migrate with Multiple Databases (Rails 8 and Solid Queue)"
+seoTitle: "Rails db:prepare vs db:migrate with Multiple Databases"
+description: "What db:prepare and db:migrate do to each database in a Rails 8 app, what Rails 8.0 changed, and the seeds and schema traps in Solid Queue deploys."
+ogImage: "/og/rails-multi-db-prepare-migrate.png"
+pubDate: 2026-12-12
+category: "database-reliability"
+hasCustomSchema: true
+tags:
+  - "rails"
+  - "postgres"
+  - "migrations"
+  - "solid-queue"
+  - "deployment"
+draft: false
+---
+
+<script type="application/ld+json">{`
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Rails db:prepare vs db:migrate with Multiple Databases (Rails 8 and Solid Queue)",
+  "description": "What db:prepare and db:migrate do to each database in a Rails 8 app, what Rails 8.0 changed, and the seeds and schema traps in Solid Queue deploys.",
+  "image": "https://danialasghar.com/og/rails-multi-db-prepare-migrate.png",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "author": {
+    "@type": "Person",
+    "name": "Danial Asghar",
+    "jobTitle": "Senior Backend Engineer",
+    "url": "https://danialasghar.com/about/",
+    "sameAs": [
+      "https://github.com/danialasghar5",
+      "https://www.linkedin.com/in/danial-asghar5/"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Danial Asghar"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://danialasghar.com/blog/rails-multi-db-prepare-migrate/"
+  },
+  "keywords": [
+    "rails db:prepare multiple databases",
+    "rails db:prepare vs db:migrate",
+    "solid queue db:prepare",
+    "rails 8 multiple databases migrations"
+  ],
+  "articleSection": "Database Reliability",
+  "inLanguage": "en"
+}
+`}</script>
+
+<script type="application/ld+json">{`
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between db:prepare and db:migrate in Rails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Since Rails 8.0 both tasks create a missing database and load its schema file before running pending migrations. The difference is seeds: db:prepare runs db/seeds.rb when it has just set up a database whose seeds setting is true, which is only the primary by default. db:migrate never seeds. Before Rails 8.0, db:migrate only ran pending migrations and failed on a missing database."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does db:migrate create the Solid Queue database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Rails 8.0 and later, yes: db:migrate creates the queue database if it is missing and loads db/queue_schema.rb into it when it has no schema_migrations table. Before Rails 8.0 it did neither, and because Solid Queue ships a schema file instead of migrations, db:migrate left the queue database without tables. Use db:prepare there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did db:prepare run my seeds in production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Before Rails 8.0, db:prepare loaded seeds whenever it created any database, so adding a new database such as a queue database to an existing environment ran db/seeds.rb against the primary. Rails 8.0 added a per-database seeds setting that defaults to true only for the primary. On older versions, set up the new database with its own tasks first, and keep seeds idempotent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does db:prepare not load my schema file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rails treats a database as already set up as soon as its schema_migrations table exists. It does not compare the tables against the schema file. A database with a schema_migrations table but missing tables is skipped, and the missing tables surface later as PG::UndefinedTable errors. Load that database's schema explicitly with db:schema:load:<name>, which drops and recreates the tables in its schema file."
+      }
+    }
+  ]
+}
+`}</script>
+
+A new Rails 8 app doesn't have one production database. It has four: the primary, plus separate databases for Solid Cache, Solid Queue and Solid Cable. The container entrypoint Rails generates runs `bin/rails db:prepare` every time the server starts. Plenty of deploy scripts written before Rails 8 still run `db:migrate`.
+
+Those two tasks do different things to each of those four databases, and what `db:migrate` does changed in Rails 8.0. This post walks through what each task does per database, as the Rails source implements it, and the two traps that bite multi-database apps: seeds that run when you didn't expect them, and a schema file that never gets loaded.
+
+## What a Rails 8 app actually has
+
+Here is the production block the Rails 8.1 generator writes for a Postgres app (app name `shop`):
+
+```yaml
+production:
+  primary: &primary_production
+    <<: *default
+    database: shop_production
+    username: shop
+    password: <%= ENV["SHOP_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: shop_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: shop_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: shop_production_cable
+    migrations_paths: db/cable_migrate
+```
+
+Each entry is its own database, with its own migrations directory and its own schema file. Rails names that file after the config: `db/schema.rb` for the primary and `db/<name>_schema.rb` for the others, so the queue's is `db/queue_schema.rb`.
+
+The Solid Queue installer creates `db/queue_schema.rb` and no migrations. Its README says to "run `db:prepare` in production to ensure the database is created and the schema is loaded." That schema file is the only thing that creates the Solid Queue tables, so the question that matters is which task loads it.
+
+Each extra database is also another connection pool in every process that uses it. If you add one, recheck your totals with the [connection pool calculator](/tools/connection-pool-calculator/).
+
+## How Rails decides a database is already set up
+
+Both tasks share one helper in `ActiveRecord::Tasks::DatabaseTasks` (Rails 8.0 and 8.1):
+
+```ruby
+def initialize_database(db_config)
+  with_temporary_pool(db_config) do
+    begin
+      database_already_initialized = migration_connection_pool.schema_migration.table_exists?
+    rescue ActiveRecord::NoDatabaseError
+      create(db_config)
+      retry
+    end
+
+    unless database_already_initialized
+      schema_dump_path = schema_dump_path(db_config)
+      if schema_dump_path && File.exist?(schema_dump_path)
+        load_schema(db_config)
+      end
+    end
+
+    !database_already_initialized
+  end
+end
+```
+
+Read it line by line:
+
+- If the database doesn't exist, Rails creates it.
+- If the database has no `schema_migrations` table, Rails treats it as new and loads its schema file.
+- If `schema_migrations` exists, Rails treats the database as set up and **never looks at the schema file**. It doesn't compare tables; that one table is the whole test.
+
+The last rule is behind the second trap below.
+
+## What db:prepare does
+
+`db:prepare` calls `prepare_all`. For each database in the current environment:
+
+1. Run `initialize_database`: create it if missing, load its schema file if it has no `schema_migrations` table.
+2. Collect pending migrations from every database and run them in version order across databases.
+3. Dump the schema for databases it migrated, if `dump_schema_after_migration` is on. The production template turns it off.
+4. Run `db/seeds.rb` once, if step 1 set up a database whose `seeds` setting is true.
+
+In development, `db:prepare` also prepares the test databases, unless `SKIP_TEST_DATABASE` or `DATABASE_URL` is set.
+
+## What db:migrate does, and what Rails 8.0 changed
+
+Before Rails 8.0, `db:migrate` only ran pending migrations. A missing database made it fail with `ActiveRecord::NoDatabaseError`. A database whose tables come from a schema file, like Solid Queue's, has no migrations to run, so `db:migrate` left it empty, and the first enqueue failed with `PG::UndefinedTable: relation "solid_queue_jobs" does not exist`.
+
+Rails 8.0 changed that. Its Active Record changelog says: "When running `db:migrate` on a fresh database, load the databases schemas before running migrations." In the source, `migrate_all` now calls the same `initialize_database` on every database before migrating, and so does the per-database `db:migrate:<name>`.
+
+Here is the comparison per database:
+
+| Database state | `db:migrate` before 8.0 | `db:migrate` 8.0+ | `db:prepare` |
+|---|---|---|---|
+| Doesn't exist | Fails (`NoDatabaseError`) | Creates it, loads the schema file | Creates it, loads the schema file |
+| Exists, no `schema_migrations` | Runs pending migrations only | Loads the schema file, then migrates | Loads the schema file, then migrates |
+| Already set up | Runs pending migrations | Runs pending migrations | Runs pending migrations |
+| Seeds | Never | Never | 8.0+: when a newly set-up database has `seeds` on. Before 8.0: when any database was set up |
+
+On Rails 8.0 and later, the practical difference between the two tasks is seeds. On older versions, only `db:prepare` gets a Solid Queue database working.
+
+## Trap 1: seeds you didn't ask for
+
+Before Rails 8.0, `prepare_all` set a single flag the moment it created *any* database, and then ran `db/seeds.rb`. Seeds run against the primary.
+
+Picture an app that has been in production for two years. You add Solid Queue with its own database and deploy. The entrypoint runs `db:prepare`, which creates the queue database, so it seeds, and your seed file runs against a primary full of real data. If that file deletes rows, resets records or creates admin users, it does so in production. The Rails 8.0 changelog entry for this fix describes it as "leading to potential loss of data if a database is added to an existing environment" (rails/rails#53348).
+
+Rails 8.0 added a per-database `seeds` setting. It defaults to `true` for the primary and `false` for every other database, and `prepare_all` now seeds only when it has just set up a database with `seeds` on. Adding a queue database no longer triggers your seed file.
+
+If you are still on Rails 7.x:
+
+- Before the deploy that adds a database, set it up with its own tasks: `bin/rails db:create:queue` and `bin/rails db:schema:load:queue`. Once it has a `schema_migrations` table, `db:prepare` won't treat it as new.
+- Make `db/seeds.rb` safe to run twice whatever the version: `find_or_create_by!` instead of `create!`, and no `destroy_all`.
+
+## Trap 2: the schema file that never loads
+
+The other trap comes from the one-table test. If a database ends up with a `schema_migrations` table but without the tables from its schema file, both tasks consider it set up. Neither loads the schema file, on any version. The tables are simply missing, and you find out from the first query that needs them: `PG::UndefinedTable` when Solid Queue starts, or on the first job enqueue.
+
+The usual way in is a migration run against that database before its schema was loaded. The migrator creates `schema_migrations` as it starts, and before Rails 8.0 nothing loaded the schema first: `db:migrate:queue` on a fresh queue database leaves exactly this state. A restore or copy that brought `schema_migrations` across without the other tables does the same.
+
+The fix is to load that one database's schema explicitly:
+
+```bash
+bin/rails db:schema:load:queue
+```
+
+Know what this does before you run it:
+
+- **It drops and recreates every table in that schema file.** The generated `queue_schema.rb` uses `create_table ... force: :cascade`. Any jobs already in those tables are gone. It loads only the named database and leaves the others alone.
+- **In production it refuses to run** and raises `ActiveRecord::ProtectedEnvironmentError`, because schema loads check every database in the environment. Overriding that takes `DISABLE_DATABASE_ENVIRONMENT_CHECK=1`. Only set it once you have confirmed which database you're loading and that it holds nothing you need.
+
+## Which task to run where
+
+- **Rails 8.0 or later, container deploys:** the generated entrypoint's `db:prepare` is the right default. It sets up any new database, migrates all of them, and seeds only a brand-new primary.
+- **Rails 8.0 or later, separate release step:** `db:migrate` is enough if you never want seeds to run on deploy. It sets up new databases too.
+- **Before Rails 8.0:** use `db:prepare` for Solid Queue, Cache and Cable databases, and set up any newly added database with `db:create:<name>` and `db:schema:load:<name>` before the deploy that introduces it.
+- **A database Rails shouldn't manage** (a reporting database, a shared database another team migrates): add `database_tasks: false` to its config. Both tasks skip it, and they skip replicas too.
+
+Migrations that lock tables are a separate risk on every database. The [safe migration checker](/tools/rails-safe-migration-checker/) flags the ones that will block writes.
+
+## Common mistakes
+
+- **Copying a pre-8.0 deploy script that runs only `db:migrate`** onto a 7.x app with Solid Queue. The queue database never gets its tables.
+- **Assuming `db:prepare` repairs a database.** It only sets up a database with no `schema_migrations` table. It never re-loads a schema for missing tables.
+- **Running `db:schema:load` without a database name.** The plain task loads every database in the environment, primary included.
+- **Seed files that aren't idempotent.** Even on 8.0+, a brand-new primary in a new environment seeds; make that safe to repeat.
+
+## Key takeaways
+
+- A Rails 8 app runs up to **four databases**, each with its own `migrations_paths` and `db/<name>_schema.rb`.
+- Rails considers a database set up when its **`schema_migrations` table exists**. That is the only check.
+- Since **Rails 8.0**, `db:migrate` creates missing databases and loads their schemas, just like `db:prepare`. Before 8.0 it did neither.
+- The remaining difference is **seeds**: `db:prepare` seeds a newly set-up database whose `seeds` setting is true, which is the primary by default.
+- Before 8.0, adding a database and running `db:prepare` **ran your seeds against the primary**.
+- A database with `schema_migrations` but missing tables needs **`db:schema:load:<name>`**, which drops and recreates those tables.
+
+## FAQ
+
+### What is the difference between db:prepare and db:migrate in Rails?
+
+Since Rails 8.0 both tasks create a missing database and load its schema file before running pending migrations. The difference is seeds: `db:prepare` runs `db/seeds.rb` when it has just set up a database whose `seeds` setting is true, which is only the primary by default. `db:migrate` never seeds. Before Rails 8.0, `db:migrate` only ran pending migrations and failed on a missing database.
+
+### Does db:migrate create the Solid Queue database?
+
+On Rails 8.0 and later, yes: `db:migrate` creates the queue database if it is missing and loads `db/queue_schema.rb` into it when it has no `schema_migrations` table. Before Rails 8.0 it did neither, and because Solid Queue ships a schema file instead of migrations, `db:migrate` left the queue database without tables. Use `db:prepare` there.
+
+### Why did db:prepare run my seeds in production?
+
+Before Rails 8.0, `db:prepare` loaded seeds whenever it created any database, so adding a new database such as a queue database to an existing environment ran `db/seeds.rb` against the primary. Rails 8.0 added a per-database `seeds` setting that defaults to true only for the primary. On older versions, set up the new database with its own tasks first, and keep seeds idempotent.
+
+### Why does db:prepare not load my schema file?
+
+Rails treats a database as already set up as soon as its `schema_migrations` table exists. It does not compare the tables against the schema file. A database with a `schema_migrations` table but missing tables is skipped, and the missing tables surface later as `PG::UndefinedTable` errors. Load that database's schema explicitly with `db:schema:load:<name>`, which drops and recreates the tables in its schema file.
+
+## Conclusion
+
+With one database, `db:prepare` and `db:migrate` were close enough that the choice rarely mattered. With four, and with Rails 8.0 changing what `db:migrate` does, the differences decide whether your queue has tables and whether a routine deploy reruns your seeds. On 8.0 and later, keep `db:prepare` in the entrypoint and make seeds idempotent. On 7.x, set up every new database by hand before the deploy that adds it. On any version, remember that Rails trusts one table, `schema_migrations`, to tell it a database is ready. For how the queue database is used once it exists, see [how Solid Queue works under the hood](/blog/how-solid-queue-works/).
