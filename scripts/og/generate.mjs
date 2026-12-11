@@ -61,12 +61,18 @@ for (const card of todo) {
 	const html = join(work, `${name}.html`);
 	const shot = join(work, `${name}.png`);
 	writeFileSync(html, renderCard(card, fonts));
-	execFileSync(CHROME, [
-		'--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-		'--window-size=1200,630', '--allow-file-access-from-files', '--virtual-time-budget=4000',
-		`--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check',
-		`--screenshot=${shot}`, pathToFileURL(html).href,
-	], { stdio: 'ignore' });
+	try {
+		execFileSync(CHROME, [
+			'--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+			'--window-size=1200,630', '--allow-file-access-from-files', '--virtual-time-budget=4000',
+			`--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check',
+			`--screenshot=${shot}`, pathToFileURL(html).href,
+		], { stdio: 'ignore' });
+	} catch (error) {
+		// Chrome 158 can exit non-zero after writing the screenshot ("Teardown watchdog
+		// expired"). Keep the file it wrote; the size check below still validates it.
+		if (!existsSync(shot)) throw error;
+	}
 
 	const out = join(root, 'public', card.out);
 	mkdirSync(dirname(out), { recursive: true });
