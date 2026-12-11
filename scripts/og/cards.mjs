@@ -43,6 +43,21 @@ export const cards = [
 		},
 	},
 	{
+		slug: 'rails-multi-db-prepare-migrate',
+		out: 'og/rails-multi-db-prepare-migrate.png',
+		title: 'Rails db:prepare vs db:migrate with Multiple Databases',
+		topic: DB, accent: 'cyan', layout: 'band', motif: 'resultTable',
+		data: {
+			// The article's comparison table: what each task does to a database (Rails source, 7-2/8-0/8-1-stable).
+			columns: ['task', 'missing database', 'no schema_migrations', 'seeds'],
+			rows: [
+				{ cells: ['db:migrate (before 8.0)', 'fails', 'migrations only', 'never'] },
+				{ cells: ['db:migrate (8.0+)', 'create + load', 'load schema', 'never'] },
+				{ cells: ['db:prepare (8.0+)', 'create + load', 'load schema', 'new primary'], hot: true },
+			],
+		},
+	},
+	{
 		slug: 'postgres-race-conditions-row-locks-rails',
 		out: 'og/postgres-race-conditions-row-locks-rails.png',
 		title: 'Fixing Postgres Race Conditions & Row-Level Deadlocks in Production Rails',

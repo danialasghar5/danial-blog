@@ -1399,6 +1399,152 @@
 			"nl-heading"
 		]
 	},
+	"/blog/rails-multi-db-prepare-migrate/": {
+		"loc": "https://danialasghar.com/blog/rails-multi-db-prepare-migrate/",
+		"lastmod": "2026-12-12T00:00:00.000Z",
+		"title": "Rails db:prepare vs db:migrate with Multiple Databases",
+		"canonical": "https://danialasghar.com/blog/rails-multi-db-prepare-migrate/",
+		"meta": {
+			"description": "What db:prepare and db:migrate do to each database in a Rails 8 app, what Rails 8.0 changed, and the seeds and schema traps in Solid Queue deploys.",
+			"og:description": "What db:prepare and db:migrate do to each database in a Rails 8 app, what Rails 8.0 changed, and the seeds and schema traps in Solid Queue deploys.",
+			"og:image": "https://danialasghar.com/og/rails-multi-db-prepare-migrate.png",
+			"og:site_name": "Danial Asghar",
+			"og:title": "Rails db:prepare vs db:migrate with Multiple Databases",
+			"og:type": "article",
+			"og:url": "https://danialasghar.com/blog/rails-multi-db-prepare-migrate/",
+			"twitter:card": "summary_large_image",
+			"twitter:creator": "@Danialasghar2",
+			"twitter:description": "What db:prepare and db:migrate do to each database in a Rails 8 app, what Rails 8.0 changed, and the seeds and schema traps in Solid Queue deploys.",
+			"twitter:image": "https://danialasghar.com/og/rails-multi-db-prepare-migrate.png",
+			"twitter:site": "@Danialasghar2",
+			"twitter:title": "Rails db:prepare vs db:migrate with Multiple Databases"
+		},
+		"jsonLd": [
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@id": "https://danialasghar.com/#person",
+						"@type": "Person",
+						"email": "mailto:hello@danialasghar.com",
+						"jobTitle": "Senior Backend Engineer",
+						"name": "Danial Asghar",
+						"sameAs": [
+							"https://github.com/danialasghar5",
+							"https://x.com/Danialasghar2"
+						],
+						"url": "https://danialasghar.com/"
+					},
+					{
+						"@id": "https://danialasghar.com/#website",
+						"@type": "WebSite",
+						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"name": "Danial Asghar",
+						"publisher": {
+							"@id": "https://danialasghar.com/#person"
+						},
+						"url": "https://danialasghar.com/"
+					}
+				]
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"articleSection": "Database Reliability",
+				"author": {
+					"@type": "Person",
+					"jobTitle": "Senior Backend Engineer",
+					"name": "Danial Asghar",
+					"sameAs": [
+						"https://github.com/danialasghar5",
+						"https://www.linkedin.com/in/danial-asghar5/"
+					],
+					"url": "https://danialasghar.com/about/"
+				},
+				"dateModified": "2026-12-12",
+				"datePublished": "2026-12-12",
+				"description": "What db:prepare and db:migrate do to each database in a Rails 8 app, what Rails 8.0 changed, and the seeds and schema traps in Solid Queue deploys.",
+				"headline": "Rails db:prepare vs db:migrate with Multiple Databases (Rails 8 and Solid Queue)",
+				"image": "https://danialasghar.com/og/rails-multi-db-prepare-migrate.png",
+				"inLanguage": "en",
+				"keywords": [
+					"rails db:prepare multiple databases",
+					"rails db:prepare vs db:migrate",
+					"solid queue db:prepare",
+					"rails 8 multiple databases migrations"
+				],
+				"mainEntityOfPage": {
+					"@id": "https://danialasghar.com/blog/rails-multi-db-prepare-migrate/",
+					"@type": "WebPage"
+				},
+				"publisher": {
+					"@type": "Person",
+					"name": "Danial Asghar"
+				}
+			},
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Since Rails 8.0 both tasks create a missing database and load its schema file before running pending migrations. The difference is seeds: db:prepare runs db/seeds.rb when it has just set up a database whose seeds setting is true, which is only the primary by default. db:migrate never seeds. Before Rails 8.0, db:migrate only ran pending migrations and failed on a missing database."
+						},
+						"name": "What is the difference between db:prepare and db:migrate in Rails?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "On Rails 8.0 and later, yes: db:migrate creates the queue database if it is missing and loads db/queue_schema.rb into it when it has no schema_migrations table. Before Rails 8.0 it did neither, and because Solid Queue ships a schema file instead of migrations, db:migrate left the queue database without tables. Use db:prepare there."
+						},
+						"name": "Does db:migrate create the Solid Queue database?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Before Rails 8.0, db:prepare loaded seeds whenever it created any database, so adding a new database such as a queue database to an existing environment ran db/seeds.rb against the primary. Rails 8.0 added a per-database seeds setting that defaults to true only for the primary. On older versions, set up the new database with its own tasks first, and keep seeds idempotent."
+						},
+						"name": "Why did db:prepare run my seeds in production?"
+					},
+					{
+						"@type": "Question",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Rails treats a database as already set up as soon as its schema_migrations table exists. It does not compare the tables against the schema file. A database with a schema_migrations table but missing tables is skipped, and the missing tables surface later as PG::UndefinedTable errors. Load that database's schema explicitly with db:schema:load:<name>, which drops and recreates the tables in its schema file."
+						},
+						"name": "Why does db:prepare not load my schema file?"
+					}
+				]
+			}
+		],
+		"h1": [
+			"Rails db:prepare vs db:migrate with Multiple Databases (Rails 8 and Solid Queue)"
+		],
+		"headingIds": [
+			"what-a-rails-8-app-actually-has",
+			"how-rails-decides-a-database-is-already-set-up",
+			"what-dbprepare-does",
+			"what-dbmigrate-does-and-what-rails-80-changed",
+			"trap-1-seeds-you-didnt-ask-for",
+			"trap-2-the-schema-file-that-never-loads",
+			"which-task-to-run-where",
+			"common-mistakes",
+			"key-takeaways",
+			"faq",
+			"what-is-the-difference-between-dbprepare-and-dbmigrate-in-rails",
+			"does-dbmigrate-create-the-solid-queue-database",
+			"why-did-dbprepare-run-my-seeds-in-production",
+			"why-does-dbprepare-not-load-my-schema-file",
+			"conclusion",
+			"related-head",
+			"toc-rail-head",
+			"nl-heading"
+		]
+	},
 	"/blog/sidekiq-job-runs-twice-at-least-once-delivery/": {
 		"loc": "https://danialasghar.com/blog/sidekiq-job-runs-twice-at-least-once-delivery/",
 		"lastmod": "2026-07-20T00:00:00.000Z",
@@ -6048,32 +6194,38 @@
 							"itemListElement": [
 								{
 									"@type": "ListItem",
-									"name": "Find Blocking Queries in Postgres with pg_locks (Rails)",
+									"name": "Rails db:prepare vs db:migrate with Multiple Databases (Rails 8 and Solid Queue)",
 									"position": 1,
+									"url": "https://danialasghar.com/blog/rails-multi-db-prepare-migrate/"
+								},
+								{
+									"@type": "ListItem",
+									"name": "Find Blocking Queries in Postgres with pg_locks (Rails)",
+									"position": 2,
 									"url": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/"
 								},
 								{
 									"@type": "ListItem",
 									"name": "Postgres Lock Modes in Rails: FOR UPDATE vs FOR SHARE vs Advisory",
-									"position": 2,
+									"position": 3,
 									"url": "https://danialasghar.com/blog/postgres-lock-modes-rails/"
 								},
 								{
 									"@type": "ListItem",
 									"name": "Rails Connection Pool Exhaustion: Fixing ActiveRecord::ConnectionTimeoutError",
-									"position": 3,
+									"position": 4,
 									"url": "https://danialasghar.com/blog/rails-connection-pool-exhaustion/"
 								},
 								{
 									"@type": "ListItem",
 									"name": "Fixing Rails Deadlocks: ActiveRecord::Deadlocked (40P01) in Production",
-									"position": 4,
+									"position": 5,
 									"url": "https://danialasghar.com/blog/rails-deadlock-activerecord/"
 								},
 								{
 									"@type": "ListItem",
 									"name": "Fixing Postgres Race Conditions & Row-Level Deadlocks in Production Rails",
-									"position": 5,
+									"position": 6,
 									"url": "https://danialasghar.com/blog/postgres-race-conditions-row-locks-rails/"
 								}
 							]
