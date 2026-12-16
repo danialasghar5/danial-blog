@@ -2,22 +2,22 @@
 	"/": {
 		"loc": "https://danialasghar.com/",
 		"lastmod": null,
-		"title": "Danial Asghar — Reliability Engineering for Rails & AI Backends",
+		"title": "Danial Asghar — Senior Ruby on Rails & PostgreSQL Engineer",
 		"canonical": "https://danialasghar.com/",
 		"meta": {
-			"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
-			"og:description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+			"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
+			"og:description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Danial Asghar — Reliability Engineering for Rails & AI Backends",
+			"og:title": "Danial Asghar — Senior Ruby on Rails & PostgreSQL Engineer",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+			"twitter:description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Danial Asghar — Reliability Engineering for Rails & AI Backends"
+			"twitter:title": "Danial Asghar — Senior Ruby on Rails & PostgreSQL Engineer"
 		},
 		"jsonLd": [
 			{
@@ -38,7 +38,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -60,22 +60,22 @@
 	"/about/": {
 		"loc": "https://danialasghar.com/about/",
 		"lastmod": null,
-		"title": "About — Danial Asghar",
+		"title": "About Danial Asghar — Senior Rails & PostgreSQL Engineer",
 		"canonical": "https://danialasghar.com/about/",
 		"meta": {
-			"description": "Danial Asghar — Senior Backend Engineer. Building and scaling production Rails, Shopify, and AWS applications.",
-			"og:description": "Danial Asghar — Senior Backend Engineer. Building and scaling production Rails, Shopify, and AWS applications.",
+			"description": "Danial Asghar is a senior backend engineer building production Rails, Postgres, Shopify and AWS systems, from async job pipelines to LLM workers.",
+			"og:description": "Danial Asghar is a senior backend engineer building production Rails, Postgres, Shopify and AWS systems, from async job pipelines to LLM workers.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "About — Danial Asghar",
+			"og:title": "About Danial Asghar — Senior Rails & PostgreSQL Engineer",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/about/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Danial Asghar — Senior Backend Engineer. Building and scaling production Rails, Shopify, and AWS applications.",
+			"twitter:description": "Danial Asghar is a senior backend engineer building production Rails, Postgres, Shopify and AWS systems, from async job pipelines to LLM workers.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "About — Danial Asghar"
+			"twitter:title": "About Danial Asghar — Senior Rails & PostgreSQL Engineer"
 		},
 		"jsonLd": [
 			{
@@ -96,7 +96,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -132,22 +132,22 @@
 	"/blog/": {
 		"loc": "https://danialasghar.com/blog/",
 		"lastmod": null,
-		"title": "Writing on Rails Reliability & Background Jobs — Danial Asghar",
+		"title": "Rails Reliability & Background Jobs Blog — Danial Asghar",
 		"canonical": "https://danialasghar.com/blog/",
 		"meta": {
-			"description": "Production-grounded writing on Rails architecture, background processing, database reliability, and AI-powered backends.",
-			"og:description": "Production-grounded writing on Rails architecture, background processing, database reliability, and AI-powered backends.",
+			"description": "Rails jobs that run twice, slow queues, Postgres deadlocks and pool timeouts: production write-ups with the SQL, config and code that fixed each one.",
+			"og:description": "Rails jobs that run twice, slow queues, Postgres deadlocks and pool timeouts: production write-ups with the SQL, config and code that fixed each one.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Writing on Rails Reliability & Background Jobs — Danial Asghar",
+			"og:title": "Rails Reliability & Background Jobs Blog — Danial Asghar",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/blog/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Production-grounded writing on Rails architecture, background processing, database reliability, and AI-powered backends.",
+			"twitter:description": "Rails jobs that run twice, slow queues, Postgres deadlocks and pool timeouts: production write-ups with the SQL, config and code that fixed each one.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Writing on Rails Reliability & Background Jobs — Danial Asghar"
+			"twitter:title": "Rails Reliability & Background Jobs Blog — Danial Asghar"
 		},
 		"jsonLd": [
 			{
@@ -168,7 +168,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -242,7 +242,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -312,14 +312,14 @@
 	"/blog/find-blocking-queries-postgres-pg-locks/": {
 		"loc": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/",
 		"lastmod": "2026-11-30T00:00:00.000Z",
-		"title": "Find Blocking Queries in Postgres with pg_locks",
+		"title": "Find Blocking Queries in Postgres with pg_locks (Rails)",
 		"canonical": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/",
 		"meta": {
 			"description": "The pg_locks + pg_stat_activity query to find what's blocking a Rails query right now, how to read it, and how to cancel the offending backend safely.",
 			"og:description": "The pg_locks + pg_stat_activity query to find what's blocking a Rails query right now, how to read it, and how to cancel the offending backend safely.",
 			"og:image": "https://danialasghar.com/og/find-blocking-queries-postgres-pg-locks.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Find Blocking Queries in Postgres with pg_locks",
+			"og:title": "Find Blocking Queries in Postgres with pg_locks (Rails)",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/blog/find-blocking-queries-postgres-pg-locks/",
 			"twitter:card": "summary_large_image",
@@ -327,7 +327,7 @@
 			"twitter:description": "The pg_locks + pg_stat_activity query to find what's blocking a Rails query right now, how to read it, and how to cancel the offending backend safely.",
 			"twitter:image": "https://danialasghar.com/og/find-blocking-queries-postgres-pg-locks.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Find Blocking Queries in Postgres with pg_locks"
+			"twitter:title": "Find Blocking Queries in Postgres with pg_locks (Rails)"
 		},
 		"jsonLd": [
 			{
@@ -348,7 +348,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -519,7 +519,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -544,7 +544,7 @@
 				},
 				"dateModified": "2026-08-04",
 				"datePublished": "2026-08-04",
-				"description": "A deep look at Solid Queue internals — execution tables, SKIP LOCKED claiming, concurrency controls, heartbeats — and the one guarantee it doesn't give you.",
+				"description": "Solid Queue runs jobs on Postgres, not Redis. How the dispatcher, SKIP LOCKED claims, and polling actually work under the hood — and the trade-offs.",
 				"headline": "How Solid Queue Works Under the Hood (Rails 8)",
 				"image": "https://danialasghar.com/og/how-solid-queue-works.png",
 				"inLanguage": "en",
@@ -685,14 +685,14 @@
 	"/blog/idempotent-ai-workers-rails/": {
 		"loc": "https://danialasghar.com/blog/idempotent-ai-workers-rails/",
 		"lastmod": "2026-07-07T00:00:00.000Z",
-		"title": "Idempotent Sidekiq Workers for LLM Calls (Rails)",
+		"title": "Idempotent Sidekiq Workers for LLM Calls: No Double Bills",
 		"canonical": "https://danialasghar.com/blog/idempotent-ai-workers-rails/",
 		"meta": {
 			"description": "An LLM call behind a Sidekiq job runs at least once. Make workers idempotent so a retry never double-classifies — or double-bills your OpenAI calls.",
 			"og:description": "An LLM call behind a Sidekiq job runs at least once. Make workers idempotent so a retry never double-classifies — or double-bills your OpenAI calls.",
 			"og:image": "https://danialasghar.com/og/idempotent-ai-workers-rails.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Idempotent Sidekiq Workers for LLM Calls (Rails)",
+			"og:title": "Idempotent Sidekiq Workers for LLM Calls: No Double Bills",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/blog/idempotent-ai-workers-rails/",
 			"twitter:card": "summary_large_image",
@@ -700,7 +700,7 @@
 			"twitter:description": "An LLM call behind a Sidekiq job runs at least once. Make workers idempotent so a retry never double-classifies — or double-bills your OpenAI calls.",
 			"twitter:image": "https://danialasghar.com/og/idempotent-ai-workers-rails.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Idempotent Sidekiq Workers for LLM Calls (Rails)"
+			"twitter:title": "Idempotent Sidekiq Workers for LLM Calls: No Double Bills"
 		},
 		"jsonLd": [
 			{
@@ -721,7 +721,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -746,7 +746,7 @@
 				},
 				"dateModified": "2026-07-07",
 				"datePublished": "2026-07-07",
-				"description": "An LLM call behind a Sidekiq job runs at least once, not exactly once. How to make Rails workers idempotent so a retry never double-classifies or double-bills.",
+				"description": "An LLM call behind a Sidekiq job runs at least once. Make workers idempotent so a retry never double-classifies — or double-bills your OpenAI calls.",
 				"headline": "Idempotent Background Workers for LLM Calls in Rails",
 				"image": "https://danialasghar.com/og/idempotent-ai-workers-rails.png",
 				"inLanguage": "en",
@@ -858,22 +858,22 @@
 	"/blog/postgres-lock-modes-rails/": {
 		"loc": "https://danialasghar.com/blog/postgres-lock-modes-rails/",
 		"lastmod": "2026-11-30T00:00:00.000Z",
-		"title": "Postgres Lock Modes in Rails: FOR UPDATE & More",
+		"title": "Postgres Lock Modes in Rails: FOR UPDATE, SKIP LOCKED & More",
 		"canonical": "https://danialasghar.com/blog/postgres-lock-modes-rails/",
 		"meta": {
-			"description": "Every Rails row-lock mode: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED and advisory locks — when to use each and how the wrong one causes deadlocks.",
-			"og:description": "Every Rails row-lock mode: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED and advisory locks — when to use each and how the wrong one causes deadlocks.",
+			"description": "Every Rails row-lock mode — FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED, advisory locks — when to use each and how the wrong one deadlocks.",
+			"og:description": "Every Rails row-lock mode — FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED, advisory locks — when to use each and how the wrong one deadlocks.",
 			"og:image": "https://danialasghar.com/og/postgres-lock-modes-rails.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Postgres Lock Modes in Rails: FOR UPDATE & More",
+			"og:title": "Postgres Lock Modes in Rails: FOR UPDATE, SKIP LOCKED & More",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/blog/postgres-lock-modes-rails/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Every Rails row-lock mode: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED and advisory locks — when to use each and how the wrong one causes deadlocks.",
+			"twitter:description": "Every Rails row-lock mode — FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED, advisory locks — when to use each and how the wrong one deadlocks.",
 			"twitter:image": "https://danialasghar.com/og/postgres-lock-modes-rails.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Postgres Lock Modes in Rails: FOR UPDATE & More"
+			"twitter:title": "Postgres Lock Modes in Rails: FOR UPDATE, SKIP LOCKED & More"
 		},
 		"jsonLd": [
 			{
@@ -894,7 +894,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -919,7 +919,7 @@
 				},
 				"dateModified": "2026-11-30",
 				"datePublished": "2026-11-30",
-				"description": "Every Rails row-lock mode: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED and advisory locks — when to use each and how the wrong one causes deadlocks.",
+				"description": "Every Rails row-lock mode — FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, SKIP LOCKED, advisory locks — when to use each and how the wrong one deadlocks.",
 				"headline": "Postgres Lock Modes in Rails: FOR UPDATE vs FOR SHARE vs Advisory",
 				"image": "https://danialasghar.com/og/postgres-lock-modes-rails.png",
 				"inLanguage": "en",
@@ -1075,7 +1075,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -1152,8 +1152,8 @@
 		"title": "Rails ConnectionTimeoutError: Fix Connection Pool Exhaustion",
 		"canonical": "https://danialasghar.com/blog/rails-connection-pool-exhaustion/",
 		"meta": {
-			"description": "ActiveRecord::ConnectionTimeoutError means threads outnumber pool connections. Size the pool per process, find hidden consumers, stay under max_connections.",
-			"og:description": "ActiveRecord::ConnectionTimeoutError means threads outnumber pool connections. Size the pool per process, find hidden consumers, stay under max_connections.",
+			"description": "ActiveRecord::ConnectionTimeoutError means threads outnumber pool connections. Size the pool per process, find hidden consumers, respect max_connections.",
+			"og:description": "ActiveRecord::ConnectionTimeoutError means threads outnumber pool connections. Size the pool per process, find hidden consumers, respect max_connections.",
 			"og:image": "https://danialasghar.com/og/rails-connection-pool-exhaustion.png",
 			"og:site_name": "Danial Asghar",
 			"og:title": "Rails ConnectionTimeoutError: Fix Connection Pool Exhaustion",
@@ -1161,7 +1161,7 @@
 			"og:url": "https://danialasghar.com/blog/rails-connection-pool-exhaustion/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "ActiveRecord::ConnectionTimeoutError means threads outnumber pool connections. Size the pool per process, find hidden consumers, stay under max_connections.",
+			"twitter:description": "ActiveRecord::ConnectionTimeoutError means threads outnumber pool connections. Size the pool per process, find hidden consumers, respect max_connections.",
 			"twitter:image": "https://danialasghar.com/og/rails-connection-pool-exhaustion.png",
 			"twitter:site": "@Danialasghar2",
 			"twitter:title": "Rails ConnectionTimeoutError: Fix Connection Pool Exhaustion"
@@ -1185,7 +1185,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -1210,7 +1210,7 @@
 				},
 				"dateModified": "2026-11-17",
 				"datePublished": "2026-11-17",
-				"description": "ActiveRecord::ConnectionTimeoutError means threads outnumber pool connections. Size the pool per process, find hidden consumers, stay under max_connections.",
+				"description": "ActiveRecord::ConnectionTimeoutError means threads outnumber pool connections. Size the pool per process, find hidden consumers, respect max_connections.",
 				"headline": "Rails Connection Pool Exhaustion: Fixing ActiveRecord::ConnectionTimeoutError",
 				"image": "https://danialasghar.com/og/rails-connection-pool-exhaustion.png",
 				"inLanguage": "en",
@@ -1328,14 +1328,14 @@
 	"/blog/rails-deadlock-activerecord/": {
 		"loc": "https://danialasghar.com/blog/rails-deadlock-activerecord/",
 		"lastmod": "2026-11-17T00:00:00.000Z",
-		"title": "Fix ActiveRecord::Deadlocked (40P01) in Rails",
+		"title": "Fix ActiveRecord::Deadlocked (40P01) in Rails and Postgres",
 		"canonical": "https://danialasghar.com/blog/rails-deadlock-activerecord/",
 		"meta": {
 			"description": "Why Postgres kills one transaction on a deadlock, how to read the 40P01 log, the lock-ordering rule that prevents it, and the SQL to diagnose it live.",
 			"og:description": "Why Postgres kills one transaction on a deadlock, how to read the 40P01 log, the lock-ordering rule that prevents it, and the SQL to diagnose it live.",
 			"og:image": "https://danialasghar.com/og/rails-deadlock-activerecord.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Fix ActiveRecord::Deadlocked (40P01) in Rails",
+			"og:title": "Fix ActiveRecord::Deadlocked (40P01) in Rails and Postgres",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/blog/rails-deadlock-activerecord/",
 			"twitter:card": "summary_large_image",
@@ -1343,7 +1343,7 @@
 			"twitter:description": "Why Postgres kills one transaction on a deadlock, how to read the 40P01 log, the lock-ordering rule that prevents it, and the SQL to diagnose it live.",
 			"twitter:image": "https://danialasghar.com/og/rails-deadlock-activerecord.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Fix ActiveRecord::Deadlocked (40P01) in Rails"
+			"twitter:title": "Fix ActiveRecord::Deadlocked (40P01) in Rails and Postgres"
 		},
 		"jsonLd": [
 			{
@@ -1364,7 +1364,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -1544,7 +1544,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -1654,14 +1654,14 @@
 	"/blog/sidekiq-job-runs-twice-at-least-once-delivery/": {
 		"loc": "https://danialasghar.com/blog/sidekiq-job-runs-twice-at-least-once-delivery/",
 		"lastmod": "2026-07-20T00:00:00.000Z",
-		"title": "Why Sidekiq Jobs Run Twice — and How to Stop It",
+		"title": "Why Sidekiq Jobs Run Twice — and How to Stop Duplicates",
 		"canonical": "https://danialasghar.com/blog/sidekiq-job-runs-twice-at-least-once-delivery/",
 		"meta": {
 			"description": "Sidekiq runs jobs at least once, so duplicates happen. The 5 windows where a job re-runs — and how to stop double-charges with idempotent workers.",
 			"og:description": "Sidekiq runs jobs at least once, so duplicates happen. The 5 windows where a job re-runs — and how to stop double-charges with idempotent workers.",
 			"og:image": "https://danialasghar.com/og/sidekiq-job-runs-twice-at-least-once-delivery.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Why Sidekiq Jobs Run Twice — and How to Stop It",
+			"og:title": "Why Sidekiq Jobs Run Twice — and How to Stop Duplicates",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/blog/sidekiq-job-runs-twice-at-least-once-delivery/",
 			"twitter:card": "summary_large_image",
@@ -1669,7 +1669,7 @@
 			"twitter:description": "Sidekiq runs jobs at least once, so duplicates happen. The 5 windows where a job re-runs — and how to stop double-charges with idempotent workers.",
 			"twitter:image": "https://danialasghar.com/og/sidekiq-job-runs-twice-at-least-once-delivery.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Why Sidekiq Jobs Run Twice — and How to Stop It"
+			"twitter:title": "Why Sidekiq Jobs Run Twice — and How to Stop Duplicates"
 		},
 		"jsonLd": [
 			{
@@ -1690,7 +1690,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -1715,7 +1715,7 @@
 				},
 				"dateModified": "2026-07-20",
 				"datePublished": "2026-07-20",
-				"description": "Sidekiq runs jobs at least once, not exactly once. Here's why background jobs execute twice — deploys, retries, timeouts, lost acks — and where the fix actually lives.",
+				"description": "Sidekiq runs jobs at least once, so duplicates happen. The 5 windows where a job re-runs — and how to stop double-charges with idempotent workers.",
 				"headline": "Why Your Sidekiq Job Runs Twice (At-Least-Once Delivery Explained)",
 				"image": "https://danialasghar.com/og/sidekiq-job-runs-twice-at-least-once-delivery.png",
 				"inLanguage": "en",
@@ -1834,22 +1834,22 @@
 	"/blog/sidekiq-retry-strategy-transient-vs-permanent-failures/": {
 		"loc": "https://danialasghar.com/blog/sidekiq-retry-strategy-transient-vs-permanent-failures/",
 		"lastmod": "2026-07-30T00:00:00.000Z",
-		"title": "Sidekiq Retry: Default Count, Interval & Backoff",
+		"title": "Sidekiq Retry: Default Count, Interval & Backoff Explained",
 		"canonical": "https://danialasghar.com/blog/sidekiq-retry-strategy-transient-vs-permanent-failures/",
 		"meta": {
-			"description": "Sidekiq's default retry count, the backoff formula, and when to stop. Set retry intervals right — and skip jobs that can never succeed.",
-			"og:description": "Sidekiq's default retry count, the backoff formula, and when to stop. Set retry intervals right — and skip jobs that can never succeed.",
+			"description": "Sidekiq retries a failed job 25 times over about three weeks. See the backoff formula, tune retry intervals, and skip jobs that can never succeed.",
+			"og:description": "Sidekiq retries a failed job 25 times over about three weeks. See the backoff formula, tune retry intervals, and skip jobs that can never succeed.",
 			"og:image": "https://danialasghar.com/og/sidekiq-retry-strategy.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Sidekiq Retry: Default Count, Interval & Backoff",
+			"og:title": "Sidekiq Retry: Default Count, Interval & Backoff Explained",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/blog/sidekiq-retry-strategy-transient-vs-permanent-failures/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Sidekiq's default retry count, the backoff formula, and when to stop. Set retry intervals right — and skip jobs that can never succeed.",
+			"twitter:description": "Sidekiq retries a failed job 25 times over about three weeks. See the backoff formula, tune retry intervals, and skip jobs that can never succeed.",
 			"twitter:image": "https://danialasghar.com/og/sidekiq-retry-strategy.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Sidekiq Retry: Default Count, Interval & Backoff"
+			"twitter:title": "Sidekiq Retry: Default Count, Interval & Backoff Explained"
 		},
 		"jsonLd": [
 			{
@@ -1870,7 +1870,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -1895,7 +1895,7 @@
 				},
 				"dateModified": "2026-07-30",
 				"datePublished": "2026-07-30",
-				"description": "Not every failed job should retry. A practical guide to Sidekiq retry strategy — backoff, error classification, the Dead Set, and when to stop.",
+				"description": "Sidekiq retries a failed job 25 times over about three weeks. See the backoff formula, tune retry intervals, and skip jobs that can never succeed.",
 				"headline": "Sidekiq Retry Strategy: Transient vs Permanent Failures",
 				"image": "https://danialasghar.com/og/sidekiq-retry-strategy.png",
 				"inLanguage": "en",
@@ -2019,8 +2019,8 @@
 		"title": "Solid Queue vs Sidekiq (2026): The Real Decision Guide",
 		"canonical": "https://danialasghar.com/blog/solid-queue-vs-sidekiq/",
 		"meta": {
-			"description": "Not a feature table. When Solid Queue wins, when Sidekiq wins, and the one question that usually decides it — from a senior Rails engineer.",
-			"og:description": "Not a feature table. When Solid Queue wins, when Sidekiq wins, and the one question that usually decides it — from a senior Rails engineer.",
+			"description": "Choosing between Solid Queue and Sidekiq? It’s not a throughput threshold: it’s where your complexity lives and whether your database can absorb the queue.",
+			"og:description": "Choosing between Solid Queue and Sidekiq? It’s not a throughput threshold: it’s where your complexity lives and whether your database can absorb the queue.",
 			"og:image": "https://danialasghar.com/og/solid-queue-vs-sidekiq.png",
 			"og:site_name": "Danial Asghar",
 			"og:title": "Solid Queue vs Sidekiq (2026): The Real Decision Guide",
@@ -2028,7 +2028,7 @@
 			"og:url": "https://danialasghar.com/blog/solid-queue-vs-sidekiq/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Not a feature table. When Solid Queue wins, when Sidekiq wins, and the one question that usually decides it — from a senior Rails engineer.",
+			"twitter:description": "Choosing between Solid Queue and Sidekiq? It’s not a throughput threshold: it’s where your complexity lives and whether your database can absorb the queue.",
 			"twitter:image": "https://danialasghar.com/og/solid-queue-vs-sidekiq.png",
 			"twitter:site": "@Danialasghar2",
 			"twitter:title": "Solid Queue vs Sidekiq (2026): The Real Decision Guide"
@@ -2052,7 +2052,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2077,7 +2077,7 @@
 				},
 				"dateModified": "2026-08-17",
 				"datePublished": "2026-08-17",
-				"description": "Solid Queue vs Sidekiq isn't a throughput threshold — it's about where your complexity lives and whether your database can absorb the queue. A decision framework.",
+				"description": "Choosing between Solid Queue and Sidekiq? It’s not a throughput threshold: it’s where your complexity lives and whether your database can absorb the queue.",
 				"headline": "Solid Queue vs Sidekiq: How to Actually Decide (Rails 8)",
 				"image": "https://danialasghar.com/og/solid-queue-vs-sidekiq.png",
 				"inLanguage": "en",
@@ -2204,14 +2204,14 @@
 	"/blog/why-background-jobs-are-slow/": {
 		"loc": "https://danialasghar.com/blog/why-background-jobs-are-slow/",
 		"lastmod": "2026-08-10T00:00:00.000Z",
-		"title": "Why Sidekiq Jobs Are Slow: Latency vs Execution",
+		"title": "Why Sidekiq Jobs Are Slow: Queue Latency vs Execution Time",
 		"canonical": "https://danialasghar.com/blog/why-background-jobs-are-slow/",
 		"meta": {
 			"description": "Slow job? It either waited in the queue or ran slowly. Measure which with Sidekiq::Queue#latency before you tune — a diagnostic method, not guesswork.",
 			"og:description": "Slow job? It either waited in the queue or ran slowly. Measure which with Sidekiq::Queue#latency before you tune — a diagnostic method, not guesswork.",
 			"og:image": "https://danialasghar.com/og/why-background-jobs-are-slow.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Why Sidekiq Jobs Are Slow: Latency vs Execution",
+			"og:title": "Why Sidekiq Jobs Are Slow: Queue Latency vs Execution Time",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/blog/why-background-jobs-are-slow/",
 			"twitter:card": "summary_large_image",
@@ -2219,7 +2219,7 @@
 			"twitter:description": "Slow job? It either waited in the queue or ran slowly. Measure which with Sidekiq::Queue#latency before you tune — a diagnostic method, not guesswork.",
 			"twitter:image": "https://danialasghar.com/og/why-background-jobs-are-slow.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Why Sidekiq Jobs Are Slow: Latency vs Execution"
+			"twitter:title": "Why Sidekiq Jobs Are Slow: Queue Latency vs Execution Time"
 		},
 		"jsonLd": [
 			{
@@ -2240,7 +2240,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2265,7 +2265,7 @@
 				},
 				"dateModified": "2026-08-10",
 				"datePublished": "2026-08-10",
-				"description": "A “slow” background job either waited (queue latency) or ran slowly (execution time). Measure which — then a diagnostic method for fixing each, in Rails.",
+				"description": "Slow job? It either waited in the queue or ran slowly. Measure which with Sidekiq::Queue#latency before you tune — a diagnostic method, not guesswork.",
 				"headline": "Why Your Rails Background Jobs Are Slow: Queue Latency vs. Execution Time",
 				"image": "https://danialasghar.com/og/why-background-jobs-are-slow.png",
 				"inLanguage": "en",
@@ -2382,22 +2382,22 @@
 	"/contact/": {
 		"loc": "https://danialasghar.com/contact/",
 		"lastmod": null,
-		"title": "Contact — Danial Asghar",
+		"title": "Contact Danial Asghar — Rails & PostgreSQL Consulting",
 		"canonical": "https://danialasghar.com/contact/",
 		"meta": {
-			"description": "Get in touch with Danial Asghar about freelance and contract engineering work.",
-			"og:description": "Get in touch with Danial Asghar about freelance and contract engineering work.",
+			"description": "Contact Danial Asghar, senior Rails backend engineer, about consulting on background jobs, Sidekiq, Solid Queue and Postgres reliability. Email or GitHub.",
+			"og:description": "Contact Danial Asghar, senior Rails backend engineer, about consulting on background jobs, Sidekiq, Solid Queue and Postgres reliability. Email or GitHub.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Contact — Danial Asghar",
+			"og:title": "Contact Danial Asghar — Rails & PostgreSQL Consulting",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/contact/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Get in touch with Danial Asghar about freelance and contract engineering work.",
+			"twitter:description": "Contact Danial Asghar, senior Rails backend engineer, about consulting on background jobs, Sidekiq, Solid Queue and Postgres reliability. Email or GitHub.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Contact — Danial Asghar"
+			"twitter:title": "Contact Danial Asghar — Rails & PostgreSQL Consulting"
 		},
 		"jsonLd": [
 			{
@@ -2418,7 +2418,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2454,22 +2454,22 @@
 	"/privacy/": {
 		"loc": "https://danialasghar.com/privacy/",
 		"lastmod": null,
-		"title": "Privacy Policy — Danial Asghar",
+		"title": "Privacy Policy: Analytics, Newsletter, Tools — Danial Asghar",
 		"canonical": "https://danialasghar.com/privacy/",
 		"meta": {
-			"description": "How Danial Asghar's site handles analytics, newsletter sign-ups, and the in-browser developer tools.",
-			"og:description": "How Danial Asghar's site handles analytics, newsletter sign-ups, and the in-browser developer tools.",
+			"description": "What this site collects: cookieless Cloudflare Web Analytics and newsletter emails. No ads or tracking cookies; the developer tools run in your browser.",
+			"og:description": "What this site collects: cookieless Cloudflare Web Analytics and newsletter emails. No ads or tracking cookies; the developer tools run in your browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Privacy Policy — Danial Asghar",
+			"og:title": "Privacy Policy: Analytics, Newsletter, Tools — Danial Asghar",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/privacy/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "How Danial Asghar's site handles analytics, newsletter sign-ups, and the in-browser developer tools.",
+			"twitter:description": "What this site collects: cookieless Cloudflare Web Analytics and newsletter emails. No ads or tracking cookies; the developer tools run in your browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Privacy Policy — Danial Asghar"
+			"twitter:title": "Privacy Policy: Analytics, Newsletter, Tools — Danial Asghar"
 		},
 		"jsonLd": [
 			{
@@ -2490,7 +2490,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2526,22 +2526,22 @@
 	"/projects/": {
 		"loc": "https://danialasghar.com/projects/",
 		"lastmod": null,
-		"title": "Projects — Danial Asghar",
+		"title": "Projects by Danial Asghar — Rails, Shopify & AI Backends",
 		"canonical": "https://danialasghar.com/projects/",
 		"meta": {
-			"description": "Applications, tools, and SaaS extensions I've designed, built, and shipped with Rails, Shopify, and AWS.",
-			"og:description": "Applications, tools, and SaaS extensions I've designed, built, and shipped with Rails, Shopify, and AWS.",
+			"description": "Systems Danial Asghar designed and shipped: async LLM lead scoring, AI ticket triage, a Shopify UGC app and zero-upload PDF tools, with the trade-offs.",
+			"og:description": "Systems Danial Asghar designed and shipped: async LLM lead scoring, AI ticket triage, a Shopify UGC app and zero-upload PDF tools, with the trade-offs.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Projects — Danial Asghar",
+			"og:title": "Projects by Danial Asghar — Rails, Shopify & AI Backends",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/projects/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Applications, tools, and SaaS extensions I've designed, built, and shipped with Rails, Shopify, and AWS.",
+			"twitter:description": "Systems Danial Asghar designed and shipped: async LLM lead scoring, AI ticket triage, a Shopify UGC app and zero-upload PDF tools, with the trade-offs.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Projects — Danial Asghar"
+			"twitter:title": "Projects by Danial Asghar — Rails, Shopify & AI Backends"
 		},
 		"jsonLd": [
 			{
@@ -2562,7 +2562,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2598,22 +2598,22 @@
 	"/projects/ai-lead-engine/": {
 		"loc": "https://danialasghar.com/projects/ai-lead-engine/",
 		"lastmod": null,
-		"title": "AI Lead Engine — Danial Asghar",
+		"title": "AI Lead Engine: Live LLM Lead Scoring in Rails 8, No SPA",
 		"canonical": "https://danialasghar.com/projects/ai-lead-engine/",
 		"meta": {
-			"description": "LLM lead scoring is asynchronous, but users expect results to appear live — without adding a single-page app to get real-time UI.",
-			"og:description": "LLM lead scoring is asynchronous, but users expect results to appear live — without adding a single-page app to get real-time UI.",
+			"description": "LLM lead scoring runs in the background, yet results must appear live. Rails 8, Solid Queue and Turbo Streams push each score into the page with no SPA.",
+			"og:description": "LLM lead scoring runs in the background, yet results must appear live. Rails 8, Solid Queue and Turbo Streams push each score into the page with no SPA.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "AI Lead Engine — Danial Asghar",
+			"og:title": "AI Lead Engine: Live LLM Lead Scoring in Rails 8, No SPA",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/projects/ai-lead-engine/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "LLM lead scoring is asynchronous, but users expect results to appear live — without adding a single-page app to get real-time UI.",
+			"twitter:description": "LLM lead scoring runs in the background, yet results must appear live. Rails 8, Solid Queue and Turbo Streams push each score into the page with no SPA.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "AI Lead Engine — Danial Asghar"
+			"twitter:title": "AI Lead Engine: Live LLM Lead Scoring in Rails 8, No SPA"
 		},
 		"jsonLd": [
 			{
@@ -2634,7 +2634,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2646,8 +2646,8 @@
 						"author": {
 							"@id": "https://danialasghar.com/#person"
 						},
-						"description": "LLM lead scoring is asynchronous, but users expect results to appear live — without adding a single-page app to get real-time UI.",
-						"headline": "AI Lead Engine — Danial Asghar",
+						"description": "LLM lead scoring runs in the background, yet results must appear live. Rails 8, Solid Queue and Turbo Streams push each score into the page with no SPA.",
+						"headline": "AI Lead Engine: Live LLM Lead Scoring in Rails 8, No SPA",
 						"image": "https://danialasghar.com/og-default.png",
 						"mainEntityOfPage": "https://danialasghar.com/projects/ai-lead-engine/",
 						"publisher": {
@@ -2704,22 +2704,22 @@
 	"/projects/ai-support-ticket-triage-engine/": {
 		"loc": "https://danialasghar.com/projects/ai-support-ticket-triage-engine/",
 		"lastmod": null,
-		"title": "AI Support Ticket Triage Engine — Danial Asghar",
+		"title": "AI Support Ticket Triage: LLM Classification Off the Request",
 		"canonical": "https://danialasghar.com/projects/ai-support-ticket-triage-engine/",
 		"meta": {
-			"description": "Support queues fill with unclassified tickets, but moving triage to an LLM puts a slow, non-deterministic, failure-prone call in the request path.",
-			"og:description": "Support queues fill with unclassified tickets, but moving triage to an LLM puts a slow, non-deterministic, failure-prone call in the request path.",
+			"description": "Support tickets pile up unclassified, and an inline LLM call is slow and flaky. Idempotent Sidekiq workers and OpenAI Structured Outputs triage them.",
+			"og:description": "Support tickets pile up unclassified, and an inline LLM call is slow and flaky. Idempotent Sidekiq workers and OpenAI Structured Outputs triage them.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "AI Support Ticket Triage Engine — Danial Asghar",
+			"og:title": "AI Support Ticket Triage: LLM Classification Off the Request",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/projects/ai-support-ticket-triage-engine/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Support queues fill with unclassified tickets, but moving triage to an LLM puts a slow, non-deterministic, failure-prone call in the request path.",
+			"twitter:description": "Support tickets pile up unclassified, and an inline LLM call is slow and flaky. Idempotent Sidekiq workers and OpenAI Structured Outputs triage them.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "AI Support Ticket Triage Engine — Danial Asghar"
+			"twitter:title": "AI Support Ticket Triage: LLM Classification Off the Request"
 		},
 		"jsonLd": [
 			{
@@ -2740,7 +2740,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2752,8 +2752,8 @@
 						"author": {
 							"@id": "https://danialasghar.com/#person"
 						},
-						"description": "Support queues fill with unclassified tickets, but moving triage to an LLM puts a slow, non-deterministic, failure-prone call in the request path.",
-						"headline": "AI Support Ticket Triage Engine — Danial Asghar",
+						"description": "Support tickets pile up unclassified, and an inline LLM call is slow and flaky. Idempotent Sidekiq workers and OpenAI Structured Outputs triage them.",
+						"headline": "AI Support Ticket Triage: LLM Classification Off the Request",
 						"image": "https://danialasghar.com/og-default.png",
 						"mainEntityOfPage": "https://danialasghar.com/projects/ai-support-ticket-triage-engine/",
 						"publisher": {
@@ -2810,22 +2810,22 @@
 	"/projects/covetpics/": {
 		"loc": "https://danialasghar.com/projects/covetpics/",
 		"lastmod": null,
-		"title": "CovetPics — Shopify UGC Platform — Danial Asghar",
+		"title": "CovetPics: Shopify UGC App on Rails — Webhooks & Rate Limits",
 		"canonical": "https://danialasghar.com/projects/covetpics/",
 		"meta": {
-			"description": "Showing user-generated content on storefronts means running reliably inside Shopify — around its APIs, rate limits, and lossy webhooks.",
-			"og:description": "Showing user-generated content on storefronts means running reliably inside Shopify — around its APIs, rate limits, and lossy webhooks.",
+			"description": "Showing user-generated content on Shopify stores means living with API rate limits and lossy webhooks. Rails sync with reconciliation keeps it accurate.",
+			"og:description": "Showing user-generated content on Shopify stores means living with API rate limits and lossy webhooks. Rails sync with reconciliation keeps it accurate.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "CovetPics — Shopify UGC Platform — Danial Asghar",
+			"og:title": "CovetPics: Shopify UGC App on Rails — Webhooks & Rate Limits",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/projects/covetpics/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Showing user-generated content on storefronts means running reliably inside Shopify — around its APIs, rate limits, and lossy webhooks.",
+			"twitter:description": "Showing user-generated content on Shopify stores means living with API rate limits and lossy webhooks. Rails sync with reconciliation keeps it accurate.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "CovetPics — Shopify UGC Platform — Danial Asghar"
+			"twitter:title": "CovetPics: Shopify UGC App on Rails — Webhooks & Rate Limits"
 		},
 		"jsonLd": [
 			{
@@ -2846,7 +2846,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2858,8 +2858,8 @@
 						"author": {
 							"@id": "https://danialasghar.com/#person"
 						},
-						"description": "Showing user-generated content on storefronts means running reliably inside Shopify — around its APIs, rate limits, and lossy webhooks.",
-						"headline": "CovetPics — Shopify UGC Platform — Danial Asghar",
+						"description": "Showing user-generated content on Shopify stores means living with API rate limits and lossy webhooks. Rails sync with reconciliation keeps it accurate.",
+						"headline": "CovetPics: Shopify UGC App on Rails — Webhooks & Rate Limits",
 						"image": "https://danialasghar.com/og-default.png",
 						"mainEntityOfPage": "https://danialasghar.com/projects/covetpics/",
 						"publisher": {
@@ -2919,8 +2919,8 @@
 		"title": "DocifyLab — Zero-Upload PDF & Research Tools — Danial Asghar",
 		"canonical": "https://danialasghar.com/projects/docifylab/",
 		"meta": {
-			"description": "Online PDF and citation tools upload CVs, statements and unpublished manuscripts to servers nobody can audit.",
-			"og:description": "Online PDF and citation tools upload CVs, statements and unpublished manuscripts to servers nobody can audit.",
+			"description": "Online PDF and citation tools upload private files to servers nobody can audit. DocifyLab runs qpdf in WebAssembly inside sealed CSP frames instead.",
+			"og:description": "Online PDF and citation tools upload private files to servers nobody can audit. DocifyLab runs qpdf in WebAssembly inside sealed CSP frames instead.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
 			"og:title": "DocifyLab — Zero-Upload PDF & Research Tools — Danial Asghar",
@@ -2928,7 +2928,7 @@
 			"og:url": "https://danialasghar.com/projects/docifylab/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Online PDF and citation tools upload CVs, statements and unpublished manuscripts to servers nobody can audit.",
+			"twitter:description": "Online PDF and citation tools upload private files to servers nobody can audit. DocifyLab runs qpdf in WebAssembly inside sealed CSP frames instead.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
 			"twitter:title": "DocifyLab — Zero-Upload PDF & Research Tools — Danial Asghar"
@@ -2952,7 +2952,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -2964,7 +2964,7 @@
 						"author": {
 							"@id": "https://danialasghar.com/#person"
 						},
-						"description": "Online PDF and citation tools upload CVs, statements and unpublished manuscripts to servers nobody can audit.",
+						"description": "Online PDF and citation tools upload private files to servers nobody can audit. DocifyLab runs qpdf in WebAssembly inside sealed CSP frames instead.",
 						"headline": "DocifyLab — Zero-Upload PDF & Research Tools — Danial Asghar",
 						"image": "https://danialasghar.com/og-default.png",
 						"mainEntityOfPage": "https://danialasghar.com/projects/docifylab/",
@@ -3016,22 +3016,22 @@
 	"/projects/interstride/": {
 		"loc": "https://danialasghar.com/projects/interstride/",
 		"lastmod": null,
-		"title": "Interstride — Danial Asghar",
+		"title": "Interstride: Career Data Sync With Sidekiq Off the Request",
 		"canonical": "https://danialasghar.com/projects/interstride/",
 		"meta": {
-			"description": "International-student career data lives across slow, rate-limited third-party services; fetching it inline would make the product slow and fragile.",
-			"og:description": "International-student career data lives across slow, rate-limited third-party services; fetching it inline would make the product slow and fragile.",
+			"description": "Career data lives in slow, rate-limited third-party APIs, so inline fetches made pages slow. Sidekiq pipelines sync it into Postgres incrementally instead.",
+			"og:description": "Career data lives in slow, rate-limited third-party APIs, so inline fetches made pages slow. Sidekiq pipelines sync it into Postgres incrementally instead.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Interstride — Danial Asghar",
+			"og:title": "Interstride: Career Data Sync With Sidekiq Off the Request",
 			"og:type": "article",
 			"og:url": "https://danialasghar.com/projects/interstride/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "International-student career data lives across slow, rate-limited third-party services; fetching it inline would make the product slow and fragile.",
+			"twitter:description": "Career data lives in slow, rate-limited third-party APIs, so inline fetches made pages slow. Sidekiq pipelines sync it into Postgres incrementally instead.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Interstride — Danial Asghar"
+			"twitter:title": "Interstride: Career Data Sync With Sidekiq Off the Request"
 		},
 		"jsonLd": [
 			{
@@ -3052,7 +3052,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -3064,8 +3064,8 @@
 						"author": {
 							"@id": "https://danialasghar.com/#person"
 						},
-						"description": "International-student career data lives across slow, rate-limited third-party services; fetching it inline would make the product slow and fragile.",
-						"headline": "Interstride — Danial Asghar",
+						"description": "Career data lives in slow, rate-limited third-party APIs, so inline fetches made pages slow. Sidekiq pipelines sync it into Postgres incrementally instead.",
+						"headline": "Interstride: Career Data Sync With Sidekiq Off the Request",
 						"image": "https://danialasghar.com/og-default.png",
 						"mainEntityOfPage": "https://danialasghar.com/projects/interstride/",
 						"publisher": {
@@ -3122,14 +3122,14 @@
 	"/services/": {
 		"loc": "https://danialasghar.com/services/",
 		"lastmod": null,
-		"title": "Rails Reliability Consulting — Background Jobs, Sidekiq, Postgres",
+		"title": "Rails Reliability Consulting: Sidekiq, Jobs & Postgres",
 		"canonical": "https://danialasghar.com/services/",
 		"meta": {
 			"description": "Fixed-scope audits and tuning for production Rails: background-job reliability, Sidekiq/Solid Queue scaling, and Postgres concurrency reviews.",
 			"og:description": "Fixed-scope audits and tuning for production Rails: background-job reliability, Sidekiq/Solid Queue scaling, and Postgres concurrency reviews.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Rails Reliability Consulting — Background Jobs, Sidekiq, Postgres",
+			"og:title": "Rails Reliability Consulting: Sidekiq, Jobs & Postgres",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/services/",
 			"twitter:card": "summary_large_image",
@@ -3137,7 +3137,7 @@
 			"twitter:description": "Fixed-scope audits and tuning for production Rails: background-job reliability, Sidekiq/Solid Queue scaling, and Postgres concurrency reviews.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Rails Reliability Consulting — Background Jobs, Sidekiq, Postgres"
+			"twitter:title": "Rails Reliability Consulting: Sidekiq, Jobs & Postgres"
 		},
 		"jsonLd": [
 			{
@@ -3158,7 +3158,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -3236,14 +3236,14 @@
 	"/terms/": {
 		"loc": "https://danialasghar.com/terms/",
 		"lastmod": null,
-		"title": "Terms of Use — Danial Asghar",
+		"title": "Terms of Use for Articles and Free Tools — Danial Asghar",
 		"canonical": "https://danialasghar.com/terms/",
 		"meta": {
 			"description": "The terms for reading the articles and using the free in-browser developer tools on danialasghar.com, including the engineering advisory disclaimer.",
 			"og:description": "The terms for reading the articles and using the free in-browser developer tools on danialasghar.com, including the engineering advisory disclaimer.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Terms of Use — Danial Asghar",
+			"og:title": "Terms of Use for Articles and Free Tools — Danial Asghar",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/terms/",
 			"twitter:card": "summary_large_image",
@@ -3251,7 +3251,7 @@
 			"twitter:description": "The terms for reading the articles and using the free in-browser developer tools on danialasghar.com, including the engineering advisory disclaimer.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Terms of Use — Danial Asghar"
+			"twitter:title": "Terms of Use for Articles and Free Tools — Danial Asghar"
 		},
 		"jsonLd": [
 			{
@@ -3272,7 +3272,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -3311,8 +3311,8 @@
 		"title": "Developer Tools — Rails & Background Jobs | Danial Asghar",
 		"canonical": "https://danialasghar.com/tools/",
 		"meta": {
-			"description": "Free, client-side developer tools for Rails reliability: connection-pool sizing for Puma, Sidekiq, and Postgres.",
-			"og:description": "Free, client-side developer tools for Rails reliability: connection-pool sizing for Puma, Sidekiq, and Postgres.",
+			"description": "Free in-browser tools for Rails reliability: Sidekiq retries, queue capacity, Puma and pool sizing, Postgres deadlocks, lock modes and safe migrations.",
+			"og:description": "Free in-browser tools for Rails reliability: Sidekiq retries, queue capacity, Puma and pool sizing, Postgres deadlocks, lock modes and safe migrations.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
 			"og:title": "Developer Tools — Rails & Background Jobs | Danial Asghar",
@@ -3320,7 +3320,7 @@
 			"og:url": "https://danialasghar.com/tools/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Free, client-side developer tools for Rails reliability: connection-pool sizing for Puma, Sidekiq, and Postgres.",
+			"twitter:description": "Free in-browser tools for Rails reliability: Sidekiq retries, queue capacity, Puma and pool sizing, Postgres deadlocks, lock modes and safe migrations.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
 			"twitter:title": "Developer Tools — Rails & Background Jobs | Danial Asghar"
@@ -3344,7 +3344,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -3416,7 +3416,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -3594,7 +3594,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -3748,7 +3748,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -3889,22 +3889,22 @@
 	"/tools/jobs/": {
 		"loc": "https://danialasghar.com/tools/jobs/",
 		"lastmod": null,
-		"title": "Jobs & Queues Tools | Danial Asghar",
+		"title": "Sidekiq & Background Job Tools: Retries, Queues, Memory",
 		"canonical": "https://danialasghar.com/tools/jobs/",
 		"meta": {
-			"description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, worked out from your own numbers. Runs in your browser.",
-			"og:description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, worked out from your own numbers. Runs in your browser.",
+			"description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, from your own numbers. Runs in your browser.",
+			"og:description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, from your own numbers. Runs in your browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Jobs & Queues Tools | Danial Asghar",
+			"og:title": "Sidekiq & Background Job Tools: Retries, Queues, Memory",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/tools/jobs/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, worked out from your own numbers. Runs in your browser.",
+			"twitter:description": "Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, from your own numbers. Runs in your browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Jobs & Queues Tools | Danial Asghar"
+			"twitter:title": "Sidekiq & Background Job Tools: Retries, Queues, Memory"
 		},
 		"jsonLd": [
 			{
@@ -3925,7 +3925,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -3970,8 +3970,8 @@
 		"title": "JSON Formatter & Validator, with Copy as Ruby Hash",
 		"canonical": "https://danialasghar.com/tools/json-formatter/",
 		"meta": {
-			"description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in your browser.",
-			"og:description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in your browser.",
+			"description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in-browser.",
+			"og:description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in-browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
 			"og:title": "JSON Formatter & Validator, with Copy as Ruby Hash",
@@ -3979,7 +3979,7 @@
 			"og:url": "https://danialasghar.com/tools/json-formatter/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in your browser.",
+			"twitter:description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in-browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
 			"twitter:title": "JSON Formatter & Validator, with Copy as Ruby Hash"
@@ -4003,7 +4003,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -4022,7 +4022,7 @@
 				"browserRequirements": "Requires JavaScript",
 				"dateModified": "2026-12-02",
 				"datePublished": "2026-12-02",
-				"description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in your browser.",
+				"description": "Format, minify and validate JSON with exact error positions, sort keys, browse a tree and copy it as a Ruby hash. Big numbers stay exact. Runs in-browser.",
 				"isAccessibleForFree": true,
 				"name": "JSON Formatter & Validator",
 				"offers": {
@@ -4111,22 +4111,22 @@
 	"/tools/jwt-decoder/": {
 		"loc": "https://danialasghar.com/tools/jwt-decoder/",
 		"lastmod": "2026-12-02T00:00:00.000Z",
-		"title": "JWT Decoder & HS256 Signature Verifier",
+		"title": "JWT Decoder & HS256 Signature Verifier (Client-Side)",
 		"canonical": "https://danialasghar.com/tools/jwt-decoder/",
 		"meta": {
-			"description": "Decode a JWT header and payload, see exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser; nothing is sent.",
-			"og:description": "Decode a JWT header and payload, see exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser; nothing is sent.",
+			"description": "Decode a JWT header and payload, read exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser.",
+			"og:description": "Decode a JWT header and payload, read exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "JWT Decoder & HS256 Signature Verifier",
+			"og:title": "JWT Decoder & HS256 Signature Verifier (Client-Side)",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/tools/jwt-decoder/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Decode a JWT header and payload, see exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser; nothing is sent.",
+			"twitter:description": "Decode a JWT header and payload, read exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "JWT Decoder & HS256 Signature Verifier"
+			"twitter:title": "JWT Decoder & HS256 Signature Verifier (Client-Side)"
 		},
 		"jsonLd": [
 			{
@@ -4147,7 +4147,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -4166,7 +4166,7 @@
 				"browserRequirements": "Requires JavaScript",
 				"dateModified": "2026-12-02",
 				"datePublished": "2026-12-02",
-				"description": "Decode a JWT header and payload, see exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser; nothing is sent.",
+				"description": "Decode a JWT header and payload, read exp, iat and nbf as dates with an expiry check, and verify HS256/384/512 signatures. Runs in your browser.",
 				"isAccessibleForFree": true,
 				"name": "JWT Decoder & HS256 Verifier",
 				"offers": {
@@ -4255,22 +4255,22 @@
 	"/tools/postgres-deadlock-analyzer/": {
 		"loc": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
 		"lastmod": "2026-11-26T00:00:00.000Z",
-		"title": "Postgres Deadlock Analyzer: Read 40P01 Reports",
+		"title": "Postgres Deadlock Analyzer: Read 40P01 Deadlock Reports",
 		"canonical": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
 		"meta": {
-			"description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and Rails fixes. Runs in your browser, nothing uploaded.",
-			"og:description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and Rails fixes. Runs in your browser, nothing uploaded.",
+			"description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and the Rails fix. Runs in your browser; nothing sent.",
+			"og:description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and the Rails fix. Runs in your browser; nothing sent.",
 			"og:image": "https://danialasghar.com/og/tools/postgres-deadlock-analyzer.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Postgres Deadlock Analyzer: Read 40P01 Reports",
+			"og:title": "Postgres Deadlock Analyzer: Read 40P01 Deadlock Reports",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/tools/postgres-deadlock-analyzer/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and Rails fixes. Runs in your browser, nothing uploaded.",
+			"twitter:description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and the Rails fix. Runs in your browser; nothing sent.",
 			"twitter:image": "https://danialasghar.com/og/tools/postgres-deadlock-analyzer.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Postgres Deadlock Analyzer: Read 40P01 Reports"
+			"twitter:title": "Postgres Deadlock Analyzer: Read 40P01 Deadlock Reports"
 		},
 		"jsonLd": [
 			{
@@ -4291,7 +4291,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -4310,7 +4310,7 @@
 				"browserRequirements": "Requires JavaScript",
 				"dateModified": "2026-11-26",
 				"datePublished": "2026-11-26",
-				"description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and Rails fixes. Runs in your browser, nothing uploaded.",
+				"description": "Paste a Postgres deadlock log or Rails 40P01 error to see the wait cycle, the lock pattern behind it and the Rails fix. Runs in your browser; nothing sent.",
 				"isAccessibleForFree": true,
 				"name": "Postgres Deadlock Analyzer",
 				"offers": {
@@ -4475,7 +4475,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -4646,7 +4646,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -4785,22 +4785,22 @@
 	"/tools/postgres/": {
 		"loc": "https://danialasghar.com/tools/postgres/",
 		"lastmod": null,
-		"title": "Postgres & ActiveRecord Tools | Danial Asghar",
+		"title": "Postgres & ActiveRecord Tools: Deadlocks, Locks, Pools",
 		"canonical": "https://danialasghar.com/tools/postgres/",
 		"meta": {
-			"description": "Postgres tools for Rails teams: read a deadlock report, look up which lock a statement or migration takes, and size your connection pool. Runs in your browser.",
-			"og:description": "Postgres tools for Rails teams: read a deadlock report, look up which lock a statement or migration takes, and size your connection pool. Runs in your browser.",
+			"description": "Postgres tools for Rails teams: read a deadlock report, see the lock a statement or migration takes, and size your connection pool. Runs in your browser.",
+			"og:description": "Postgres tools for Rails teams: read a deadlock report, see the lock a statement or migration takes, and size your connection pool. Runs in your browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Postgres & ActiveRecord Tools | Danial Asghar",
+			"og:title": "Postgres & ActiveRecord Tools: Deadlocks, Locks, Pools",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/tools/postgres/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Postgres tools for Rails teams: read a deadlock report, look up which lock a statement or migration takes, and size your connection pool. Runs in your browser.",
+			"twitter:description": "Postgres tools for Rails teams: read a deadlock report, see the lock a statement or migration takes, and size your connection pool. Runs in your browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Postgres & ActiveRecord Tools | Danial Asghar"
+			"twitter:title": "Postgres & ActiveRecord Tools: Deadlocks, Locks, Pools"
 		},
 		"jsonLd": [
 			{
@@ -4821,7 +4821,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -4863,14 +4863,14 @@
 	"/tools/puma-workers-threads-calculator/": {
 		"loc": "https://danialasghar.com/tools/puma-workers-threads-calculator/",
 		"lastmod": "2026-11-30T00:00:00.000Z",
-		"title": "Puma Workers & Threads Calculator — Sizing Guide",
+		"title": "Puma Workers & Threads Calculator — puma.rb Sizing Guide",
 		"canonical": "https://danialasghar.com/tools/puma-workers-threads-calculator/",
 		"meta": {
 			"description": "Size Puma workers and threads from CPU cores, memory and I/O wait, then copy the puma.rb and database.yml settings. Runs in your browser; nothing is sent.",
 			"og:description": "Size Puma workers and threads from CPU cores, memory and I/O wait, then copy the puma.rb and database.yml settings. Runs in your browser; nothing is sent.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Puma Workers & Threads Calculator — Sizing Guide",
+			"og:title": "Puma Workers & Threads Calculator — puma.rb Sizing Guide",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/tools/puma-workers-threads-calculator/",
 			"twitter:card": "summary_large_image",
@@ -4878,7 +4878,7 @@
 			"twitter:description": "Size Puma workers and threads from CPU cores, memory and I/O wait, then copy the puma.rb and database.yml settings. Runs in your browser; nothing is sent.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Puma Workers & Threads Calculator — Sizing Guide"
+			"twitter:title": "Puma Workers & Threads Calculator — puma.rb Sizing Guide"
 		},
 		"jsonLd": [
 			{
@@ -4899,7 +4899,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -5062,7 +5062,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -5207,8 +5207,8 @@
 		"title": "Backoff and Jitter Visualizer: Full, Equal, Decorrelated",
 		"canonical": "https://danialasghar.com/tools/retry-backoff-jitter-visualizer/",
 		"meta": {
-			"description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in your browser.",
-			"og:description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in your browser.",
+			"description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in-browser.",
+			"og:description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in-browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
 			"og:title": "Backoff and Jitter Visualizer: Full, Equal, Decorrelated",
@@ -5216,7 +5216,7 @@
 			"og:url": "https://danialasghar.com/tools/retry-backoff-jitter-visualizer/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in your browser.",
+			"twitter:description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in-browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
 			"twitter:title": "Backoff and Jitter Visualizer: Full, Equal, Decorrelated"
@@ -5240,7 +5240,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -5259,7 +5259,7 @@
 				"browserRequirements": "Requires JavaScript",
 				"dateModified": "2026-11-30",
 				"datePublished": "2026-11-30",
-				"description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in your browser.",
+				"description": "Simulate exponential backoff with full, equal or decorrelated jitter, see how retries from many clients spread out, and copy Sidekiq code. Runs in-browser.",
 				"isAccessibleForFree": true,
 				"name": "Retry Backoff & Jitter Visualizer",
 				"offers": {
@@ -5415,7 +5415,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -5582,7 +5582,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -5714,14 +5714,14 @@
 	"/tools/time/": {
 		"loc": "https://danialasghar.com/tools/time/",
 		"lastmod": null,
-		"title": "Time & IDs Tools | Danial Asghar",
+		"title": "Cron, Unix Timestamp & UUID/ULID Tools — Danial Asghar",
 		"canonical": "https://danialasghar.com/tools/time/",
 		"meta": {
 			"description": "Time and ID tools for developers: read cron schedules, convert Unix timestamps across zones, and generate or decode UUIDs and ULIDs. Runs in your browser.",
 			"og:description": "Time and ID tools for developers: read cron schedules, convert Unix timestamps across zones, and generate or decode UUIDs and ULIDs. Runs in your browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Time & IDs Tools | Danial Asghar",
+			"og:title": "Cron, Unix Timestamp & UUID/ULID Tools — Danial Asghar",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/tools/time/",
 			"twitter:card": "summary_large_image",
@@ -5729,7 +5729,7 @@
 			"twitter:description": "Time and ID tools for developers: read cron schedules, convert Unix timestamps across zones, and generate or decode UUIDs and ULIDs. Runs in your browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Time & IDs Tools | Danial Asghar"
+			"twitter:title": "Cron, Unix Timestamp & UUID/ULID Tools — Danial Asghar"
 		},
 		"jsonLd": [
 			{
@@ -5750,7 +5750,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -5828,7 +5828,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -5951,14 +5951,14 @@
 	"/tools/uuid-ulid-generator/": {
 		"loc": "https://danialasghar.com/tools/uuid-ulid-generator/",
 		"lastmod": "2026-12-02T00:00:00.000Z",
-		"title": "UUID v7, v4 and ULID Generator and Decoder",
+		"title": "UUID v7, v4 & ULID Generator and Decoder, With Timestamps",
 		"canonical": "https://danialasghar.com/tools/uuid-ulid-generator/",
 		"meta": {
 			"description": "Generate UUID v4, time-ordered UUID v7 and ULIDs in bulk, or decode any UUID or ULID to its version, variant and timestamp. Runs in your browser.",
 			"og:description": "Generate UUID v4, time-ordered UUID v7 and ULIDs in bulk, or decode any UUID or ULID to its version, variant and timestamp. Runs in your browser.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "UUID v7, v4 and ULID Generator and Decoder",
+			"og:title": "UUID v7, v4 & ULID Generator and Decoder, With Timestamps",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/tools/uuid-ulid-generator/",
 			"twitter:card": "summary_large_image",
@@ -5966,7 +5966,7 @@
 			"twitter:description": "Generate UUID v4, time-ordered UUID v7 and ULIDs in bulk, or decode any UUID or ULID to its version, variant and timestamp. Runs in your browser.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "UUID v7, v4 and ULID Generator and Decoder"
+			"twitter:title": "UUID v7, v4 & ULID Generator and Decoder, With Timestamps"
 		},
 		"jsonLd": [
 			{
@@ -5987,7 +5987,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -6102,22 +6102,22 @@
 	"/topics/": {
 		"loc": "https://danialasghar.com/topics/",
 		"lastmod": null,
-		"title": "Topics — Danial Asghar",
+		"title": "Rails & Postgres Reliability Topics — Danial Asghar",
 		"canonical": "https://danialasghar.com/topics/",
 		"meta": {
-			"description": "Browse the blog by topic — curated hubs on backend reliability engineering.",
-			"og:description": "Browse the blog by topic — curated hubs on backend reliability engineering.",
+			"description": "Rails reliability by topic: background jobs with Sidekiq and Solid Queue, and Postgres locks, deadlocks, timeouts and connection pools in production.",
+			"og:description": "Rails reliability by topic: background jobs with Sidekiq and Solid Queue, and Postgres locks, deadlocks, timeouts and connection pools in production.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Topics — Danial Asghar",
+			"og:title": "Rails & Postgres Reliability Topics — Danial Asghar",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/topics/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Browse the blog by topic — curated hubs on backend reliability engineering.",
+			"twitter:description": "Rails reliability by topic: background jobs with Sidekiq and Solid Queue, and Postgres locks, deadlocks, timeouts and connection pools in production.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Topics — Danial Asghar"
+			"twitter:title": "Rails & Postgres Reliability Topics — Danial Asghar"
 		},
 		"jsonLd": [
 			{
@@ -6138,7 +6138,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -6153,7 +6153,7 @@
 					{
 						"@id": "https://danialasghar.com/topics/",
 						"@type": "CollectionPage",
-						"description": "Browse the blog by topic — curated hubs on backend reliability engineering.",
+						"description": "Rails reliability by topic: background jobs with Sidekiq and Solid Queue, and Postgres locks, deadlocks, timeouts and connection pools in production.",
 						"isPartOf": {
 							"@id": "https://danialasghar.com/#website"
 						},
@@ -6205,22 +6205,22 @@
 	"/topics/background-jobs/": {
 		"loc": "https://danialasghar.com/topics/background-jobs/",
 		"lastmod": null,
-		"title": "Background Jobs & Async — Danial Asghar",
+		"title": "Rails Background Jobs: Sidekiq & Solid Queue Guides",
 		"canonical": "https://danialasghar.com/topics/background-jobs/",
 		"meta": {
-			"description": "Sidekiq, Solid Queue, and the reliability contract of at-least-once delivery.",
-			"og:description": "Sidekiq, Solid Queue, and the reliability contract of at-least-once delivery.",
+			"description": "Rails jobs that run twice, retry forever or sit in the queue: guides to idempotent Sidekiq and Solid Queue jobs, retry backoff, latency and sizing tools.",
+			"og:description": "Rails jobs that run twice, retry forever or sit in the queue: guides to idempotent Sidekiq and Solid Queue jobs, retry backoff, latency and sizing tools.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Background Jobs & Async — Danial Asghar",
+			"og:title": "Rails Background Jobs: Sidekiq & Solid Queue Guides",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/topics/background-jobs/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Sidekiq, Solid Queue, and the reliability contract of at-least-once delivery.",
+			"twitter:description": "Rails jobs that run twice, retry forever or sit in the queue: guides to idempotent Sidekiq and Solid Queue jobs, retry backoff, latency and sizing tools.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Background Jobs & Async — Danial Asghar"
+			"twitter:title": "Rails Background Jobs: Sidekiq & Solid Queue Guides"
 		},
 		"jsonLd": [
 			{
@@ -6241,7 +6241,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -6256,7 +6256,7 @@
 					{
 						"@id": "https://danialasghar.com/topics/background-jobs/",
 						"@type": "CollectionPage",
-						"description": "Sidekiq, Solid Queue, and the reliability contract of at-least-once delivery.",
+						"description": "Rails jobs that run twice, retry forever or sit in the queue: guides to idempotent Sidekiq and Solid Queue jobs, retry backoff, latency and sizing tools.",
 						"isPartOf": {
 							"@id": "https://danialasghar.com/#website"
 						},
@@ -6339,22 +6339,22 @@
 	"/topics/database-reliability/": {
 		"loc": "https://danialasghar.com/topics/database-reliability/",
 		"lastmod": null,
-		"title": "Database Reliability — Danial Asghar",
+		"title": "Postgres Reliability in Rails: Locks, Deadlocks & Pools",
 		"canonical": "https://danialasghar.com/topics/database-reliability/",
 		"meta": {
-			"description": "Postgres locking, transactions, isolation, and races — where correctness is enforced.",
-			"og:description": "Postgres locking, transactions, isolation, and races — where correctness is enforced.",
+			"description": "Postgres reliability in Rails: row locks and deadlocks, lock modes, finding blockers in pg_locks, timeouts and connection pools, plus free browser tools.",
+			"og:description": "Postgres reliability in Rails: row locks and deadlocks, lock modes, finding blockers in pg_locks, timeouts and connection pools, plus free browser tools.",
 			"og:image": "https://danialasghar.com/og-default.png",
 			"og:site_name": "Danial Asghar",
-			"og:title": "Database Reliability — Danial Asghar",
+			"og:title": "Postgres Reliability in Rails: Locks, Deadlocks & Pools",
 			"og:type": "website",
 			"og:url": "https://danialasghar.com/topics/database-reliability/",
 			"twitter:card": "summary_large_image",
 			"twitter:creator": "@Danialasghar2",
-			"twitter:description": "Postgres locking, transactions, isolation, and races — where correctness is enforced.",
+			"twitter:description": "Postgres reliability in Rails: row locks and deadlocks, lock modes, finding blockers in pg_locks, timeouts and connection pools, plus free browser tools.",
 			"twitter:image": "https://danialasghar.com/og-default.png",
 			"twitter:site": "@Danialasghar2",
-			"twitter:title": "Database Reliability — Danial Asghar"
+			"twitter:title": "Postgres Reliability in Rails: Locks, Deadlocks & Pools"
 		},
 		"jsonLd": [
 			{
@@ -6375,7 +6375,7 @@
 					{
 						"@id": "https://danialasghar.com/#website",
 						"@type": "WebSite",
-						"description": "Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.",
+						"description": "Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.",
 						"name": "Danial Asghar",
 						"publisher": {
 							"@id": "https://danialasghar.com/#person"
@@ -6390,7 +6390,7 @@
 					{
 						"@id": "https://danialasghar.com/topics/database-reliability/",
 						"@type": "CollectionPage",
-						"description": "Postgres locking, transactions, isolation, and races — where correctness is enforced.",
+						"description": "Postgres reliability in Rails: row locks and deadlocks, lock modes, finding blockers in pg_locks, timeouts and connection pools, plus free browser tools.",
 						"isPartOf": {
 							"@id": "https://danialasghar.com/#website"
 						},
