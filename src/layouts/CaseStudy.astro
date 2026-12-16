@@ -10,6 +10,8 @@ interface Props extends Data {}
 const {
 	title,
 	problem,
+	seoTitle,
+	seoDescription,
 	role,
 	timeframe,
 	tech = [],
@@ -22,7 +24,7 @@ const {
 const meta = [role, timeframe].filter(Boolean);
 ---
 
-<Page title={`${title} — ${SITE_TITLE}`} description={problem} type="article">
+<Page title={seoTitle ?? `${title} — ${SITE_TITLE}`} description={seoDescription ?? problem} type="article">
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([{ label: 'Home', href: '/' }, { label: 'Projects', href: '/projects/' }, { label: title }], Astro.site, Astro.url))} is:inline />
 	</Fragment>

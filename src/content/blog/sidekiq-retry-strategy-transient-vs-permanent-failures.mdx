@@ -1,6 +1,7 @@
 ---
 title: "Sidekiq Retry Strategy: Transient vs Permanent Failures"
-seoTitle: "Sidekiq Retry: Default Count, Interval & Backoff"
+seoTitle: "Sidekiq Retry: Default Count, Interval & Backoff Explained"
+seoDescription: "Sidekiq retries a failed job 25 times over about three weeks. See the backoff formula, tune retry intervals, and skip jobs that can never succeed."
 description: "Sidekiq's default retry count, the backoff formula, and when to stop. Set retry intervals right — and skip jobs that can never succeed."
 pubDate: 2026-07-30
 ogImage: "/og/sidekiq-retry-strategy.png"
@@ -22,7 +23,7 @@ import RetryDecisionFlow from '../../components/diagram/figures/RetryDecisionFlo
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Sidekiq Retry Strategy: Transient vs Permanent Failures",
-  "description": "Not every failed job should retry. A practical guide to Sidekiq retry strategy — backoff, error classification, the Dead Set, and when to stop.",
+  "description": "Sidekiq retries a failed job 25 times over about three weeks. See the backoff formula, tune retry intervals, and skip jobs that can never succeed.",
   "image": "https://danialasghar.com/og/sidekiq-retry-strategy.png",
   "datePublished": "2026-07-30",
   "dateModified": "2026-07-30",

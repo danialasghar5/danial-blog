@@ -15,6 +15,8 @@ export interface ToolGroup {
 	tier: 'signature' | 'utility';
 	menuColumn: MenuColumn;
 	order: number;
+	/** Search-result <title> for /tools/<id>/ (50–60 chars); falls back to `<label> Tools | Danial Asghar`. */
+	seoTitle?: string;
 	/** Original intro paragraphs (plain text) + meta description for the group page.
 	 *  Both are required before /tools/<id>/ can be generated. */
 	intro?: string[];
@@ -24,12 +26,13 @@ export interface ToolGroup {
 export const TOOL_GROUPS: ToolGroup[] = [
 	{
 		id: 'jobs',
+		seoTitle: 'Sidekiq & Background Job Tools: Retries, Queues, Memory',
 		label: 'Jobs & Queues',
 		tier: 'signature',
 		menuColumn: 'Jobs & Queues',
 		order: 1,
 		description:
-			'Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, worked out from your own numbers. Runs in your browser.',
+			'Background job tools for Rails teams: retry schedules, jitter, queue capacity and Sidekiq memory sizing, from your own numbers. Runs in your browser.',
 		intro: [
 			'Background job problems rarely announce themselves. A queue that keeps up at noon falls behind during the nightly import, a short outage turns into a wave of retries that all land in the same second, and a worker that looked healthy is killed for memory at three in the morning.',
 			'These tools start from numbers you already have: your retry settings, arrival rate, job duration and memory per process. They show when each retry fires, how long jobs wait, and how many processes and threads a container can hold, with the Sidekiq or Active Job configuration to match. Everything runs in this tab; nothing you enter is sent anywhere.',
@@ -37,12 +40,13 @@ export const TOOL_GROUPS: ToolGroup[] = [
 	},
 	{
 		id: 'postgres',
+		seoTitle: 'Postgres & ActiveRecord Tools: Deadlocks, Locks, Pools',
 		label: 'Postgres & ActiveRecord',
 		tier: 'signature',
 		menuColumn: 'Postgres',
 		order: 2,
 		description:
-			'Postgres tools for Rails teams: read a deadlock report, look up which lock a statement or migration takes, and size your connection pool. Runs in your browser.',
+			'Postgres tools for Rails teams: read a deadlock report, see the lock a statement or migration takes, and size your connection pool. Runs in your browser.',
 		intro: [
 			'Most Postgres incidents in a Rails app are not about slow queries. They are about waiting: a migration queued for a lock behind a long report, two transactions updating the same rows in opposite order, a pool with fewer connections than the threads asking for them.',
 			'These tools answer those questions directly. Paste the error you were handed, or the statement you are about to run, and see which lock is involved, who is waiting for whom, and what to change. Everything runs in this tab; nothing you paste is sent anywhere.',
@@ -54,6 +58,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
 	{ id: 'encoding', label: 'Encoding & Security', tier: 'utility', menuColumn: 'Developer utilities', order: 6 },
 	{
 		id: 'time',
+		seoTitle: 'Cron, Unix Timestamp & UUID/ULID Tools — Danial Asghar',
 		label: 'Time & IDs',
 		tier: 'utility',
 		menuColumn: 'Developer utilities',

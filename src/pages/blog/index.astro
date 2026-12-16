@@ -6,7 +6,6 @@ import PostListItem from '../../components/PostListItem.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import WorkPanel from '../../components/WorkPanel.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { SITE_TITLE } from '../../consts';
 
 const posts = (await getCollection('blog'))
 	.filter((p) => !p.data.draft)
@@ -14,7 +13,7 @@ const posts = (await getCollection('blog'))
 
 ---
 
-<Page title={`Writing on Rails Reliability & Background Jobs — ${SITE_TITLE}`} description="Production-grounded writing on Rails architecture, background processing, database reliability, and AI-powered backends." mainClass="container">
+<Page title="Rails Reliability & Background Jobs Blog — Danial Asghar" description="Rails jobs that run twice, slow queues, Postgres deadlocks and pool timeouts: production write-ups with the SQL, config and code that fixed each one." mainClass="container">
 	<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Writing' }]} />
 	<PageHeader class="blog-header" title="Writing">
 		<p class="page-lede">Deep dives on Rails reliability: background jobs, Postgres concurrency and AI-powered backends, each grounded in systems I build and ship.</p>

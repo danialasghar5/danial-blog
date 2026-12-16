@@ -1,6 +1,6 @@
 ---
 title: "Why Your Sidekiq Job Runs Twice (At-Least-Once Delivery Explained)"
-seoTitle: "Why Sidekiq Jobs Run Twice — and How to Stop It"
+seoTitle: "Why Sidekiq Jobs Run Twice — and How to Stop Duplicates"
 description: "Sidekiq runs jobs at least once, so duplicates happen. The 5 windows where a job re-runs — and how to stop double-charges with idempotent workers."
 pubDate: 2026-07-20
 ogImage: "/og/sidekiq-job-runs-twice-at-least-once-delivery.png"
@@ -23,7 +23,7 @@ import AtLeastOnceLoop from '../../components/diagram/figures/AtLeastOnceLoop.as
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Why Your Sidekiq Job Runs Twice (At-Least-Once Delivery Explained)",
-  "description": "Sidekiq runs jobs at least once, not exactly once. Here's why background jobs execute twice — deploys, retries, timeouts, lost acks — and where the fix actually lives.",
+  "description": "Sidekiq runs jobs at least once, so duplicates happen. The 5 windows where a job re-runs — and how to stop double-charges with idempotent workers.",
   "image": "https://danialasghar.com/og/sidekiq-job-runs-twice-at-least-once-delivery.png",
   "datePublished": "2026-07-20",
   "dateModified": "2026-07-20",

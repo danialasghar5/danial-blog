@@ -17,7 +17,7 @@ import { getCollection } from 'astro:content';
 import { readingTime } from '../utils/reading-time';
 import { liveTopics, topicUrl } from '../data/topics';
 import { liveTools, toolHref } from '../utils/tools';
-import { SITE_TITLE, SITE_DESCRIPTION, NAME, ROLE } from '../consts';
+import { SITE_DESCRIPTION, NAME, ROLE } from '../consts';
 
 const posts = (await getCollection('blog'))
   .filter((p) => !p.data.draft)
@@ -38,7 +38,7 @@ const allTools = await liveTools();
 const tools = allTools.slice(0, 6);
 ---
 
-<Page title={`${SITE_TITLE} — Reliability Engineering for Rails & AI Backends`} description={SITE_DESCRIPTION} ticker>
+<Page title="Danial Asghar — Senior Ruby on Rails & PostgreSQL Engineer" description={SITE_DESCRIPTION} ticker>
   <div class="container">
     <div class="grid-12 home">
       <div class="feed-track row-hero"><Hero /></div>

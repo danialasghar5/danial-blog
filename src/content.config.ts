@@ -48,6 +48,9 @@ const projects = defineCollection({
 		z.object({
 			title: z.string(),
 			problem: z.string(),
+			// Optional search-result title/description; fall back to `${title} — Danial Asghar` and problem.
+			seoTitle: z.string().max(60).optional(),
+			seoDescription: z.string().max(160).optional(),
 			order: z.number(),
 			featured: z.boolean().default(false),
 			role: z.string().optional(),

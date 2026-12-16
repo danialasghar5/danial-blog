@@ -1,5 +1,7 @@
 # SEO title and description proposals for protected pages
 
+> **2026-12-16:** superseded by `docs/seo-metadata-audit-2026-12.md`, which applies A1–A5 and B1–B8 (A6 unchanged).
+
 Audit date: 2026-12-02, branch `seo/adsense-readiness-audit`, from `node scripts/seo-audit.mjs` on a
 clean build. Every URL below is in `.seo-baseline/baseline.json`, so under TOOLS_ROADMAP.md §1 rule 12
 nothing here has been changed. Each row needs the owner's approval; approved rows are applied one commit

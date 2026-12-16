@@ -62,7 +62,7 @@ if (props.kind === 'tool') {
 )}
 
 {props.kind === 'group' && (
-	<Page title={`${props.group.label} Tools | Danial Asghar`} description={props.group.description ?? ''} mainClass="container tool-page">
+	<Page title={props.group.seoTitle ?? `${props.group.label} Tools | Danial Asghar`} description={props.group.description ?? ''} mainClass="container tool-page">
 		<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: props.group.label }]} />
 		<PageHeader title={`${props.group.label} tools`}>
 			{(props.group.intro ?? []).map((p) => <p class="page-lede lede tool-lede">{p}</p>)}

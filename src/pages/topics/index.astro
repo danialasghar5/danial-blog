@@ -3,7 +3,6 @@ import Page from '../../layouts/Page.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { SITE_TITLE } from '../../consts';
 import { liveTopics, topicUrl } from '../../data/topics';
 
 const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
@@ -11,7 +10,8 @@ const countFor = (slug: string) => posts.filter((p) => p.data.category === slug)
 
 const hubs = liveTopics().map((t) => ({ ...t, count: countFor(t.slug) }));
 
-const description = 'Browse the blog by topic — curated hubs on backend reliability engineering.';
+const description = 'Rails reliability by topic: background jobs with Sidekiq and Solid Queue, and Postgres locks, deadlocks, timeouts and connection pools in production.';
+const pageTitle = 'Rails & Postgres Reliability Topics — Danial Asghar';
 const site = Astro.site?.toString() ?? 'https://danialasghar.com/';
 const canonical = new URL('/topics/', site).toString();
 
@@ -46,7 +46,7 @@ const jsonLd = {
 };
 ---
 
-<Page title={`Topics — ${SITE_TITLE}`} description={description} mainClass="container">
+<Page title={pageTitle} description={description} mainClass="container">
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
 	</Fragment>

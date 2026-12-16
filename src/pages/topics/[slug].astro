@@ -50,7 +50,7 @@ const jsonLd = {
 			'@id': canonical,
 			url: canonical,
 			name: topic.title,
-			description: topic.blurb,
+			description: topic.seoDescription ?? topic.blurb,
 			keywords: topic.keywords.join(', '),
 			isPartOf: { '@id': `${site}#website` },
 			mainEntity: {
@@ -75,7 +75,7 @@ const jsonLd = {
 };
 ---
 
-<Page title={`${topic.title} — ${SITE_TITLE}`} description={topic.blurb} mainClass="container">
+<Page title={topic.seoTitle ?? `${topic.title} — ${SITE_TITLE}`} description={topic.seoDescription ?? topic.blurb} mainClass="container">
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
 	</Fragment>

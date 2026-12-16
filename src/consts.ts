@@ -2,7 +2,7 @@
 
 export const SITE_TITLE = 'Danial Asghar';
 export const SITE_DESCRIPTION =
-	'Senior backend engineer building reliable Rails systems, high-volume APIs, async workflows, and AI-powered products.';
+	'Rails jobs running twice, Postgres deadlocks or pool timeouts? Senior Rails & PostgreSQL engineer Danial Asghar writes the production fixes and free tools.';
 
 // Personal brand + contact
 export const NAME = 'Danial Asghar';

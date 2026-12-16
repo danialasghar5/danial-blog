@@ -2,7 +2,7 @@
 import Page from '../layouts/Page.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { SITE_TITLE, EMAIL, SOCIALS } from '../consts';
+import { EMAIL, SOCIALS } from '../consts';
 
 const channels = [
 	{ label: 'Email', value: EMAIL, href: `mailto:${EMAIL}`, note: 'Best for project inquiries' },
@@ -11,7 +11,7 @@ const channels = [
 ];
 ---
 
-<Page title={`Contact — ${SITE_TITLE}`} description={`Get in touch with ${SITE_TITLE} about freelance and contract engineering work.`} mainClass="container">
+<Page title="Contact Danial Asghar — Rails & PostgreSQL Consulting" description="Contact Danial Asghar, senior Rails backend engineer, about consulting on background jobs, Sidekiq, Solid Queue and Postgres reliability. Email or GitHub." mainClass="container">
 	<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 	<section class="contact">
 		<PageHeader title="Let's build something.">

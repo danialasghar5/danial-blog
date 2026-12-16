@@ -16,6 +16,10 @@ export interface Topic {
 	title: string;
 	/** One-line description for the topics index, footer, and chips. */
 	blurb: string;
+	/** Search-result <title> for the hub (50–60 chars); falls back to `${title} — Danial Asghar`. */
+	seoTitle?: string;
+	/** Meta + CollectionPage description (140–155 chars); falls back to blurb. */
+	seoDescription?: string;
 	/** Head term(s) the hub targets, for the hub's meta/keywords. */
 	keywords: string[];
 	/** Original editorial framing shown on the hub page, one string per paragraph.
@@ -34,6 +38,8 @@ export const TOPICS: Topic[] = [
 		slug: 'background-jobs',
 		title: 'Background Jobs & Async',
 		blurb: 'Sidekiq, Solid Queue, and the reliability contract of at-least-once delivery.',
+		seoTitle: 'Rails Background Jobs: Sidekiq & Solid Queue Guides',
+		seoDescription: 'Rails jobs that run twice, retry forever or sit in the queue: guides to idempotent Sidekiq and Solid Queue jobs, retry backoff, latency and sizing tools.',
 		keywords: [
 			'rails background jobs',
 			'sidekiq reliability',
@@ -54,6 +60,8 @@ export const TOPICS: Topic[] = [
 		slug: 'database-reliability',
 		title: 'Database Reliability',
 		blurb: 'Postgres locking, transactions, isolation, and races — where correctness is enforced.',
+		seoTitle: 'Postgres Reliability in Rails: Locks, Deadlocks & Pools',
+		seoDescription: 'Postgres reliability in Rails: row locks and deadlocks, lock modes, finding blockers in pg_locks, timeouts and connection pools, plus free browser tools.',
 		keywords: [
 			'rails database reliability',
 			'postgres concurrency rails',
